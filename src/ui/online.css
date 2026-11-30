@@ -2126,3 +2126,13 @@ body:has(.screen),
   outline: none;
   border-color: var(--accent);
 }
+
+/* Name on the left; the status and the host's button stand together on the right. */
+.pl-player-list > div {
+  align-items: center;
+  gap: 12px;
+}
+
+.pl-player-list > div > .pl-player-id {
+  margin-right: auto;
+}
