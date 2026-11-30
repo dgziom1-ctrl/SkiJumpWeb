@@ -346,12 +346,14 @@ export function CompetitionSetupScreen({
   const ready = !nobody && !noHill;
   const start = ready ? () => replacing(() => onStart(scheduled)) : undefined;
   return (
-    <main className="screen">
+    <main className="screen pl-setup">
       <h1 className="screen-title" tabIndex={-1} ref={headingRef}>
         {T.setupTitle}
       </h1>
       <hr className="rule" />
-      <HillsChoice hills={hills} records={records} settings={settings} ticked={ticked} onChange={onChange} />
+      <div className="pl-setup-body">
+      <details className="pl-fold"><summary>Skocznie ({ticked.length})</summary><div className="pl-fold-body"><HillsChoice hills={hills} records={records} settings={settings} ticked={ticked} onChange={onChange} /></div></details>
+      <details className="pl-fold"><summary>Gracze ({settings.players.filter(Boolean).length})</summary><div className="pl-fold-body">
       <section className="settings-group" aria-labelledby="contest-players">
         <h2 className="hill-section-title" id="contest-players">
           {T.players}
@@ -368,7 +370,9 @@ export function CompetitionSetupScreen({
           ))}
         </div>
       </section>
-      <RivalsChoice settings={settings} onChange={onChange} />
+      </div></details>
+      <details className="pl-fold"><summary>Przeciwnicy ({settings.cpus.filter((cpu) => cpu.on).length})</summary><div className="pl-fold-body"><RivalsChoice settings={settings} onChange={onChange} /></div></details>
+      <details className="pl-fold"><summary>Zasady zawodów</summary><div className="pl-fold-body">
       <RuleChoice
         id="contest-dq"
         title={T.disqualificationRule}
@@ -385,7 +389,9 @@ export function CompetitionSetupScreen({
         value={settings.rivalLanding}
         onChange={(rivalLanding) => onChange({ ...settings, rivalLanding })}
       />
-      <div className="menu">
+      </div></details>
+      </div>
+      <div className="menu pl-setup-actions">
         <button
           type="button"
           className="pixel-button"
@@ -416,13 +422,13 @@ export function CompetitionSetupScreen({
         )}
         {nobody && <p className="note error">{T.nobody}</p>}
         {noHill && <p className="note error">{T.noHill}</p>}
-        <label className="pixel-button file-label">
+        <details className="pl-fold pl-load-contest"><summary>Wczytaj zapisane zawody</summary><label className="pixel-button file-label">
           {T.loadFromFile}
           <input type="file" accept="application/json,.json" onChange={(e) => void onFile(e)} />
         </label>
         <p className="note error" role="status">
           {fileMessage}
-        </p>
+        </p></details>
         <button type="button" className="pixel-button" onClick={onBack}>
           {UI_TEXT.back}
         </button>

@@ -27,6 +27,8 @@ import { useSoundEngine } from "./use-sound-engine";
 import { useSteering } from "./use-steering";
 
 interface Props {
+  onlineSeed?:number;
+  onOnlineFrames?:(frames:readonly import("../sim/jump-logic").FrameInput[])=>void;
   hill: HillChoice;
   record: HillRecord | undefined;
   /** How storing the latest new record went, said under it in the picture. */
@@ -304,7 +306,7 @@ export function JumpScreen(props: Props) {
   const steering = useSteering(touch, settings, onSettings);
   const { controls, tiltOn } = steering;
   const { pausedRef, panelHeadingRef, pauseButtonRef, resumeButtonRef, ...menu } = usePauseMenu();
-  const soundRef = useSoundEngine(settings.sound);
+  const soundRef = useSoundEngine(settings.sound,props.onlineSeed!==undefined);
   const look = useVisitScenery(settings.scenery, settings.weather);
   const ghost = props.recordGhost;
   const {
@@ -316,6 +318,8 @@ export function JumpScreen(props: Props) {
     hill,
     live: {
       onFinished: props.onFinished,
+      ...(props.onlineSeed===undefined?{}:{onlineSeed:props.onlineSeed}),
+      ...(props.onOnlineFrames===undefined?{}:{onOnlineFrames:props.onOnlineFrames}),
       record: props.record,
       recordSave: props.recordSave,
       settings,

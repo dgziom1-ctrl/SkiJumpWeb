@@ -1,0 +1,362 @@
+{
+  "version": "dsj-commentary-v3-host-20261130",
+  "voice": "8nm4Y8vHF1zcqJAafKwe",
+  "model": "eleven_v3",
+  "format": "mp3_44100_128",
+  "language": "pl",
+  "requested": 45,
+  "generated": 32,
+  "attemptedCharacters": 1210,
+  "stopReason": "http_401_quota_exceeded",
+  "clips": [
+    {
+      "id": "v3_01",
+      "event": "long_flight",
+      "group": "humor",
+      "text": "On chyba leci po kryształ, nie po kulę!",
+      "file": "v3_01.mp3",
+      "bytes": 43510
+    },
+    {
+      "id": "v3_02",
+      "event": "very_short_result",
+      "group": "humor",
+      "text": "Bliżej miał do domu niż do punktu K.",
+      "file": "v3_02.mp3",
+      "bytes": 44764
+    },
+    {
+      "id": "v3_03",
+      "event": "bad_takeoff",
+      "group": "humor",
+      "text": "Progu użył wyłącznie dekoracyjnie.",
+      "file": "v3_03.mp3",
+      "bytes": 44764
+    },
+    {
+      "id": "v3_04",
+      "event": "fall",
+      "group": "humor",
+      "text": "I jeszcze przybił piątkę ze skocznią.",
+      "file": "v3_04.mp3",
+      "bytes": 47272
+    },
+    {
+      "id": "v3_05",
+      "event": "great_result",
+      "group": "humor",
+      "text": "Proszę sprawdzić, co on ma w nartach!",
+      "file": "v3_05.mp3",
+      "bytes": 41838
+    },
+    {
+      "id": "v3_06",
+      "event": "unstable_flight",
+      "group": "humor",
+      "text": "Leci, ale nie wygląda na wtajemniczonego.",
+      "file": "v3_06.mp3",
+      "bytes": 52287
+    },
+    {
+      "id": "v3_07",
+      "event": "bad_result",
+      "group": "humor",
+      "text": "Sponsor prosi o zdjęcie logotypu.",
+      "file": "v3_07.mp3",
+      "bytes": 38077
+    },
+    {
+      "id": "v3_08",
+      "event": "fall",
+      "group": "humor",
+      "text": "Sędziowie oceniają skok, nie breakdance!",
+      "file": "v3_08.mp3",
+      "bytes": 48526
+    },
+    {
+      "id": "v3_09",
+      "event": "record",
+      "group": "humor",
+      "text": "Zamykamy skocznię, nie ma sensu dalej skakać!",
+      "file": "v3_09.mp3",
+      "bytes": 56049
+    },
+    {
+      "id": "v3_10",
+      "event": "dominant_lead",
+      "group": "humor",
+      "text": "Reszta przyjechała chyba na wycieczkę.",
+      "file": "v3_10.mp3",
+      "bytes": 36823
+    },
+    {
+      "id": "v3_11",
+      "event": "very_short_result",
+      "group": "humor",
+      "text": "Chłop wysiadł na pierwszym przystanku.",
+      "file": "v3_11.mp3",
+      "bytes": 43510
+    },
+    {
+      "id": "v3_12",
+      "event": "unstable_flight",
+      "group": "humor",
+      "text": "Narty mają inne plany na weekend.",
+      "file": "v3_12.mp3",
+      "bytes": 46018
+    },
+    {
+      "id": "v3_13",
+      "event": "great_result",
+      "group": "humor",
+      "text": "Kurwa, jaki skok!",
+      "file": "v3_13.mp3",
+      "bytes": 31807
+    },
+    {
+      "id": "v3_14",
+      "event": "bad_result",
+      "group": "humor",
+      "text": "No i chuj, po premii.",
+      "file": "v3_14.mp3",
+      "bytes": 29300
+    },
+    {
+      "id": "v3_15",
+      "event": "long_flight",
+      "group": "humor",
+      "text": "Halo, wieża kontroli lotów?",
+      "file": "v3_15.mp3",
+      "bytes": 33061
+    },
+    {
+      "id": "v3_16",
+      "event": "fall",
+      "group": "humor",
+      "text": "Zaliczył wszystkie dyscypliny zimowe naraz.",
+      "file": "v3_16.mp3",
+      "bytes": 51034
+    },
+    {
+      "id": "v3_17",
+      "event": "short_result",
+      "group": "humor",
+      "text": "Odległość podajemy w centymetrach?",
+      "file": "v3_17.mp3",
+      "bytes": 40585
+    },
+    {
+      "id": "v3_18",
+      "event": "late_takeoff",
+      "group": "humor",
+      "text": "Internet Explorer by szybciej zareagował.",
+      "file": "v3_18.mp3",
+      "bytes": 52287
+    },
+    {
+      "id": "v3_19",
+      "event": "new_leader",
+      "group": "humor",
+      "text": "Proszę państwa, zmiana właściciela skoczni!",
+      "file": "v3_19.mp3",
+      "bytes": 51034
+    },
+    {
+      "id": "v3_20",
+      "event": "very_bad_result",
+      "group": "humor",
+      "text": "W domu pewnie skacze lepiej.",
+      "file": "v3_20.mp3",
+      "bytes": 31807
+    },
+    {
+      "id": "v3_21",
+      "event": "saved_landing",
+      "group": "humor",
+      "text": "Jakim cudem on to ustał?!",
+      "file": "v3_21.mp3",
+      "bytes": 35569
+    },
+    {
+      "id": "v3_22",
+      "event": "bad_result",
+      "group": "humor",
+      "text": "Punkty za dobre chęci też przyznajemy?",
+      "file": "v3_22.mp3",
+      "bytes": 46018
+    },
+    {
+      "id": "v3_23",
+      "event": "parallel_landing",
+      "group": "humor",
+      "text": "Telemark został w szatni.",
+      "file": "v3_23.mp3",
+      "bytes": 34315
+    },
+    {
+      "id": "v3_24",
+      "event": "good_takeoff",
+      "group": "humor",
+      "text": "Wystrzelił jak korek od szampana!",
+      "file": "v3_24.mp3",
+      "bytes": 43510
+    },
+    {
+      "id": "v3_25",
+      "event": "very_short_result",
+      "group": "humor",
+      "text": "To był skok po bułki.",
+      "file": "v3_25.mp3",
+      "bytes": 26792
+    },
+    {
+      "id": "v3_26",
+      "event": "unstable_flight",
+      "group": "humor",
+      "text": "Sterowanie chyba przejął kot.",
+      "file": "v3_26.mp3",
+      "bytes": 33061
+    },
+    {
+      "id": "v3_27",
+      "event": "winner",
+      "group": "humor",
+      "text": "I to jest, proszę państwa, deklasacja!",
+      "file": "v3_27.mp3",
+      "bytes": 52287
+    },
+    {
+      "id": "v3_28",
+      "event": "not_leader",
+      "group": "humor",
+      "text": "Miał być atak, wyszło zapytanie ofertowe.",
+      "file": "v3_28.mp3",
+      "bytes": 54795
+    },
+    {
+      "id": "v3_29",
+      "event": "gate",
+      "group": "humor",
+      "text": "Oby nie powtórzył tego, co na rozgrzewce.",
+      "file": "v3_29.mp3",
+      "bytes": 41838
+    },
+    {
+      "id": "v3_30",
+      "event": "long_flight",
+      "group": "humor",
+      "text": "Proszę mu zarezerwować miejsce na parkingu!",
+      "file": "v3_30.mp3",
+      "bytes": 44764
+    },
+    {
+      "id": "v3_31",
+      "event": "telemark",
+      "group": "humor",
+      "text": "Elegancko, nawet bym się podpisał.",
+      "file": "v3_31.mp3",
+      "bytes": 43510
+    },
+    {
+      "id": "v3_32",
+      "event": "bad_result",
+      "group": "humor",
+      "text": "Trener właśnie usunął go ze znajomych.",
+      "file": "v3_32.mp3",
+      "bytes": 47272
+    }
+  ],
+  "missing": [
+    {
+      "id": "v3_33",
+      "event": "fall",
+      "group": "humor",
+      "text": "Aż mnie kręgosłup zabolał.",
+      "file": "v3_33.mp3"
+    },
+    {
+      "id": "v3_34",
+      "event": "great_result",
+      "group": "humor",
+      "text": "Tak się, kurwa, skacze!",
+      "file": "v3_34.mp3"
+    },
+    {
+      "id": "v3_35",
+      "event": "very_bad_result",
+      "group": "humor",
+      "text": "Nie zapisujcie tej powtórki.",
+      "file": "v3_35.mp3"
+    },
+    {
+      "id": "v3_36",
+      "event": "record",
+      "group": "extra",
+      "text": "NIEWIARYGODNE! NOWY REKORD!",
+      "file": "v3_36.mp3"
+    },
+    {
+      "id": "v3_37",
+      "event": "close_competition",
+      "group": "extra",
+      "text": "Tu się jeszcze wszystko może wywrócić.",
+      "file": "v3_37.mp3"
+    },
+    {
+      "id": "v3_38",
+      "event": "winner",
+      "group": "extra",
+      "text": "Konkurs rozstrzygnięty! Ależ to były emocje!",
+      "file": "v3_38.mp3"
+    },
+    {
+      "id": "v3_39",
+      "event": "gate",
+      "group": "extra",
+      "text": "Cisza na skoczni. Zaraz się zacznie.",
+      "file": "v3_39.mp3"
+    },
+    {
+      "id": "v3_40",
+      "event": "good_result",
+      "group": "extra",
+      "text": "Bardzo mocna próba!",
+      "file": "v3_40.mp3"
+    },
+    {
+      "id": "v3_41",
+      "event": "bad_takeoff",
+      "group": "humor",
+      "text": "Odbił się od własnych ambicji.",
+      "file": "v3_41.mp3"
+    },
+    {
+      "id": "v3_42",
+      "event": "fall",
+      "group": "humor",
+      "text": "Proszę państwa, grawitacja jeden, skoczek zero.",
+      "file": "v3_42.mp3"
+    },
+    {
+      "id": "v3_43",
+      "event": "dominant_lead",
+      "group": "humor",
+      "text": "On gra w inną grę niż pozostali.",
+      "file": "v3_43.mp3"
+    },
+    {
+      "id": "v3_44",
+      "event": "comeback",
+      "group": "extra",
+      "text": "I wraca do gry! Co za odpowiedź!",
+      "file": "v3_44.mp3"
+    },
+    {
+      "id": "v3_45",
+      "event": "very_short_result",
+      "group": "humor",
+      "text": "Lądował, zanim zdążyłem wziąć wdech.",
+      "file": "v3_45.mp3"
+    }
+  ]
+}

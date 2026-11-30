@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type ChangeEvent, type RefObject } from "react";
+import { useRef, useState, type ChangeEvent, type RefObject } from "react";
 import { originalHillChoices, type HillChoice } from "../game/hill-choice";
 import { SOURCE_CODE_URL, versionLabel } from "../game/version";
 import { readOriginalHills } from "../original/original-hills";
@@ -6,17 +6,12 @@ import type { GameFiles } from "../storage/game-files-store";
 import { UI_TEXT } from "../text/ui-text";
 import { gameFilesOutcome } from "./game-files-choice";
 import { OfflineNotice, Subtitle, UpdateCheck, UpdateNotice, useLastingWait } from "./offline-notice";
-import { typeset } from "./typeset";
 import { useEntryFocus } from "./use-entry-focus";
-import { TOUCH_QUERY, useMediaQuery } from "./use-media-query";
 import type { OfflineSupportView } from "./use-offline-state";
 
-/** Said when the browser does not let the page close its own window: a framed note. */
-const QUIT_REFUSED = typeset(UI_TEXT.menu.quitRefused);
-/** A window that closes is gone before this; one that stays gets the note. */
-const QUIT_NOTE_AFTER_MS = 300;
 
 interface Props {
+  onMultiplayer:()=>void;
   originalCount: number;
   gameFiles: GameFiles;
   /** Whether chosen files are kept for the next visit (false: only until the page closes). */
@@ -43,15 +38,6 @@ interface Props {
   focusOnEntry: boolean;
 }
 
-/** The choices at the top of the menu, in order, with what each opens. */
-const FIRST_CHOICES = [
-  ["contest-setup", UI_TEXT.menu.competition],
-  ["hills", UI_TEXT.menu.training],
-  ["replays", UI_TEXT.menu.replays],
-  ["outfit", UI_TEXT.menu.outfit],
-  ["settings", UI_TEXT.menu.settings],
-  ["howto", UI_TEXT.menu.howTo],
-] as const;
 
 async function bytesOf(files: FileList, name: string): Promise<Uint8Array | undefined> {
   const file = Array.from(files).find((f) => f.name.toLowerCase() === name);
@@ -130,6 +116,7 @@ function ResumeChoice({
 }
 
 export function MenuScreen({
+  onMultiplayer,
   originalCount,
   gameFiles,
   filesRemembered,
@@ -147,21 +134,7 @@ export function MenuScreen({
 }: Props) {
   const headingRef = useRef<HTMLHeadingElement>(null);
   useEntryFocus(headingRef, focusOnEntry);
-  const touch = useMediaQuery(TOUCH_QUERY);
-  const [quitRefused, setQuitRefused] = useState(false);
-  const quitNoteRef = useRef<HTMLParagraphElement>(null);
-  // The note takes the focus, so it is not missed: the eyes are on the button that was just pressed.
-  useEffect(() => {
-    if (quitRefused) quitNoteRef.current?.focus();
-  }, [quitRefused]);
-  /**
-   * Closes the window of the game. A browser lets a page do that only for a window it has nowhere to go back
-   * in (the installed game, a tab opened for it); where it refuses, the player is told how to close the tab.
-   */
-  const quit = () => {
-    window.close();
-    window.setTimeout(() => setQuitRefused(true), QUIT_NOTE_AFTER_MS);
-  };
+  const [section, setSection] = useState<"main" | "competitions">("main");
   const [message, setMessage] = useState<{ text: string; error: boolean } | null>(null);
 
   const onFiles = async (e: ChangeEvent<HTMLInputElement>) => {
@@ -179,78 +152,38 @@ export function MenuScreen({
   };
 
   return (
-    <main className="screen">
+    <main className="screen pl-menu">
       <MenuHeader headingRef={headingRef} offline={offline} />
       <hr className="rule" />
-      <nav className="menu" aria-label={UI_TEXT.menu.navigation}>
-        <h2>{UI_TEXT.menu.navigation}</h2>
-        {kept !== null && (
-          <ResumeChoice kept={kept} onResume={onResume} onRefused={(text) => setMessage({ text, error: true })} />
-        )}
-        {FIRST_CHOICES.map(([kind, label]) => (
-          <button key={kind} type="button" className="pixel-button" onClick={() => onOpen(kind)}>
-            {label}
-          </button>
-        ))}
-        {/* Also in the installed game: the screen tells the room the game takes and how to remove it. */}
-        <button type="button" className="pixel-button" onClick={() => onOpen("install")}>
-          {UI_TEXT.menu.install}
-        </button>
-        <button type="button" className="pixel-button" onClick={() => onOpen("about")}>
-          {UI_TEXT.menu.about}
-        </button>
-        <label className="pixel-button file-label">
-          {UI_TEXT.menu.loadFiles}
-          {/* No accept filter: iOS does not know .dat and greys such files out. The names are checked instead. */}
-          <input type="file" multiple onChange={(e) => void onFiles(e)} />
-        </label>
-        {!touch && (
-          <button type="button" className="pixel-button" onClick={quit}>
-            {UI_TEXT.menu.quit}
-          </button>
-        )}
-        {quitRefused && (
-          <p className="note quit-note" role="status" tabIndex={-1} ref={quitNoteRef}>
-            {QUIT_REFUSED}
-          </p>
-        )}
-      </nav>
-      <p className="note">{UI_TEXT.menu.filesHelp}</p>
-      {gameFiles.exe && (
-        <div className="files-status">
-          <p className="note">
-            {UI_TEXT.menu.originalCount(originalCount)}
-            {filesRemembered
-              ? UI_TEXT.menu.filesRemembered(gameFiles.dat !== undefined)
-              : UI_TEXT.menu.filesNotRemembered}
-          </p>
-          {filesRemembered && (
-            <button
-              type="button"
-              className="pixel-button small-button"
-              onClick={() => {
-                onForgetFiles();
-                setMessage({ text: UI_TEXT.menu.filesForgotten, error: false });
-              }}
-            >
-              {UI_TEXT.menu.forgetFiles}
-            </button>
-          )}
-        </div>
+      {section === "main" ? (
+        <nav className="menu pl-main-choices" aria-label={UI_TEXT.menu.navigation}>
+          <button type="button" className="pixel-button" onClick={() => setSection("competitions")}>Zawody</button>
+          <button type="button" className="pixel-button" onClick={onMultiplayer}>Multiplayer</button>
+          <button type="button" className="pixel-button" onClick={() => onOpen("outfit")}>Profil zawodnika</button>
+          <button type="button" className="pixel-button" onClick={() => onOpen("settings")}>Ustawienia</button>
+        </nav>
+      ) : (
+        <nav className="menu pl-competition-choices" aria-label="Zawody">
+          {kept !== null && <ResumeChoice kept={kept} onResume={onResume} onRefused={(text) => setMessage({ text, error: true })} />}
+          <button type="button" className="pixel-button" onClick={() => onOpen("contest-setup")}>Nowe zawody</button>
+          <button type="button" className="pixel-button" onClick={() => onOpen("hills")}>Trening</button>
+          <details className="pl-fold">
+            <summary>Oryginalne skocznie</summary>
+            <div className="pl-fold-body">
+              <label className="pixel-button file-label">{UI_TEXT.menu.loadFiles}<input type="file" multiple onChange={(e) => void onFiles(e)} /></label>
+              <p className="note">{UI_TEXT.menu.filesHelp}</p>
+              {gameFiles.exe && <div className="files-status"><p className="note">{UI_TEXT.menu.originalCount(originalCount)}{filesRemembered ? UI_TEXT.menu.filesRemembered(gameFiles.dat !== undefined) : UI_TEXT.menu.filesNotRemembered}</p>
+                {filesRemembered && <button type="button" className="pixel-button small-button" onClick={() => {onForgetFiles();setMessage({text:UI_TEXT.menu.filesForgotten,error:false});}}>{UI_TEXT.menu.forgetFiles}</button>}
+              </div>}
+            </div>
+          </details>
+          <button type="button" className="pixel-button" onClick={() => setSection("main")}>{UI_TEXT.back}</button>
+        </nav>
       )}
       {!persistent && <p className="note error">{UI_TEXT.menu.notPersistent}</p>}
       {replaysNotStored && <p className="note error">{UI_TEXT.menu.replaysNotStored}</p>}
-      {message && (
-        <p className={message.error ? "note error" : "note"} role="status">
-          {message.text}
-        </p>
-      )}
-      <OfflineNotice
-        state={offline.state}
-        onRetry={offline.updates?.retryReadiness}
-        onReinstall={offline.updates?.reinstall}
-        diagnostics={diagnostics}
-      />
+      {message && section === "competitions" && <p className={message.error ? "note error" : "note"} role="status">{message.text}</p>}
+      <OfflineNotice state={offline.state} onRetry={offline.updates?.retryReadiness} onReinstall={offline.updates?.reinstall} diagnostics={diagnostics} />
       <SourceLink />
     </main>
   );

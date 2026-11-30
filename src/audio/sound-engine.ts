@@ -65,6 +65,7 @@ export interface SoundEngine {
   /** Call from a user gesture: browsers only start audio after one. */
   unlock(): void;
   setEnabled(on: boolean): void;
+  setVolume?(volume: number): void;
   /**
    * Stops the context while the page is hidden (another app, a locked screen), so nothing plays in the background
    * and the phone does not count the game as playing; back in view it goes on if a gesture had started it.
@@ -313,6 +314,7 @@ export function createSoundEngine(makeContext: () => ContextLike | null = defaul
   let ctx: ContextLike | null = null;
   let graph: SoundGraph | null = null;
   let enabled = true;
+  let volume = 1;
   /** Whether a gesture has resumed the context yet; until then every gesture resumes it, whatever its state says. */
   let resumed = false;
 
@@ -320,7 +322,7 @@ export function createSoundEngine(makeContext: () => ContextLike | null = defaul
   const open = (): ContextLike | null => {
     if (!ctx) {
       ctx = makeContext();
-      if (ctx) graph = buildGraph(ctx, enabled);
+      if (ctx) {graph = buildGraph(ctx, enabled);graph.master.gain.setValueAtTime(enabled ? volume : 0, ctx.currentTime);}
     }
     return ctx;
   };
@@ -365,8 +367,14 @@ export function createSoundEngine(makeContext: () => ContextLike | null = defaul
       if (!ctx || !graph) return;
       // A context that is not running has a clock that stands still, so a fade asked for then would only start
       // with the first sound and let it through; until it runs, the switch takes effect at once.
-      if (ctx.state === "running") graph.master.gain.setTargetAtTime(on ? 1 : 0, ctx.currentTime, FOLLOW_S);
-      else graph.master.gain.setValueAtTime(on ? 1 : 0, ctx.currentTime);
+      if (ctx.state === "running") graph.master.gain.setTargetAtTime(on ? volume : 0, ctx.currentTime, FOLLOW_S);
+      else graph.master.gain.setValueAtTime(on ? volume : 0, ctx.currentTime);
+    },
+    setVolume(value) {
+      volume = Math.max(0, Math.min(1, value));
+      if (!ctx || !graph) return;
+      if(ctx.state === "running") graph.master.gain.setTargetAtTime(enabled ? volume : 0, ctx.currentTime, FOLLOW_S);
+      else graph.master.gain.setValueAtTime(enabled ? volume : 0, ctx.currentTime);
     },
     update(mix) {
       if (!ctx || !graph) return;

@@ -28,6 +28,7 @@ import type { FinishedJump } from "./jump-runs";
 import type { OfflineState } from "../pwa/offline-state";
 import type { KeepOutcome } from "./use-replay-shelf";
 import { MenuScreen } from "./menu-screen";
+import { OnlineScreen } from "./online-screen";
 import { OutfitScreen } from "./outfit-screen";
 import { ReplaysScreen } from "./replays-screen";
 import { screenTitle } from "./screen-title";
@@ -368,6 +369,7 @@ interface AppProps {
 
 export function App({ diagnostics }: AppProps) {
   const { screen, navigated, show } = useScreens();
+  const [online,setOnline]=useState(false);
   useFirstScreenMark();
   const offline = useOfflineState();
   const { originalHills, setOriginalHills, gameFiles, filesStoreName, onGameFiles, onForgetFiles } = useGameFiles();
@@ -396,6 +398,7 @@ export function App({ diagnostics }: AppProps) {
     offline: offline.state,
     show,
   });
+  if(online)return <OnlineScreen settings={save.settings} onSettings={onSettings} diagnostics={diagnostics} onExit={()=>setOnline(false)}/>;
   if (contestShown) return contestShown;
   if (screen.kind === "jump") {
     const hill = screen.hill;
@@ -471,6 +474,7 @@ export function App({ diagnostics }: AppProps) {
   }
   return (
     <MenuScreen
+      onMultiplayer={()=>setOnline(true)}
       originalCount={originalHills.length}
       gameFiles={gameFiles}
       filesRemembered={filesStoreName !== "memory"}

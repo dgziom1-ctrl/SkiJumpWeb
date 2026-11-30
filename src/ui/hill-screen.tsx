@@ -80,18 +80,32 @@ export function HillScreen({ hills, records, onPick, recordReplays, onBack, focu
   const headingRef = useRef<HTMLHeadingElement>(null);
   useEntryFocus(headingRef, focusOnEntry);
   const [message, setMessage] = useState("");
+  const [selectedId, setSelectedId] = useState(hills[0]?.id ?? "");
+  const selected = hills.find((hill) => hill.id === selectedId);
   // A replay that cannot be watched says why, under the list.
   const watching: Pick<ListProps, "recordReplays"> =
     recordReplays === undefined
       ? {}
       : { recordReplays: { ...recordReplays, onWatch: (hill) => setMessage(recordReplays.onWatch(hill) ?? "") } };
   return (
-    <main className="screen">
+    <main className="screen pl-training">
       <h1 className="screen-title" tabIndex={-1} ref={headingRef}>
         {UI_TEXT.hills.title}
       </h1>
       <hr className="rule" />
-      <HillLists hills={hills} records={records} onPick={onPick} {...watching} />
+      <label className="pl-training-choice">Skocznia
+        <select className="pixel-select" value={selectedId} onChange={(event) => setSelectedId(event.currentTarget.value)}>
+          {(["own", "original"] as const).map((source) => {
+            const group = hills.filter((hill) => hill.source === source);
+            return group.length > 0 && <optgroup key={source} label={source === "own" ? UI_TEXT.hills.own : UI_TEXT.hills.original}>
+              {group.map((hill) => <option key={hill.id} value={hill.id}>{UI_TEXT.hillLabel(hill.name, hill.kPointM)}</option>)}
+            </optgroup>;
+          })}
+        </select>
+      </label>
+      {selected && records[selected.id] && <p className="note">{UI_TEXT.hills.record(formatDecimal(records[selected.id]!.distanceM, 2))}</p>}
+      <button type="button" className="pixel-button" disabled={!selected} onClick={() => {if(selected) onPick(selected);}}>Skacz</button>
+      {selected && watching.recordReplays?.hillIds.has(selected.id) && <button type="button" className="pixel-button small-button" onClick={() => watching.recordReplays?.onWatch(selected)}>{UI_TEXT.hills.watchRecord}</button>}
       <p className={message === "" ? "note" : "note error"} role="status">
         {message}
       </p>

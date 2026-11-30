@@ -30,6 +30,8 @@ import { ghostAlong, ghostAtGate, type RecordGhost } from "./record-ghost";
 
 /** What the loop reads anew in every frame: it outlives a render. */
 export interface LiveProps {
+  onlineSeed?:number;
+  onOnlineFrames?:(frames:readonly FrameInput[])=>void;
   /** A jump is over: its result, and the recording that plays it again. */
   onFinished: (result: JumpResult, recording: JumpRecording) => void;
   record: HillRecord | undefined;
@@ -167,7 +169,7 @@ function createTrainingRun(
   releaseMouse: () => void,
 ): TrainingRun {
   const input = c().inputRef.current;
-  let jump: TrainingJump = startTrainingJump(hill, newSeed());
+  let jump: TrainingJump = startTrainingJump(hill, c().live.onlineSeed ?? newSeed());
   let inputs: FrameInput[] = [];
   let recording: JumpRecording | null = null;
   let last: FinishedJump | null = null;
@@ -179,7 +181,7 @@ function createTrainingRun(
   const ghosts = createGhostTrack(hill, () => c().live.ghost);
 
   const restart = () => {
-    jump = startTrainingJump(hill, newSeed());
+    jump = startTrainingJump(hill, c().live.onlineSeed ?? newSeed());
     ghosts.restart();
     inputs = [];
     c().resetHands();
@@ -222,7 +224,7 @@ function createTrainingRun(
       ghosts.follow(jump);
       leftDown = stepped.leftDown;
       // The recording is owned here and handed out only once the jump is finished.
-      if (!finished) inputs.push(...stepped.taken);
+      if (!finished){inputs.push(...stepped.taken);c().live.onOnlineFrames?.(stepped.taken);}
       playCues(stepped.cues, c(), true);
       if (stepped.touchdown) {
         newRecord = stepped.touchdown.newRecord;

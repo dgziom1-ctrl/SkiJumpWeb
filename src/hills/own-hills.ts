@@ -41,7 +41,7 @@ const SMALLER_OWN_HILL_SPECS: readonly HillSpec[] = [
   {
     schemaVersion: 1,
     id: "own-14",
-    name: "Zajęcza",
+    name: "Jakubia",
     kPointM: 50,
     profile: {
       inrun: {
@@ -79,7 +79,7 @@ const SMALLER_OWN_HILL_SPECS: readonly HillSpec[] = [
   {
     schemaVersion: 1,
     id: "own-15",
-    name: "Polana",
+    name: "Brzezina",
     kPointM: 60,
     profile: {
       inrun: {
@@ -116,7 +116,7 @@ const SMALLER_OWN_HILL_SPECS: readonly HillSpec[] = [
   {
     schemaVersion: 1,
     id: "own-16",
-    name: "Wrzosowa",
+    name: "Wierchowa",
     kPointM: 70,
     profile: {
       inrun: {
@@ -154,7 +154,7 @@ const SMALLER_OWN_HILL_SPECS: readonly HillSpec[] = [
   {
     schemaVersion: 1,
     id: "own-17",
-    name: "Mroźna",
+    name: "Zimna Woda",
     kPointM: 75,
     profile: {
       inrun: {
@@ -191,7 +191,7 @@ const SMALLER_OWN_HILL_SPECS: readonly HillSpec[] = [
   {
     schemaVersion: 1,
     id: "own-18",
-    name: "Słoneczna",
+    name: "Radom",
     kPointM: 85,
     profile: {
       inrun: {
@@ -228,7 +228,7 @@ const SMALLER_OWN_HILL_SPECS: readonly HillSpec[] = [
   {
     schemaVersion: 1,
     id: "own-19",
-    name: "Wieczorna",
+    name: "Srebrna",
     kPointM: 95,
     profile: {
       inrun: {
@@ -308,7 +308,7 @@ const SMALLER_OWN_HILL_SPECS: readonly HillSpec[] = [
   {
     schemaVersion: 1,
     id: "own-21",
-    name: "Halna",
+    name: "Czarna Góra",
     kPointM: 105,
     profile: {
       inrun: {
@@ -347,7 +347,7 @@ const SMALLER_OWN_HILL_SPECS: readonly HillSpec[] = [
   {
     schemaVersion: 1,
     id: "own-22",
-    name: "Sokola",
+    name: "Sokolica",
     kPointM: 115,
     profile: {
       inrun: {

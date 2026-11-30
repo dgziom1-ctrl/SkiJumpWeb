@@ -5,7 +5,7 @@ export const LARGE_OWN_HILL_SPECS: readonly HillSpec[] = [
   {
     schemaVersion: 1,
     id: "own-24",
-    name: "Jodłowa",
+    name: "Kamieniec",
     kPointM: 135,
     profile: {
       inrun: {
@@ -44,7 +44,7 @@ export const LARGE_OWN_HILL_SPECS: readonly HillSpec[] = [
   {
     schemaVersion: 1,
     id: "own-25",
-    name: "Grań",
+    name: "Giewont",
     kPointM: 140,
     profile: {
       inrun: {
@@ -120,7 +120,7 @@ export const LARGE_OWN_HILL_SPECS: readonly HillSpec[] = [
   {
     schemaVersion: 1,
     id: "own-27",
-    name: "Kozica",
+    name: "Kościelisko",
     kPointM: 170,
     profile: {
       inrun: {
@@ -235,7 +235,7 @@ export const LARGE_OWN_HILL_SPECS: readonly HillSpec[] = [
   {
     schemaVersion: 1,
     id: "own-30",
-    name: "Szczyt",
+    name: "Beskid",
     kPointM: 215,
     profile: {
       inrun: {
@@ -391,7 +391,7 @@ export const LARGE_OWN_HILL_SPECS: readonly HillSpec[] = [
   {
     schemaVersion: 1,
     id: "own-34",
-    name: "Grzmot",
+    name: "Zubeusz",
     kPointM: 285,
     profile: {
       inrun: {
