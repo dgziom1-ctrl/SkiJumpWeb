@@ -1,4 +1,4 @@
-import {broadcastAudio} from "../audio/broadcast-audio";
+import { broadcastAudio } from "../audio/broadcast-audio";
 import { useEffect, useRef } from "react";
 import { createSoundEngine, type SoundEngine } from "../audio/sound-engine";
 
@@ -8,9 +8,11 @@ export function useSoundEngine(enabled: boolean, online = false) {
   useEffect(() => {
     const engine = createSoundEngine();
     // Before the jump loop starts its clock: inside the first press, creating the context stalled the jump.
-    if(online) engine.setVolume?.(broadcastAudio.options.sfx);
+    if (online) engine.setVolume?.(broadcastAudio.options.sfx);
     engine.prepare();
-    const unsubscribe=online?broadcastAudio.subscribe(()=>engine.setVolume?.(broadcastAudio.options.sfx)):()=>{};
+    const unsubscribe = online
+      ? broadcastAudio.subscribe(() => engine.setVolume?.(broadcastAudio.options.sfx))
+      : () => {};
     soundRef.current = engine;
     const unlock = () => engine.unlock();
     // Browsers start audio only after a gesture. On iOS a touch counts when the finger lifts (touchend,

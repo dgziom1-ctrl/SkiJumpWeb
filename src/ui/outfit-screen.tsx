@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type RefObject } from "react";
 import { OWN_HILLS } from "../game/hill-choice";
 import { OUTFIT_PARTS, DEFAULT_OUTFIT, type Outfit } from "../game/outfit";
-import {COUNTRIES,CELEBRATIONS,readProfile,saveProfile,readProgress,rankFor} from "../game/player-profile";
+import { COUNTRIES, CELEBRATIONS, readProfile, saveProfile, readProgress, rankFor } from "../game/player-profile";
 import { previewFlightState } from "../game/outfit-preview";
 import { FrameBuffer } from "../render/frame-buffer";
 import { drawJumperPreview } from "../render/jump-view";
@@ -59,10 +59,15 @@ function usePreviewStacked(
 }
 
 export function OutfitScreen({ outfit, onChange, onBack, focusOnEntry }: Props) {
-  const [profile,setProfile]=useState(readProfile);
-  const [progress]=useState(readProgress);const {rank,next}=rankFor(progress.xp);
-  const [saved,setSaved]=useState(true);
-  const changeProfile=(change:Partial<typeof profile>)=>{const next={...profile,...change};setProfile(next);setSaved(saveProfile(next));};
+  const [profile, setProfile] = useState(readProfile);
+  const [progress] = useState(readProgress);
+  const { rank, next } = rankFor(progress.xp);
+  const [saved, setSaved] = useState(true);
+  const changeProfile = (change: Partial<typeof profile>) => {
+    const next = { ...profile, ...change };
+    setProfile(next);
+    setSaved(saveProfile(next));
+  };
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const headingRef = useRef<HTMLHeadingElement>(null);
   const editorRef = useRef<HTMLDivElement>(null);
@@ -86,10 +91,118 @@ export function OutfitScreen({ outfit, onChange, onBack, focusOnEntry }: Props) 
         Profil zawodnika
       </h1>
       <hr className="rule" />
-      <div className="pl-profile-fields"><label>Nick<input className="pixel-select" maxLength={24} value={profile.name} onChange={e=>changeProfile({name:e.currentTarget.value})}/></label><label>Kraj<select className="pixel-select" value={profile.country} onChange={e=>changeProfile({country:e.currentTarget.value})}>{COUNTRIES.map(([id,label])=><option key={id} value={id}>{label}</option>)}</select></label><label>Sponsor<input className="pixel-select" maxLength={20} placeholder="np. WŁASNY SPONSOR" value={profile.sponsor} onChange={e=>changeProfile({sponsor:e.currentTarget.value})}/></label><label>Celebracja<select className="pixel-select" value={profile.celebration} onChange={e=>changeProfile({celebration:CELEBRATIONS.find(([id])=>id===e.currentTarget.value)?.[0]??"none"})}>{CELEBRATIONS.map(([id,label])=><option key={id} value={id}>{label}</option>)}</select></label></div>
-      <section className="pl-progress"><div><strong>{rank.name}</strong><span>{progress.xp} XP</span></div><progress max={next?next.xp-rank.xp:1} value={next?progress.xp-rank.xp:1}/><p className="note">{next?"Następna ranga: "+next.name+" · "+(next.xp-progress.xp)+" XP":"Najwyższa ranga"}</p><div><span>Wygrane multiplayer</span><strong>{progress.wins}</strong></div><div><span>Ukończone konkursy</span><strong>{progress.contests}</strong></div><p className="note">Music Kit: wybierz w lobby multiplayer</p></section>
-      <p className="note">{saved?"Profil i strój zapisują się lokalnie w tej przeglądarce.":"Nie można zapisać profilu w tej przeglądarce."}</p>
-      <div className="pl-profile-presets"><button className="pixel-button small-button" onClick={()=>onChange(DEFAULT_OUTFIT)}>Klasyk</button><button className="pixel-button small-button" onClick={()=>onChange({pants:0,sleeves:5,gloves:0,helmet:5,skis:1})}>Czerwono-czarny</button><button className="pixel-button small-button" onClick={()=>onChange({pants:9,sleeves:10,gloves:0,helmet:9,skis:10})}>Lodowy</button><button className="pixel-button small-button" onClick={()=>onChange({pants:0,sleeves:2,gloves:2,helmet:2,skis:0})}>Neon</button><button className="pixel-button small-button" onClick={()=>onChange({pants:Math.floor(Math.random()*12),sleeves:Math.floor(Math.random()*12),gloves:Math.floor(Math.random()*12),helmet:Math.floor(Math.random()*12),skis:Math.floor(Math.random()*12)})}>Losuj</button></div>
+      <div className="pl-profile-fields">
+        <label>
+          Nick
+          <input
+            className="pixel-select"
+            maxLength={24}
+            value={profile.name}
+            onChange={(e) => changeProfile({ name: e.currentTarget.value })}
+          />
+        </label>
+        <label>
+          Kraj
+          <select
+            className="pixel-select"
+            value={profile.country}
+            onChange={(e) => changeProfile({ country: e.currentTarget.value })}
+          >
+            {COUNTRIES.map(([id, label]) => (
+              <option key={id} value={id}>
+                {label}
+              </option>
+            ))}
+          </select>
+        </label>
+        <label>
+          Sponsor
+          <input
+            className="pixel-select"
+            maxLength={20}
+            placeholder="np. WŁASNY SPONSOR"
+            value={profile.sponsor}
+            onChange={(e) => changeProfile({ sponsor: e.currentTarget.value })}
+          />
+        </label>
+        <label>
+          Celebracja
+          <select
+            className="pixel-select"
+            value={profile.celebration}
+            onChange={(e) =>
+              changeProfile({ celebration: CELEBRATIONS.find(([id]) => id === e.currentTarget.value)?.[0] ?? "none" })
+            }
+          >
+            {CELEBRATIONS.map(([id, label]) => (
+              <option key={id} value={id}>
+                {label}
+              </option>
+            ))}
+          </select>
+        </label>
+      </div>
+      <section className="pl-progress">
+        <div>
+          <strong>{rank.name}</strong>
+          <span>{progress.xp} XP</span>
+        </div>
+        <progress max={next ? next.xp - rank.xp : 1} value={next ? progress.xp - rank.xp : 1} />
+        <p className="note">
+          {next ? "Następna ranga: " + next.name + " · " + (next.xp - progress.xp) + " XP" : "Najwyższa ranga"}
+        </p>
+        <div>
+          <span>Wygrane multiplayer</span>
+          <strong>{progress.wins}</strong>
+        </div>
+        <div>
+          <span>Ukończone konkursy</span>
+          <strong>{progress.contests}</strong>
+        </div>
+        <p className="note">Music Kit: wybierz w lobby multiplayer</p>
+      </section>
+      <p className="note">
+        {saved
+          ? "Profil i strój zapisują się lokalnie w tej przeglądarce."
+          : "Nie można zapisać profilu w tej przeglądarce."}
+      </p>
+      <div className="pl-profile-presets">
+        <button className="pixel-button small-button" onClick={() => onChange(DEFAULT_OUTFIT)}>
+          Klasyk
+        </button>
+        <button
+          className="pixel-button small-button"
+          onClick={() => onChange({ pants: 0, sleeves: 5, gloves: 0, helmet: 5, skis: 1 })}
+        >
+          Czerwono-czarny
+        </button>
+        <button
+          className="pixel-button small-button"
+          onClick={() => onChange({ pants: 9, sleeves: 10, gloves: 0, helmet: 9, skis: 10 })}
+        >
+          Lodowy
+        </button>
+        <button
+          className="pixel-button small-button"
+          onClick={() => onChange({ pants: 0, sleeves: 2, gloves: 2, helmet: 2, skis: 0 })}
+        >
+          Neon
+        </button>
+        <button
+          className="pixel-button small-button"
+          onClick={() =>
+            onChange({
+              pants: Math.floor(Math.random() * 12),
+              sleeves: Math.floor(Math.random() * 12),
+              gloves: Math.floor(Math.random() * 12),
+              helmet: Math.floor(Math.random() * 12),
+              skis: Math.floor(Math.random() * 12),
+            })
+          }
+        >
+          Losuj
+        </button>
+      </div>
       <div className={stacked ? "outfit-editor stacked" : "outfit-editor"} ref={editorRef}>
         <div className="outfit-rows" ref={rowsRef}>
           {OUTFIT_PARTS.map((part) => (

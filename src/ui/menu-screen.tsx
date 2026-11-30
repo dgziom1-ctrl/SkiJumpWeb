@@ -9,9 +9,8 @@ import { OfflineNotice, Subtitle, UpdateCheck, UpdateNotice, useLastingWait } fr
 import { useEntryFocus } from "./use-entry-focus";
 import type { OfflineSupportView } from "./use-offline-state";
 
-
 interface Props {
-  onMultiplayer:()=>void;
+  onMultiplayer: () => void;
   originalCount: number;
   gameFiles: GameFiles;
   /** Whether chosen files are kept for the next visit (false: only until the page closes). */
@@ -37,7 +36,6 @@ interface Props {
   /** Whether the heading takes the keyboard focus when the screen appears. */
   focusOnEntry: boolean;
 }
-
 
 async function bytesOf(files: FileList, name: string): Promise<Uint8Array | undefined> {
   const file = Array.from(files).find((f) => f.name.toLowerCase() === name);
@@ -157,33 +155,80 @@ export function MenuScreen({
       <hr className="rule" />
       {section === "main" ? (
         <nav className="menu pl-main-choices" aria-label={UI_TEXT.menu.navigation}>
-          <button type="button" className="pixel-button" onClick={() => setSection("competitions")}>Zawody</button>
-          <button type="button" className="pixel-button" onClick={onMultiplayer}>Multiplayer</button>
-          <button type="button" className="pixel-button" onClick={() => onOpen("outfit")}>Profil zawodnika</button>
-          <button type="button" className="pixel-button" onClick={() => onOpen("settings")}>Ustawienia</button>
+          <button type="button" className="pixel-button" onClick={() => setSection("competitions")}>
+            Zawody
+          </button>
+          <button type="button" className="pixel-button" onClick={onMultiplayer}>
+            Multiplayer
+          </button>
+          <button type="button" className="pixel-button" onClick={() => onOpen("outfit")}>
+            Profil zawodnika
+          </button>
+          <button type="button" className="pixel-button" onClick={() => onOpen("settings")}>
+            Ustawienia
+          </button>
         </nav>
       ) : (
         <nav className="menu pl-competition-choices" aria-label="Zawody">
-          {kept !== null && <ResumeChoice kept={kept} onResume={onResume} onRefused={(text) => setMessage({ text, error: true })} />}
-          <button type="button" className="pixel-button" onClick={() => onOpen("contest-setup")}>Nowe zawody</button>
-          <button type="button" className="pixel-button" onClick={() => onOpen("hills")}>Trening</button>
+          {kept !== null && (
+            <ResumeChoice kept={kept} onResume={onResume} onRefused={(text) => setMessage({ text, error: true })} />
+          )}
+          <button type="button" className="pixel-button" onClick={() => onOpen("contest-setup")}>
+            Nowe zawody
+          </button>
+          <button type="button" className="pixel-button" onClick={() => onOpen("hills")}>
+            Trening
+          </button>
           <details className="pl-fold">
             <summary>Oryginalne skocznie</summary>
             <div className="pl-fold-body">
-              <label className="pixel-button file-label">{UI_TEXT.menu.loadFiles}<input type="file" multiple onChange={(e) => void onFiles(e)} /></label>
+              <label className="pixel-button file-label">
+                {UI_TEXT.menu.loadFiles}
+                <input type="file" multiple onChange={(e) => void onFiles(e)} />
+              </label>
               <p className="note">{UI_TEXT.menu.filesHelp}</p>
-              {gameFiles.exe && <div className="files-status"><p className="note">{UI_TEXT.menu.originalCount(originalCount)}{filesRemembered ? UI_TEXT.menu.filesRemembered(gameFiles.dat !== undefined) : UI_TEXT.menu.filesNotRemembered}</p>
-                {filesRemembered && <button type="button" className="pixel-button small-button" onClick={() => {onForgetFiles();setMessage({text:UI_TEXT.menu.filesForgotten,error:false});}}>{UI_TEXT.menu.forgetFiles}</button>}
-              </div>}
+              {gameFiles.exe && (
+                <div className="files-status">
+                  <p className="note">
+                    {UI_TEXT.menu.originalCount(originalCount)}
+                    {filesRemembered
+                      ? UI_TEXT.menu.filesRemembered(gameFiles.dat !== undefined)
+                      : UI_TEXT.menu.filesNotRemembered}
+                  </p>
+                  {filesRemembered && (
+                    <button
+                      type="button"
+                      className="pixel-button small-button"
+                      onClick={() => {
+                        onForgetFiles();
+                        setMessage({ text: UI_TEXT.menu.filesForgotten, error: false });
+                      }}
+                    >
+                      {UI_TEXT.menu.forgetFiles}
+                    </button>
+                  )}
+                </div>
+              )}
             </div>
           </details>
-          <button type="button" className="pixel-button" onClick={() => setSection("main")}>{UI_TEXT.back}</button>
+          <button type="button" className="pixel-button" onClick={() => setSection("main")}>
+            {UI_TEXT.back}
+          </button>
         </nav>
       )}
       {!persistent && <p className="note error">{UI_TEXT.menu.notPersistent}</p>}
       {replaysNotStored && <p className="note error">{UI_TEXT.menu.replaysNotStored}</p>}
-      {message && section === "competitions" && <p className={message.error ? "note error" : "note"} role="status">{message.text}</p>}
-      <OfflineNotice state={offline.state} onRetry={offline.updates?.retryReadiness} onReinstall={offline.updates?.reinstall} diagnostics={diagnostics} />
+      {message && section === "competitions" && (
+        <p className={message.error ? "note error" : "note"} role="status">
+          {message.text}
+        </p>
+      )}
+      <OfflineNotice
+        state={offline.state}
+        onRetry={offline.updates?.retryReadiness}
+        onReinstall={offline.updates?.reinstall}
+        diagnostics={diagnostics}
+      />
       <SourceLink />
     </main>
   );

@@ -322,7 +322,10 @@ export function createSoundEngine(makeContext: () => ContextLike | null = defaul
   const open = (): ContextLike | null => {
     if (!ctx) {
       ctx = makeContext();
-      if (ctx) {graph = buildGraph(ctx, enabled);graph.master.gain.setValueAtTime(enabled ? volume : 0, ctx.currentTime);}
+      if (ctx) {
+        graph = buildGraph(ctx, enabled);
+        graph.master.gain.setValueAtTime(enabled ? volume : 0, ctx.currentTime);
+      }
     }
     return ctx;
   };
@@ -373,7 +376,7 @@ export function createSoundEngine(makeContext: () => ContextLike | null = defaul
     setVolume(value) {
       volume = Math.max(0, Math.min(1, value));
       if (!ctx || !graph) return;
-      if(ctx.state === "running") graph.master.gain.setTargetAtTime(enabled ? volume : 0, ctx.currentTime, FOLLOW_S);
+      if (ctx.state === "running") graph.master.gain.setTargetAtTime(enabled ? volume : 0, ctx.currentTime, FOLLOW_S);
       else graph.master.gain.setValueAtTime(enabled ? volume : 0, ctx.currentTime);
     },
     update(mix) {

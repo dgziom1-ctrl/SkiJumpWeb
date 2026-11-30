@@ -34,3 +34,5 @@ e2e/.pwa-releases/
 # Mutation testing
 .stryker-tmp/
 reports/
+telemark-engine/
+data/

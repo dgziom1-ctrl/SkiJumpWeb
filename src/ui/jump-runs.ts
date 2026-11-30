@@ -30,8 +30,8 @@ import { ghostAlong, ghostAtGate, type RecordGhost } from "./record-ghost";
 
 /** What the loop reads anew in every frame: it outlives a render. */
 export interface LiveProps {
-  onlineSeed?:number;
-  onOnlineFrames?:(frames:readonly FrameInput[])=>void;
+  onlineSeed?: number;
+  onOnlineFrames?: (frames: readonly FrameInput[]) => void;
   /** A jump is over: its result, and the recording that plays it again. */
   onFinished: (result: JumpResult, recording: JumpRecording) => void;
   record: HillRecord | undefined;
@@ -224,7 +224,10 @@ function createTrainingRun(
       ghosts.follow(jump);
       leftDown = stepped.leftDown;
       // The recording is owned here and handed out only once the jump is finished.
-      if (!finished){inputs.push(...stepped.taken);c().live.onOnlineFrames?.(stepped.taken);}
+      if (!finished) {
+        inputs.push(...stepped.taken);
+        c().live.onOnlineFrames?.(stepped.taken);
+      }
       playCues(stepped.cues, c(), true);
       if (stepped.touchdown) {
         newRecord = stepped.touchdown.newRecord;

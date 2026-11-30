@@ -352,44 +352,60 @@ export function CompetitionSetupScreen({
       </h1>
       <hr className="rule" />
       <div className="pl-setup-body">
-      <details className="pl-fold"><summary>Skocznie ({ticked.length})</summary><div className="pl-fold-body"><HillsChoice hills={hills} records={records} settings={settings} ticked={ticked} onChange={onChange} /></div></details>
-      <details className="pl-fold"><summary>Gracze ({settings.players.filter(Boolean).length})</summary><div className="pl-fold-body">
-      <section className="settings-group" aria-labelledby="contest-players">
-        <h2 className="hill-section-title" id="contest-players">
-          {T.players}
-        </h2>
-        <div className="contest-slots">
-          {settings.players.map((on, i) => (
-            <Check
-              // oxlint-disable-next-line react/no-array-index-key -- the places are fixed, eight of them
-              key={i}
-              label={T.playerName(i + 1)}
-              checked={on}
-              onChange={(next) => onChange({ ...settings, players: replaced(settings.players, i, next) })}
+        <details className="pl-fold">
+          <summary>Skocznie ({ticked.length})</summary>
+          <div className="pl-fold-body">
+            <HillsChoice hills={hills} records={records} settings={settings} ticked={ticked} onChange={onChange} />
+          </div>
+        </details>
+        <details className="pl-fold">
+          <summary>Gracze ({settings.players.filter(Boolean).length})</summary>
+          <div className="pl-fold-body">
+            <section className="settings-group" aria-labelledby="contest-players">
+              <h2 className="hill-section-title" id="contest-players">
+                {T.players}
+              </h2>
+              <div className="contest-slots">
+                {settings.players.map((on, i) => (
+                  <Check
+                    // oxlint-disable-next-line react/no-array-index-key -- the places are fixed, eight of them
+                    key={i}
+                    label={T.playerName(i + 1)}
+                    checked={on}
+                    onChange={(next) => onChange({ ...settings, players: replaced(settings.players, i, next) })}
+                  />
+                ))}
+              </div>
+            </section>
+          </div>
+        </details>
+        <details className="pl-fold">
+          <summary>Przeciwnicy ({settings.cpus.filter((cpu) => cpu.on).length})</summary>
+          <div className="pl-fold-body">
+            <RivalsChoice settings={settings} onChange={onChange} />
+          </div>
+        </details>
+        <details className="pl-fold">
+          <summary>Zasady zawodów</summary>
+          <div className="pl-fold-body">
+            <RuleChoice
+              id="contest-dq"
+              title={T.disqualificationRule}
+              rules={DISQUALIFICATION_RULES}
+              names={T.disqualificationRules}
+              value={settings.disqualification}
+              onChange={(disqualification) => onChange({ ...settings, disqualification })}
             />
-          ))}
-        </div>
-      </section>
-      </div></details>
-      <details className="pl-fold"><summary>Przeciwnicy ({settings.cpus.filter((cpu) => cpu.on).length})</summary><div className="pl-fold-body"><RivalsChoice settings={settings} onChange={onChange} /></div></details>
-      <details className="pl-fold"><summary>Zasady zawodów</summary><div className="pl-fold-body">
-      <RuleChoice
-        id="contest-dq"
-        title={T.disqualificationRule}
-        rules={DISQUALIFICATION_RULES}
-        names={T.disqualificationRules}
-        value={settings.disqualification}
-        onChange={(disqualification) => onChange({ ...settings, disqualification })}
-      />
-      <RuleChoice
-        id="contest-landing"
-        title={T.rivalLanding}
-        rules={RIVAL_LANDINGS}
-        names={T.rivalLandings}
-        value={settings.rivalLanding}
-        onChange={(rivalLanding) => onChange({ ...settings, rivalLanding })}
-      />
-      </div></details>
+            <RuleChoice
+              id="contest-landing"
+              title={T.rivalLanding}
+              rules={RIVAL_LANDINGS}
+              names={T.rivalLandings}
+              value={settings.rivalLanding}
+              onChange={(rivalLanding) => onChange({ ...settings, rivalLanding })}
+            />
+          </div>
+        </details>
       </div>
       <div className="menu pl-setup-actions">
         <button
@@ -422,13 +438,16 @@ export function CompetitionSetupScreen({
         )}
         {nobody && <p className="note error">{T.nobody}</p>}
         {noHill && <p className="note error">{T.noHill}</p>}
-        <details className="pl-fold pl-load-contest"><summary>Wczytaj zapisane zawody</summary><label className="pixel-button file-label">
-          {T.loadFromFile}
-          <input type="file" accept="application/json,.json" onChange={(e) => void onFile(e)} />
-        </label>
-        <p className="note error" role="status">
-          {fileMessage}
-        </p></details>
+        <details className="pl-fold pl-load-contest">
+          <summary>Wczytaj zapisane zawody</summary>
+          <label className="pixel-button file-label">
+            {T.loadFromFile}
+            <input type="file" accept="application/json,.json" onChange={(e) => void onFile(e)} />
+          </label>
+          <p className="note error" role="status">
+            {fileMessage}
+          </p>
+        </details>
         <button type="button" className="pixel-button" onClick={onBack}>
           {UI_TEXT.back}
         </button>

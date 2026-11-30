@@ -1,4 +1,4 @@
-import {BroadcastAudioSettings} from "./broadcast-audio-settings";
+import { BroadcastAudioSettings } from "./broadcast-audio-settings";
 import { useRef, useState } from "react";
 import { requestTiltPermission, tiltSupported } from "../game/tilt-input";
 import type { Settings } from "../storage/save-data";
@@ -52,7 +52,7 @@ export function SettingsScreen({ settings, onSettings, onBack, focusOnEntry }: P
           onToggleTilt={toggleTilt}
         />
         <RecordGhostToggle recordGhost={settings.recordGhost} onSettings={onSettings} />
-        <BroadcastAudioSettings/>
+        <BroadcastAudioSettings />
         {tiltRefused && (
           <p className="note error" role="status">
             {UI_TEXT.settings.tiltRefused}
