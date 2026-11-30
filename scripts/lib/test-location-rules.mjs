@@ -8,6 +8,7 @@ const RUN_PATTERNS = [
   /^src\/(?:.+\/)?[^/]+\.test\.ts$/, // Vitest
   /^e2e\/(?:.+\/)?[^/]+\.(?:spec|perf|setup)\.ts$/, // Playwright
   /^scripts\/(?:.+\/)?[^/]+\.test\.mjs$/, // node --test
+  /^server/[^/]+.test.mjs$/, // node --test, the test:server command
   /^tools\/re\/test_[^/]+\.py$/, // python -m unittest discover in tools/re
   /\/__snapshots__\/[^/]+\.snap$/, // Vitest snapshots
   /\.spec\.ts-snapshots\//, // Playwright snapshots
