@@ -1,0 +1,50 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+import {randomBytes,randomInt} from 'node:crypto';
+const rooms=new Map();
+const key=()=>randomBytes(24).toString('hex');
+const awards=[100,80,60,50,45,40,36,32,29,26];
+let engine;
+async function getEngine(){return engine??=await import('../telemark-engine/online-engine.js');}
+const fail=m=>{throw Error(m)};
+const scoreTotal=(r,id)=>Math.round((r.scores[id]||[]).reduce((a,s)=>a+(s?.points??0),0)*10)/10;
+const scoresSorted=r=>r.players.map(p=>({id:p.id,name:p.name,jumps:r.scores[p.id]||[],total:scoreTotal(r,p.id)})).sort((a,b)=>b.total-a.total);
+const validFrames=a=>Array.isArray(a)&&a.length<=6000&&a.every(f=>f&&typeof f.left==='boolean'&&typeof f.right==='boolean'&&Number.isInteger(f.dy)&&f.dy>=-128&&f.dy<=127);
+const cleanFrames=a=>a.map(({left,right,dy})=>({left,right,dy}));
+function outfit(o){const out={};for(const k of ['pants','sleeves','gloves','helmet','skis'])out[k]=Number.isInteger(o?.[k])&&o[k]>=0&&o[k]<12?o[k]:0;return out;}
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=randomInt(i+1);[a[i],a[j]]=[a[j],a[i]];}return a;}
+function openTurn(r){r.serial++;r.turn={serial:r.serial,seed:r.seeds[r.round-1],started:0,opened:Date.now(),inputs:[]};}
+function nextHill(r){r.round=1;r.pos=0;r.scores={};r.seeds=[randomInt(0,0x100000000),randomInt(0,0x100000000)];r.order=r.event===0?shuffle(r.players.map(p=>p.id)):r.players.slice().sort((a,b)=>b.cup-a.cup).reverse().map(p=>p.id);r.status='running';openTurn(r);}
+function advance(r,result){const id=r.order[r.pos],p=r.players.find(p=>p.id===id);r.scores[id]??=[];r.scores[id][r.round-1]=result;r.last={serial:r.serial,seed:r.turn.seed,hill:r.hills[r.event],player:p,score:result,inputs:r.turn.inputs};r.pos++;if(r.pos<r.order.length){openTurn(r);return;}
+ if(r.round===1){r.round=2;r.pos=0;r.order=scoresSorted(r).reverse().map(x=>x.id);openTurn(r);return;}
+ const rows=scoresSorted(r);for(let i=0;i<rows.length;i++){const rank=rows.findIndex(x=>x.total===rows[i].total);if(rows[i].jumps.some(j=>!j?.dq))r.players.find(p=>p.id===rows[i].id).cup+=awards[rank]??0;}r.turn=null;r.status=r.event+1===r.hills.length?'finished':'between';}
+function expire(r){if(r.status==='running'&&r.turn&&Date.now()-(r.turn.started||r.turn.opened)>(r.turn.started?120000:60000))advance(r,{distanceM:0,points:0,fell:false,dq:true});}
+function view(r,p,b={}){expire(r);const t=r.turn;const offset=t&&b.seenSerial===t.serial?Math.min(t.inputs.length,Math.max(0,Number(b.seen)||0)):0;return {code:r.code,host:r.host,me:p.id,players:r.players.map(({secret,...x})=>x),hills:r.hills,status:r.status,event:r.event,round:r.round,serial:r.serial,current:r.status==='running'?r.order[r.pos]:null,seed:t?.seed??0,started:!!t?.started,remaining:t?Math.max(0,Math.ceil(((t.started?120000:60000)-(Date.now()-(t.started||t.opened)))/1000)):0,rows:scoresSorted(r),last:r.last?{serial:r.last.serial,seed:r.last.seed,hill:r.last.hill,player:(({secret,...x})=>x)(r.last.player),score:r.last.score}:null,live:t&&t.started&&r.order[r.pos]!==p.id?{serial:t.serial,offset,inputs:t.inputs.slice(offset)}:null,ack:t&&r.order[r.pos]===p.id?t.inputs.length:0};}
+function add(r,b){if(r.status!=='lobby'||r.players.length>=10)fail('Pokój pełny lub zawody trwają.');const name=String(b.name??'').trim().replace(/[\x00-\x1f\x7f]/g,'').slice(0,24);if(!name)fail('Podaj nick.');if(r.players.some(p=>p.name.toLowerCase()===name.toLowerCase()))fail('Nick jest zajęty.');const p={id:key().slice(0,16),secret:key(),name,ready:r.players.length===0,outfit:outfit(b.outfit),cup:0};r.players.push(p);return p;}
+export function roomApiFactory(physics){return (action,b)=>{
+ for(const [c,r] of rooms)if(Date.now()-r.touched>7200000)rooms.delete(c);
+ if(action==='catalog')return {hills:physics.hills};
+ if(action==='create'){if(rooms.size>=100)fail('Za dużo pokojów.');let code;do{code=randomBytes(3).toString('hex').toUpperCase()}while(rooms.has(code));const r={code,host:'',players:[],status:'lobby',hills:[physics.hills[0].id],event:0,round:1,serial:0,scores:{},order:[],pos:0,turn:null,last:null,touched:Date.now()};const p=add(r,b);r.host=p.id;rooms.set(code,r);return {session:{code,token:p.secret},state:view(r,p)};}
+ const r=rooms.get(String(b.code||'').trim().toUpperCase());if(!r)fail('Nie znaleziono pokoju.');r.touched=Date.now();
+ if(action==='join'){const p=add(r,b);return {session:{code:r.code,token:p.secret},state:view(r,p)};}
+ const p=r.players.find(p=>p.secret===b.token);if(!p)fail('Sesja wygasła.');expire(r);
+ const host=p.id===r.host;
+ if(action==='leave'){if(r.status==='lobby'){r.players=r.players.filter(x=>x!==p);if(!r.players.length)rooms.delete(r.code);else if(host)r.host=r.players[0].id;}return {ok:true};}
+ if(action==='ready'){if(r.status!=='lobby')fail('Konkurs trwa.');p.ready=!!b.ready;return view(r,p);}
+ if(action==='config'){if(!host||r.status!=='lobby')fail('Tylko gospodarz.');if(!Array.isArray(b.hills)||!b.hills.length||b.hills.length>23||new Set(b.hills).size!==b.hills.length||b.hills.some(id=>!physics.hills.some(h=>h.id===id)))fail('Wybierz skocznie.');r.hills=[...b.hills];return view(r,p);}
+ if(action==='start'){if(!host||r.status!=='lobby'||r.players.length<2||r.players.some(x=>!x.ready))fail('Potrzeba co najmniej dwóch gotowych graczy.');r.event=0;r.players.forEach(p=>p.cup=0);nextHill(r);return view(r,p);}
+ if(action==='next'){if(!host||r.status!=='between')fail('Tylko gospodarz może rozpocząć kolejny konkurs.');r.event++;nextHill(r);return view(r,p);}
+ if(action==='rematch'){if(!host||r.status!=='finished')fail('Puchar jeszcze trwa.');r.status='lobby';r.players.forEach(x=>{x.ready=x.id===r.host;x.cup=0});r.scores={};r.last=null;r.event=0;r.round=1;return view(r,p);}
+ if(action==='replay'){if(!r.last||r.last.serial!==b.serial)fail('Powtórka nie jest już dostępna.');return {inputs:r.last.inputs,seed:r.last.seed,hill:r.last.hill};}
+ if(action==='sync'){
+  if(b.frames!==undefined&&r.status==='running'&&r.order[r.pos]===p.id&&r.turn?.serial===b.serial&&r.turn.started){const t=r.turn;if(!validFrames(b.frames)||b.frames.length>400||!Number.isInteger(b.offset)||b.offset<0||b.offset>t.inputs.length||b.offset+b.frames.length>6000)fail('Błędna sekwencja inputów.');const overlap=Math.min(t.inputs.length-b.offset,b.frames.length);for(let i=0;i<overlap;i++){const a=t.inputs[b.offset+i],f=b.frames[i];if(a.left!==f.left||a.right!==f.right||a.dy!==f.dy)fail('Niespójne inputy.');}t.inputs.push(...cleanFrames(b.frames.slice(overlap)));}
+  return view(r,p,b);}
+ if(action==='finish'&&r.last?.serial===b.serial&&r.last.player.id===p.id)return view(r,p);
+ if(r.status!=='running'||r.order[r.pos]!==p.id||r.turn?.serial!==b.serial)fail('To nie twoja kolej.');
+ const t=r.turn;
+ if(action==='begin'){if(t.started)fail('Próba już trwa. W razie rozłączenia poczekaj na upływ limitu.');t.started=Date.now();return view(r,p);}
+ if(action==='forfeit'){advance(r,{distanceM:0,points:0,fell:false,dq:true});return view(r,p);}
+ if(action==='finish'){if(!t.started||!validFrames(b.inputs)||!b.inputs.length||b.inputs.length<t.inputs.length)fail('Brak poprawnego zapisu skoku.');if(b.inputs.length/70*1000>Date.now()-t.started+3000)fail('Zapis skoku jest zbyt szybki.');for(let i=0;i<t.inputs.length;i++){const a=t.inputs[i],f=b.inputs[i];if(a.left!==f.left||a.right!==f.right||a.dy!==f.dy)fail('Niespójny zapis skoku.');}const inputs=cleanFrames(b.inputs);const result=physics.scoreInput(r.hills[r.event],t.seed,inputs);t.inputs=inputs;advance(r,result);return view(r,p);}
+ fail('Nieznana operacja.');
+};}
+let api;
+export async function onlineApi(action,b){if(!api)api=roomApiFactory(await getEngine());return api(action,b);}
