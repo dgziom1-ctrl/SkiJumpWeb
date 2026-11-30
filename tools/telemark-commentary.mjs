@@ -52,10 +52,10 @@ export function outcome(r,result,before,after,k){
  if(!clip&&result.fell)clip=pick(['fall'],ratio<.65?.78:.58);
  if(!clip&&newLeader&&!result.fell)clip=pick(dominant?['new_leader','dominant_lead']:['new_leader'],dominant?.65:.35);
  if(!clip&&!result.fell&&ratio<.55&&chance(seed+'|verybad',.85))clip=pick(['very_short_result','very_bad_result','bad_result','short_result'],.85);
- if(!clip&&!result.fell&&ratio>=.55&&ratio<.78&&chance(seed+'|bad',.60))clip=pick(['short_result','bad_result'],.62);
- if(!clip&&!result.fell&&ratio>=1.12&&chance(seed+'|great',.72))clip=pick(['great_result','good_result'],ratio>=1.25?.8:.48);
+ if(!clip&&!result.fell&&ratio>=.55&&ratio<.78&&chance(seed+'|bad',.62))clip=pick(['short_result','bad_result'],.62);
+ if(!clip&&!result.fell&&ratio>=1.12&&chance(seed+'|great',.74))clip=pick(['great_result','good_result'],ratio>=1.25?.8:.48);
  if(!clip&&!result.fell&&result.savedLanding&&chance(seed+'|saved',.45))clip=pick(['saved_landing'],.55);
- if(!clip&&!result.fell&&ratio>=.78&&chance(seed+'|normal',.20)){
+ if(!clip&&!result.fell&&ratio>=.78&&chance(seed+'|normal',.22)){
   const events=[];if(result.landing==='telemark')events.push('telemark');else if(result.landing==='parallel')events.push('parallel_landing');if(ratio>=1)events.push('good_result');
   if(!newLeader&&rival.length&&after[0].id!==id&&ratio>=.88)events.push('not_leader');
   clip=pick(events,.22);
