@@ -44,7 +44,7 @@ try {
   fs.writeFileSync(path.join(tvDir,'layout.json'),execFileSync('unzip',['-p',path.join(root,'tv-assets.zip'),'layout.json']));
   run('git',['add','-f','public/tv-assets']);
   fs.mkdirSync(path.join(cwd,'online-host'),{recursive:true});
-  for(const name of ['telemark-rooms.mjs','telemark-online.test.mjs','build-telemark.mjs','telemark-menu-patch.mjs','telemark-online-patch.mjs','online-server.mjs'])fs.copyFileSync(path.join(root,'tools',name),path.join(cwd,'online-host',name));
+  for(const name of ['telemark-rooms.mjs','telemark-commentary.mjs','telemark-online.test.mjs','build-telemark.mjs','telemark-menu-patch.mjs','telemark-online-patch.mjs','online-server.mjs'])fs.copyFileSync(path.join(root,'tools',name),path.join(cwd,'online-host',name));
   run('git',['add','src','online-host']);
   run('git',['-c','user.name=Build','-c','user.email=build@example.invalid','commit','-qm','Compact Polish menu and exact corresponding source']);
   pnpm('install','--frozen-lockfile');
@@ -59,6 +59,12 @@ try {
   const stage=fs.mkdtempSync(path.join(root,'dist-telemark-'));
   try{
     fs.cpSync(tvDir,path.join(stage,'tv-assets'),{recursive:true});
+    const kitZip=path.join(root,'music-kits.zip');
+    if(fs.existsSync(kitZip)){
+      const m=JSON.parse(execFileSync('unzip',['-p',kitZip,'manifest.json'],{encoding:'utf8'}));const dir=path.join(stage,'music-kits');fs.mkdirSync(dir,{recursive:true});const clips=[];
+      for(const c of m.clips??[]){if(!/^kit-[0-9]{2}$/.test(c.id)||c.file!==c.id+'.mp3'||typeof c.name!=='string')continue;try{const bytes=execFileSync('unzip',['-p',kitZip,c.file],{maxBuffer:2*1024*1024});if(bytes.length!==c.bytes||bytes.length<1000)continue;fs.writeFileSync(path.join(dir,c.file),bytes);clips.push(c);}catch{}}
+      fs.writeFileSync(path.join(dir,'manifest.json'),JSON.stringify({clips}));console.log('DSJ_MUSIC_KITS '+clips.length);
+    }else console.log('DSJ_MUSIC_KITS awaiting music-kits.zip');
     fs.writeFileSync(path.join(stage,'index.html'),'<!doctype html>\n<html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"></head><body>'+single+'</body></html>');
     run('git',['archive','--format=tar.gz','--output='+path.join(stage,'telemark-source.tar.gz'),'HEAD']);
     fs.copyFileSync(path.join(cwd,'LICENSE'),path.join(stage,'GPL-3.0.txt'));
@@ -66,7 +72,7 @@ try {
     fs.copyFileSync(fileURLToPath(import.meta.url),path.join(stage,'build-telemark.mjs'));
     fs.copyFileSync(path.join(root,'tools/telemark-menu-patch.mjs'),path.join(stage,'telemark-menu-patch.mjs'));
     fs.copyFileSync(path.join(root,'tools/telemark-online-patch.mjs'),path.join(stage,'telemark-online-patch.mjs'));
-    fs.writeFileSync(path.join(stage,'telemark-build.json'),JSON.stringify({upstream:remote,commit:sha,version:JSON.parse(fs.readFileSync(path.join(cwd,'package.json'),'utf8')).version,physics:'upstream unchanged',ui:'online-tv-v8-progression',goldenTests:'require original game and traces; not available'},null,2));
+    fs.writeFileSync(path.join(stage,'telemark-build.json'),JSON.stringify({upstream:remote,commit:sha,version:JSON.parse(fs.readFileSync(path.join(cwd,'package.json'),'utf8')).version,physics:'upstream unchanged',ui:'online-tv-v9-broadcast-audio',goldenTests:'require original game and traces; not available'},null,2));
     fs.writeFileSync(path.join(stage,'source.html'),'<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Telemark — kod źródłowy</title><h1>Telemark — kod źródłowy</h1><p>Copyright © 2026 Maciej Budzyński. GPL-3.0-or-later. Niezależny projekt inspirowany Deluxe Ski Jump 2, bez powiązania z Mediamond. Fizyka i sterowanie Telemarka nie zostały zmienione. Zmieniono menu, nazwy skoczni, dodano multiplayer, widok telewizyjny z zatwierdzonymi assetami PNG, czat i weryfikację skoków na serwerze.</p><p><a href="/telemark-source.tar.gz">Pobierz kompletny kod źródłowy tej wersji</a> · <a href="/build-telemark.mjs">Skrypt budowania</a> · <a href="/telemark-menu-patch.mjs">Modyfikacje menu</a> · <a href="/telemark-online-patch.mjs">Modyfikacje multiplayer</a> · <a href="/GPL-3.0.txt">GPL 3.0</a> · <a href="/silkscreen-OFL.txt">Licencja fontu</a></p><p>Oryginalny projekt: <a href="https://github.com/visvaya/telemark/tree/'+sha+'">Telemark '+sha+'</a>. Licencja nie obejmuje plików oryginalnego DSJ. Nie dołączamy plików EXE ani DAT.</p><p><a href="/">Wróć do gry</a></p>');
     fs.rmSync(out,{recursive:true,force:true});fs.renameSync(stage,out);
   }finally{fs.rmSync(stage,{recursive:true,force:true});}
@@ -349,17 +355,20 @@ try {
        const m=await old.json();
        if(m.version!==version||!Array.isArray(m.clips)||m.clips.length>32)throw Error('invalid cached manifest');
        fs.mkdirSync(dir,{recursive:true});
+       const verified=[];
        for(const clip of m.clips){
+         try{
          const entry=commentaryEntries.find(x=>x.id===clip.id&&x.file===clip.file);
          if(!entry)throw Error('invalid cached clip');
          const r=await remote('commentary-v2/'+entry.file);
          if(!r.ok)throw Error('cached clip unavailable');
          const b=Buffer.from(await r.arrayBuffer());
          if(!validMp3(b))throw Error('invalid cached MP3');
-         fs.writeFileSync(path.join(dir,entry.file),b);
+         fs.writeFileSync(path.join(dir,entry.file),b);verified.push({...clip,bytes:b.length});
+         }catch{console.warn('DSJ_PACK_MISSING '+String(clip.id));}
        }
-       fs.writeFileSync(path.join(dir,'manifest.json'),JSON.stringify(m,null,2));
-       archive();console.log('DSJ_PACK_REUSED '+m.clips.length);
+       fs.writeFileSync(path.join(dir,'manifest.json'),JSON.stringify({...m,clips:verified,generated:verified.length},null,2));
+       archive();console.log('DSJ_PACK_REUSED '+verified.length);
      }else if(old.status===404&&execFileSync('git',['log','-1','--format=%s'],{cwd:root,encoding:'utf8'}).trim()==="Generate one-off DSJ commentary v2 pack with existing host voice"&&process.env.ELEVENLABS_API_KEY){
        fs.mkdirSync(dir,{recursive:true});
        const clips=[];let attemptedCharacters=0,stopReason=null;
