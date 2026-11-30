@@ -1,167 +1,167 @@
-# SkiJumpWeb 0.5.0
+# Telemark
 
-**Classic UI update:** fixed 320×200 menu coordinates, authored bitmap skin, static twin-jump backdrop, keyboard/touch navigation, native form editing, compact settings tabs, and replay metadata/deletion flows. See [Classic UI](docs/CLASSIC-UI.md) for implementation, npm API and exact-original fidelity boundaries.
+A ski jumping game for the browser. Its jump physics is a faithful port of Deluxe Ski Jump 2 (v2.10P, DOS, 2001),
+reconstructed from an analysis of the original executable and checked against the original game frame by frame.
+Graphics, interface and sound are new, made in the style of the original.
 
+![A jumper in flight over the built-in practice hill at dusk, in snowfall](docs/screenshot.png)
 
-**[Play in your browser](https://wieslawsoltes.github.io/SkiJumpWeb/)** · [Standalone HTML](https://wieslawsoltes.github.io/SkiJumpWeb/SkiJumpWeb.html) · [Source ZIP](https://wieslawsoltes.github.io/SkiJumpWeb/downloads/SkiJumpWeb-source.zip) · [npm packages](https://wieslawsoltes.github.io/SkiJumpWeb/downloads/SkiJumpWeb-npm-packages.zip)
+Telemark is a working title.
 
-[![Build, test and package](https://github.com/wieslawsoltes/SkiJumpWeb/actions/workflows/ci.yml/badge.svg)](https://github.com/wieslawsoltes/SkiJumpWeb/actions/workflows/ci.yml) [![GitHub Pages](https://github.com/wieslawsoltes/SkiJumpWeb/actions/workflows/pages.yml/badge.svg)](https://github.com/wieslawsoltes/SkiJumpWeb/actions/workflows/pages.yml)
+## Status
 
-A playable, independent Deluxe Ski Jump 2–style recreation, implemented in HTML, JavaScript and WebGPU. Version **0.4.0**. Ten reusable MIT-licensed npm packages, with no external runtime assets or downloads.
+As of 2026-11-14: in active development. Since late October the work has gone mainly into the reliability of the
+browser tests, of offline play and of updates; the next feature is team competitions (see "Plans").
 
-**This is not a verified full-fidelity clone.** The 32 country/K-point roster entries match the publisher's public list. Hill geometry, physics, scenery, glyphs and sounds are newly authored approximations. Menus follow the original yellow-on-gray/pixel presentation, not a pixel-perfect reconstruction of every original screen. Original `.rpl` files, original saves and Mediamond online records are not supported. See [the fidelity matrix](docs/FIDELITY.md).
+- Playable: training mode on 23 built-in hills (K50 to K300) and on the 37 original hills, a replay of the last jump
+  (pause, half and quarter speed), the original's `.rpl` replays from your own copy of the game, and competitions
+  of two rounds against up to eight computer jumpers with the original's levels and steering (or, as an option, the
+  same jumpers landing later and falling less often): one hill, or a World Cup over several hills (also the
+  original's double cup) with cup points, standings and a podium.
+- A competition is kept on the device between visits and can be saved to a file and read on another device.
+- Not there yet: team competitions.
+- Playable at <https://telemark.visvaya.workers.dev> since 2026-10-13. The page can be installed and works
+  offline after the first visit; every change on the default branch is published there once its checks pass
+  (`docs/deployment.md`). Checked by hand on one iPhone and in one desktop browser; not yet on Android.
+- Every published change of the game gets a version number, shown in the game and listed under the
+  repository's releases.
 
-## New in 0.3.0 — documented original behavior
+## Features
 
-The publisher's 2.10 manual was checked directly. The new profile implements the
-15-second start window (blinking at ten seconds remaining), disqualification,
-two-button timed landing gestures, documented distance coefficients and the first
-four team-cup awards. A compact gameplay HUD, observed main-menu order and
-four-page/eight-row records view replace enhanced overlays in the classic view.
-Separate LEFT/RIGHT touch pads expose the same two-input sequence on mobile.
+- Jump physics, wind, landing and judges' notes identical to DSJ2 v2.10P (deterministic on every device).
+- 23 built-in hills, from K50 to ski flying hills of K300; the 37 hills of the original become available when you load `Dsj.exe` from your own copy
+  of the game. The file is read in the browser and kept only there; nothing from the original is distributed.
+- Mouse, keyboard and touch controls; on phones tilt steering by default, with the finger as the fallback and the
+  choice; haptics where supported.
+- Pixel graphics with a responsive width, time of day (day, dusk, night) and weather (snow, fog).
+- Synthesised sound (Web Audio, no recordings).
+- A replay of the last jump, with pause, slow motion and a slider under the picture to any moment; the original's `.rpl` replays play the same way, on
+  the hills of your `Dsj.exe`. The replay of each hill record is kept on its own, other jumps by hand or as the
+  last few, with an optional clean-up by age and by size; replays go to a file and come back from one, to move them
+  to another device (one file, or a ZIP archive with a file for each), and are stored compactly (presses as runs,
+  mouse motion only where the jump reacts to it); replays read from files have a group of their own. A replay shows the time of day and the
+  weather its jump had. The export of a jump to a `.rpl` file of the original game is written but not offered
+  for now: some jumps are still refused although the format could hold them.
+- A ghost of the hill record: the record's jump runs beside each training jump, leaving the gate with you.
+- Hill records, outfit colours and settings saved locally.
+- Installable on a phone's home screen; after the first visit it starts and plays without a network.
 
-New installations use the new rules, compact presentation and two-button controls.
-Existing settings/cups and low-level SDK callers keep legacy rules. Select
-**Options → DSJ 2.10 Profile** to switch an existing installation. Records and
-ghosts are partitioned by rules/assistance; old scores are not relabelled.
+## Plans
 
-The original numerical input tolerance, stance/impact model, hill-class boundaries,
-aerodynamics, geometry and assets are **not recovered**. See the
-[primary-source and reconstruction register](docs/REFERENCE-DSJ210.md) for the
-precise distinction between documented rules and authored parameters. New v2
-replays store the start clock and per-foot state; old v1 replays remain supported.
+As of 2026-11-14. These are plans, not promises, and their order can change.
 
-## New in 0.2.0
+- **Team competitions** as in the original: a team contest on one hill first, then a team World Cup over several
+  hills.
+- **Players and records:** names, outfits and nationality for each player and computer jumper, as the original's
+  editor allows; hill records that count only in competitions, with a table of local records that can be cleared.
+- **Training tools:** setting the wind's direction and strength, another attempt in the same conditions, distances
+  to two decimal places.
+- **Hills inspired by real ones**, held to the same rules as the generated hills.
+- **Sound:** refined synthesised sounds, sounds in the menus, and optionally the original's samples read from the
+  player's own copy of the game, the way its hills are.
+- **Online multiplayer across devices:** players on phones, tablets and computers, in any supported browser,
+  compete on the same hills. The jump physics gives the same result on every device, so a server can set the hill,
+  the seed and the wind and recompute each jump from the player's input instead of trusting a reported result.
+  The first step is planned as a daily or weekly challenge with one attempt, a results table and replays to watch;
+  later ideas include rivals' ghosts during a jump, online seasons, private leagues and teams.
+- **Later:** an English version (after the first multiplayer release), a list of changes inside the game, and a
+  backup of all the player's data in one file.
 
-The tour editor preserves preset ordering and supports up to 64 events, repeated hills, reordering, duplication, deterministic shuffling, JSON import/export and 20 locally saved named tours. World/team cups now include a bibbed start list, previous-round results, live standings, round transitions, event history, four-athlete team breakdowns and CSV export. Watched CPU jumps can be skipped with Space or the touch-friendly SKIP button; the current simulation finishes and submits once.
+## Development
 
-Practice has a last-50-attempt session table, landing rate/mean distance and deterministic SAME WIND retries. Records include a top-ten display per hill, up to 64 retained personal bests, aggregate personal distances and direct playback of the overall-record ghost. Replay entries can be renamed independently of their recorded player identity.
-
-Replay controls add reverse playback, exact recorded-frame stepping, phase markers and adjustable flight-only/full-range loops. Left/Right steps samples; Home/End seeks bounds; T seeks the first flight sample; L seeks the landing transition. The FLIGHT marker is not a reconstructed original takeoff-button timestamp. Classic mouse commands react only to new primary/secondary presses, never releases or the middle button.
-
-These are working features of this independent implementation. Their presence is not evidence of exact original-menu, physics, hill-geometry or binary-format equivalence. See [CHANGELOG](CHANGELOG.md) and [fidelity boundaries](docs/FIDELITY.md).
-
-## 0.4.0 rendering update
-
-Classic mode has a shared perspective scene on WebGPU, WebGL2 and software:
-layered inrun sidewalls and concrete supports, continuous landing walls, green
-marks/red K line, branch-fan trees, articulated projected shadows, deterministic
-snow and common palette/dither/fog equations. The software fallback now has true
-frustum clipping, perspective interpolation and depth testing, without reducing
-scene detail. All 32 hills have explicit visual descriptors and provenance.
-
-Finland, Switzerland, Czech Republic and Belarus inrun color families were
-observed directly; the other 28 assignments and every original geometry/camera
-remain unverified. See [rendering fidelity and acceptance](docs/RENDERING-FIDELITY.md).
-Cross-backend image regression covers 384 fixtures per backend; this is separate
-from original-game matching. Exact all-level visual parity is **not** established.
-
-## Play immediately
-
-Open **`SkiJumpWeb.html`** in a browser. It contains the entire game: no server, installation, font download, texture download or audio download is needed. Local-storage availability depends on the browser's file/private-mode policies; the game remains playable in memory if storage is denied.
-
-For a normal hosted origin and the preferred WebGPU environment:
+Requirements: Node 26.12.1 or newer, pnpm 12.
 
 ```sh
-npm run build
-npm start
+pnpm install
+pnpm dev            # development server
+pnpm typecheck
+pnpm lint
+pnpm format         # rewrite the sources in the project's format (oxfmt)
+pnpm check:unused   # unused files, exports and dependencies (knip)
+pnpm check:duplicates  # duplicated code (jscpd); src/sim is exempt, the port repeats where the original does
+pnpm test
+pnpm test:coverage  # the tests with the coverage floor for src/sim, as in CI
+pnpm test:browser:edge  # the built game in Microsoft Edge on desktop and phone profiles (Playwright)
+pnpm test:browser   # the same in Chromium, Firefox and WebKit, as in CI; needs Playwright's browsers
+pnpm test:scripts   # tests of the build, release and deployment scripts
+pnpm build          # production build in dist/, with the service worker and the release record
+pnpm check:dist     # dist/ holds exactly the build's files, within the size budgets
+node scripts/check-doc-links.mjs  # relative links and backticked repository paths in the Markdown files exist
+node scripts/serve-dist.mjs  # the build at http://127.0.0.1:4317, served the way the host serves it
+pnpm build:single   # the build packed into one HTML file, in dist-single/
 ```
 
-Open **http://localhost:4173**. No `npm install` is needed for these commands. To open the hosted game on a phone with WebGPU, deploy `dist/` over HTTPS. A plain HTTP LAN address uses the available fallback rather than promising WebGPU access. The app supports portrait and landscape, including rotation during an active jump.
+Tests that compare the port with the original game need its files and recorded traces; without them they are
+skipped. See `docs/testing.md`.
 
-The build also emits a service worker and manifest. After a successful hosted visit and cache installation, the static game can be opened offline. Installation/fullscreen behavior depends on the browser and device.
+## Repository layout
 
-## Play controls
-
-| Action | Keyboard / mouse | Touch |
-|---|---|---|
-| Start | Space or click | START |
-| Take off at the lip | Space; modern left click; classic both mouse buttons | JUMP; classic two-thumb chord |
-| Balance | Gently move mouse down to lean forward, up to raise the nose; arrow keys | Drag vertically; optional permission-gated tilt |
-| Telemark landing | Classic: one mouse button then the other (either order); Z shortcut | LEFT then RIGHT or reverse; TELEMARK shortcut |
-| Safer parallel landing | X; modern right click; classic both buttons | TWO FEET |
-| Pause / camera / practice retry | P or Escape / C / R | Toolbar / pause menu |
-| Mute / fullscreen | M / F | Options / toolbar |
-
-A gamepad uses the left stick for balance, A for start/takeoff/telemark, B for parallel landing and Start for pause. Optional motion controls and fullscreen require browser support; they are not prerequisites for play.
-
-Take off close to the lip, make small balance corrections, and prepare the landing roughly a quarter-second before contact. Early landing preparation reduces lift. Missing a landing command, hard impact or severe imbalance causes a fall. Flight assistance is optional and **practice-only**; assisted records are kept separately.
-
-## Implemented game features
-
-All **32 hills**, from England K50 to Slovenia K250, are selectable immediately. Each has its own K-point, authored inrun/landing profile, scenery seed and environment category. Practice supports hill/player selection, adjustable wind and starting gate, same-seed retry, takeoff/flight guides and a personal-best ghost.
-
-World Cup supports custom multi-hill tours, 1–16 local human players, CPU opponents up to a 64-jumper total field, two rounds, a top-30 final with ties, reverse final order and accumulated cup standings. Team Cup has four-athlete teams, CPU-filled teams, four groups per round and an eight-team final with ties. An interrupted cup is saved locally; unfinished jumps restart from the gate on resumption rather than restoring a mid-air frame.
-
-Results include distance, five judge marks with highest/lowest discarded, distance/style points, takeoff quality, wind and landing status. Local records exclude falls. Save files and cup results can be exported. Player names, countries, teams and suit/helmet/ski colors are editable.
-
-Replays can be stored locally, imported/exported as `.sjr.json`, scrubbed, looped and viewed at ±0.25×–4× speed using four cameras. The library retains up to 20 saved replays. Records retain per-hill ghosts separately. Backup export includes settings, players, records, personal leaderboards, named tours, statistics and the cup save; export replays separately.
-
-## Reusable npm SDK
-
-| Package | Responsibility |
+| Path | Contents |
 |---|---|
-| `@wieslawsoltes/ski-core` | Fixed clock, deterministic RNG, events and math |
-| `@wieslawsoltes/ski-hills` | Hill catalog and smooth arc-length profiles |
-| `@wieslawsoltes/ski-physics` | Inrun, takeoff, flight, landing, scoring and CPU control |
-| `@wieslawsoltes/ski-competition` | Individual/team cups, ordered tours and serialization |
-| `@wieslawsoltes/ski-replay` | Recording, validation, seeking, exact samples and interpolation |
-| `@wieslawsoltes/ski-renderer` | WebGPU, WebGL2 and software rendering |
-| `@wieslawsoltes/ski-audio` | Procedural Web Audio mixer and effects |
-| `@wieslawsoltes/ski-input` | Mouse, keyboard, touch, gamepad and motion |
-| `@wieslawsoltes/ski-storage` | Local persistence, records, tours, ghosts and backups |
-| `@wieslawsoltes/ski-ui` | Authored bitmap lettering and HUD |
+| `src/sim` | the port of the original physics and jump logic |
+| `src/original` | readers for the player's original files |
+| `src/game`, `src/render`, `src/audio`, `src/ui` | game session, pixel renderer, sound, React screens |
+| `src/storage` | local saves |
+| `src/pwa` | service worker registration, offline state, the picture the icons are made of |
+| `public` | web manifest, icons, the host's headers file |
+| `tools/re` | reverse-engineering tools (disassembler, headless DOS emulator, trace capture) |
+| `tools/font` | generators of the screens' font (from the jump picture's own glyphs) and of the Polish letters for the Silkscreen font |
+| `scripts` | the release step and service worker, checks of the build and of a deployment, the test server, the single-file build |
+| `deploy` | the pinned deployment tool and its configuration |
+| `docs` | specifications and guides, see below |
 
-Every package has an ESM entry point, TypeScript declarations, a README/example, license and explicit dependency metadata. All ten packages and their internal dependencies use **0.4.0**. The ten **`.tgz` tarballs are included under `artifacts/`**. They are **not already published to npm**.
+## Documentation
 
-```sh
-npm test                          # 233 deterministic Node tests; links workspace packages locally
-npm run verify                    # publication-file checks, syntax checks, tests and build
-npm run pack:all                   # regenerate ten npm tarballs, removing stale versions
-node tools/verify-packages.mjs     # install/import tarballs in an isolated offline consumer
-node tools/verify-packages.mjs --types  # also run strict TypeScript checking; tsc must be installed
-```
+The notes in `docs` are in English.
 
-To consume the SDK without publishing it, install all ten tarballs together in another project:
+| File | Question it answers |
+|---|---|
+| `docs/physics-spec.md` | How does the original move the jumper on the inrun, in flight and on landing? |
+| `docs/hill-format.md` | Where does the original keep its hills and how are they read? |
+| `docs/hills.md` | How are the game's own hills described, which rules must they pass, and how are they generated? |
+| `docs/jump-scene.md` | How does the original draw the jump scene, and where does the port differ? |
+| `docs/jumper-figure.md` | How is the jumper drawn from a pose? |
+| `docs/replay-format.md` | How are the original `.rpl` replays encoded? |
+| `docs/testing.md` | Which tests exist, what do they need and how are they run? |
+| `docs/deployment.md` | What is in a release, how does the game work offline and update, how is it deployed and rolled back? |
 
-```sh
-npm install /absolute/path/to/SkiJumpWeb/artifacts/*.tgz
-```
+## Contributing
 
-A minimal headless engine example:
+Contributions are welcome; how to report a bug, propose a change and open a pull request is described in
+[CONTRIBUTING.md](CONTRIBUTING.md). `master` changes only through pull requests merged by squash, and the pull
+request title (Conventional Commits) becomes the commit. CI runs the checks listed under "Development", plus
+`pnpm format:check`, a dependency audit, a secret scan, an audit of its own workflows (actionlint, zizmor) and a
+check for em dashes and emoji; on `master` the same run can then publish the package it has just tested
+(`docs/deployment.md`). `git blame` skips the commit that formatted the whole tree after
+`git config blame.ignoreRevsFile .git-blame-ignore-revs` (GitHub does so by itself). Security reports: see
+`SECURITY.md`.
 
-```js
-import { JumpSimulation, CPUController, FIXED_DT } from '@wieslawsoltes/ski-physics';
+## Credits
 
-const sim = new JumpSimulation('fin', { seed: 42 });
-const cpu = new CPUController(42, 0.9);
-while (sim.state.phase !== 'finished') {
-  cpu.update(sim, FIXED_DT);
-  sim.step(FIXED_DT);
-}
-console.log(sim.result);
-```
+Telemark follows Deluxe Ski Jump 2 (v2.10P for DOS, 2001), made by Jussi Koskela (Mediamond), with photographs
+by Kalevi Koskela; the Polish translation of v2.10P is by Piotr "V-car" Wikarek. Its jump physics is ported from
+that game. Without Deluxe Ski Jump this game would not exist: thank you.
 
-Publication is deliberately opt-in: review namespace ownership, versions, licenses and npm authentication, then run `node tools/publish.mjs --confirm`. Without `--confirm`, it publishes nothing. GitHub Actions validates Node 20/22/24, independently installed npm tarballs, browser workflows and a dedicated secure-origin WebGPU suite. Pushes to `main` redeploy the game and checksum-verified downloads to GitHub Pages. npm registry publication remains opt-in; packing and deploying the game do not publish packages to npm.
+Telemark is made by Maciej Budzyński.
 
-## Rendering and performance architecture
+## Legal
 
-The preferred backend is actual WebGPU: batched static terrain/structures, a small dynamic skier/shadow buffer, flat-shaded low-resolution 3D, depth testing and a GPU compute snow system. Static geometry is uploaded when changing hills, not every frame. Dynamic, uniform and weather upload arrays are reused. This is not a claim of an allocation-free render loop. WebGL2 uses the same geometry; a full-detail depth-tested software rasterizer is the last fallback. Device-loss recovery releases stale GPU resources and selects a usable fallback.
+This is an independent project, not affiliated with the authors or publishers of Deluxe Ski Jump.
+Deluxe Ski Jump is a name of its respective owner and is used here only to describe compatibility. The repository
+contains no files from the original game; the game reads them from the player's own copy, locally.
 
-Simulation is a bounded-catch-up **120 Hz CPU fixed step**, independent of display frame rate. It is intentionally not a GPU physics implementation. Menus render at a reduced cadence. Resolution choices are classic 320×200 in 8:5 landscape, sharp 640×400, or capped adaptive; portrait adapts the render surface and enlarges HUD lettering. Audio is synthesized after interaction and has a bounded voice budget.
+The pixel font is Silkscreen with added Polish letters, under the SIL Open Font License 1.1 (`src/ui/fonts/OFL.txt`;
+the built game carries the same text as `licenses/silkscreen-ofl.txt`). The screens' headings and choices use the
+jump picture's own font, generated from `src/render/pixel-font.ts` by `tools/font/make_screen_font.py` and licensed
+with the rest of the game.
 
-These architectural choices reduce work; they are **not a guarantee of a particular frame rate on every mobile device**.
+## License
 
-## Validation and limitations
+Copyright (C) 2026 Maciej Budzyński.
 
-**233 Node tests pass**, including every hill, deterministic inputs, extreme winds, scoring, team/individual qualification, complete 32- and 64-event cups, replay validation and storage failures. **33 baseline, 36 feature-workflow and 35 fidelity-focused Chromium checks pass** using desktop and mobile touch emulation. The additional suite exercises ordered tours, cup state transitions, CPU skipping, event/team drilldowns, practice statistics, record ghosts and replay frame controls. All ten packed SDKs install and import in an isolated offline consumer, with strict TypeScript declarations checked against that consumer.
+This program is free software: you can redistribute it and/or modify it under the terms of the GNU General Public
+License as published by the Free Software Foundation, either version 3 of the License, or (at your option) any
+later version. It is distributed without any warranty. See `LICENSE` for the full text.
 
-**Hosted WebGPU validation passed on Chromium using Google's SwiftShader adapter.** The suite executed actual WebGPU rendering and compute across all 32 hills in four weather modes, rendered a complete jump through landing, resized portrait/landscape surfaces, checked validation error scopes, deliberately destroyed the device, and recovered to WebGL2. The Pages workflow now requires this suite to pass rather than accepting an unavailable adapter as a successful GPU test. See [the recorded GPU report](artifacts/browser-webgpu.json), [release evidence](artifacts/release.json) and [testing notes](docs/TESTING.md). Subsequent Pages runs place fresh reports in downloadable source and workflow artifacts without committing generated captures on every build.
-
-SwiftShader validates browser API/shader behavior, **not physical GPU performance or drivers**. The local offline host used Canvas software rendering; hosted baseline checks used WebGL2. Backend identities are recorded in the reports. Physical iOS/Android devices, Safari, gamepad hardware, motion permission prompts, installed-PWA behavior and real hardware device loss still need device validation. No test here establishes original DSJ2 pixel, physics, hill-geometry or binary-format equivalence.
-
-## Layout
-
-`packages/` contains the reusable SDK; `app/` the game frontend; `tools/` the zero-dependency builder/server/packager; `tests/` the test suites; `docs/` the architecture, roster and fidelity notes; `dist/` the deployable game; `SkiJumpWeb.html` the standalone build.
-
-Original reference: [Mediamond DSJ2](https://www.mediamond.fi/dsj2/), [gallery](https://www.mediamond.fi/dsj2/gallery/), [32-hill selector](https://www.mediamond.fi/dsj2/hillrecords/?act=Show&group=0&list=32). This implementation is independent and not endorsed by Mediamond.
+The license covers this project's own code and documentation. It does not cover the original game, and the font
+keeps its own license (see Legal).

@@ -1,0 +1,15 @@
+{
+  "$schema": "./node_modules/oxfmt/configuration_schema.json",
+  "printWidth": 120,
+  "sortPackageJson": false,
+  "ignorePatterns": [
+    "*.md",
+    "playwright-report",
+    "test-results",
+    "playwright-report-perf",
+    "test-results-perf",
+    "e2e/.sim-harness",
+    "e2e/.pwa-releases",
+    "dist-single"
+  ]
+}

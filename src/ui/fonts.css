@@ -1,0 +1,72 @@
+/*
+ * The fonts are part of this stylesheet (vite.config.ts inlines them), so no screen is ever laid out in the
+ * fallback font first and then moved when the web font arrives. Only the woff2 files: every browser that runs
+ * the game reads them.
+ */
+
+/* Silkscreen 400, the unicode ranges of its two files as @fontsource/silkscreen declares them. */
+@font-face {
+  font-family: "Silkscreen";
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+  src: url("@fontsource/silkscreen/files/silkscreen-latin-ext-400-normal.woff2") format("woff2");
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F,
+    U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "Silkscreen";
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+  src: url("@fontsource/silkscreen/files/silkscreen-latin-400-normal.woff2") format("woff2");
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC,
+    U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* Polish letters missing from Silkscreen, drawn on its pixel grid (tools/font). */
+@font-face {
+  font-family: "Telemark Polish";
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+  src: url("./fonts/telemark-polish.woff2") format("woff2");
+  unicode-range: U+0104-0107, U+0118-0119, U+0141-0144, U+015A-015B, U+0179-017C;
+}
+
+/*
+ * The screens' headings, labels and choices in the jump picture's own letters (src/render/pixel-font.ts, built by
+ * tools/font/make_screen_font.py): a colour font whose body takes the text's colour and whose shadow is palette
+ * entry 0, set for each tone below. 8 pixels to the em, so sizes that are whole multiples of 8 px keep the pixels
+ * sharp.
+ */
+@font-face {
+  font-family: "Telemark Screen";
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+  src: url("./fonts/telemark-screen.woff2") format("woff2");
+}
+
+@font-palette-values --tone-yellow {
+  font-family: "Telemark Screen";
+  override-colors: 0 #74741e;
+}
+
+@font-palette-values --tone-white {
+  font-family: "Telemark Screen";
+  override-colors: 0 #6a6a78;
+}
+
+@font-palette-values --tone-violet {
+  font-family: "Telemark Screen";
+  override-colors: 0 #5a3c8c;
+}
+
+@font-palette-values --tone-grey {
+  font-family: "Telemark Screen";
+  override-colors: 0 #44485a;
+}

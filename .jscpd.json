@@ -1,0 +1,8 @@
+{
+  "minLines": 12,
+  "minTokens": 60,
+  "threshold": 0,
+  "reporters": ["console"],
+  "gitignore": true,
+  "ignore": ["**/pnpm-lock.yaml", "**/*.snap", "**/*.md", "node_modules/**", "dist/**", "coverage/**"]
+}

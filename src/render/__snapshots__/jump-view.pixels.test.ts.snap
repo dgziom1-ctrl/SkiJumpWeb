@@ -1,0 +1,1917 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`jump view pixels > jump with a telemark landing 1`] = `
+{
+  "after the jump, notes shown": {
+    "day, clear, 256 px, mouse": "917f1dd",
+    "day, clear, 356 px, touch": "d7d00241",
+    "day, clear, 480 px, tilt": "72a6f9b4",
+    "day, clear, fog, 256 px, touch": "6f23999d",
+    "day, clear, fog, 356 px, tilt": "46de3528",
+    "day, clear, fog, 480 px, mouse": "a2c104a",
+    "day, snow, 256 px, tilt": "d5f8b10f",
+    "day, snow, 356 px, mouse": "cdec10b",
+    "day, snow, 480 px, touch": "6b97d60c",
+    "day, snow, fog, 256 px, mouse": "56d2e3f7",
+    "day, snow, fog, 356 px, touch": "42ffc3f8",
+    "day, snow, fog, 480 px, tilt": "6b7dda4c",
+    "dusk, clear, 256 px, touch": "14ee3920",
+    "dusk, clear, 356 px, tilt": "3bf07671",
+    "dusk, clear, 480 px, mouse": "69d708fd",
+    "dusk, clear, fog, 256 px, tilt": "a8640a2a",
+    "dusk, clear, fog, 356 px, mouse": "8ba998af",
+    "dusk, clear, fog, 480 px, touch": "b1d3c463",
+    "dusk, snow, 256 px, mouse": "f3f9afa3",
+    "dusk, snow, 356 px, touch": "b3a360eb",
+    "dusk, snow, 480 px, tilt": "1451e96",
+    "dusk, snow, fog, 256 px, touch": "adc3d82a",
+    "dusk, snow, fog, 356 px, tilt": "421ce3e4",
+    "dusk, snow, fog, 480 px, mouse": "f2bb68ce",
+    "night, clear, 256 px, tilt": "cafbb830",
+    "night, clear, 356 px, mouse": "db2ac191",
+    "night, clear, 480 px, touch": "976b202f",
+    "night, clear, fog, 256 px, mouse": "8503a561",
+    "night, clear, fog, 356 px, touch": "8ae9f837",
+    "night, clear, fog, 480 px, tilt": "f2d42c1f",
+    "night, snow, 256 px, touch": "d964e7d0",
+    "night, snow, 356 px, tilt": "d0395ed7",
+    "night, snow, 480 px, mouse": "d1bdbedd",
+    "night, snow, fog, 256 px, tilt": "7e798073",
+    "night, snow, fog, 356 px, mouse": "2f8e48e1",
+    "night, snow, fog, 480 px, touch": "6e318db7",
+  },
+  "distance shown, notes appearing": {
+    "day, clear, 256 px, mouse": "7accdf17",
+    "day, clear, 356 px, touch": "cfe9003",
+    "day, clear, 480 px, tilt": "bb11937b",
+    "day, clear, fog, 256 px, touch": "c6db6699",
+    "day, clear, fog, 356 px, tilt": "3927cad5",
+    "day, clear, fog, 480 px, mouse": "5e6dad20",
+    "day, snow, 256 px, tilt": "334ba4be",
+    "day, snow, 356 px, mouse": "f808b6f7",
+    "day, snow, 480 px, touch": "615d9a6b",
+    "day, snow, fog, 256 px, mouse": "a6a41769",
+    "day, snow, fog, 356 px, touch": "cd19178d",
+    "day, snow, fog, 480 px, tilt": "87cd19ec",
+    "dusk, clear, 256 px, touch": "2a53718b",
+    "dusk, clear, 356 px, tilt": "d9196404",
+    "dusk, clear, 480 px, mouse": "dd5f402e",
+    "dusk, clear, fog, 256 px, tilt": "a8f0491c",
+    "dusk, clear, fog, 356 px, mouse": "b2640b5f",
+    "dusk, clear, fog, 480 px, touch": "ef30c87a",
+    "dusk, snow, 256 px, mouse": "bd6e93ab",
+    "dusk, snow, 356 px, touch": "a0d5f2c",
+    "dusk, snow, 480 px, tilt": "c557a0ae",
+    "dusk, snow, fog, 256 px, touch": "541fb073",
+    "dusk, snow, fog, 356 px, tilt": "ed67c4b",
+    "dusk, snow, fog, 480 px, mouse": "85c1fef5",
+    "night, clear, 256 px, tilt": "3020b47b",
+    "night, clear, 356 px, mouse": "8f2f205e",
+    "night, clear, 480 px, touch": "40ff8f7e",
+    "night, clear, fog, 256 px, mouse": "d9f261f8",
+    "night, clear, fog, 356 px, touch": "7c632abb",
+    "night, clear, fog, 480 px, tilt": "5a4e2067",
+    "night, snow, 256 px, touch": "211a7e8c",
+    "night, snow, 356 px, tilt": "a85b5c36",
+    "night, snow, 480 px, mouse": "2c500a6",
+    "night, snow, fog, 256 px, tilt": "b71a0fe8",
+    "night, snow, fog, 356 px, mouse": "530069cf",
+    "night, snow, fog, 480 px, touch": "8273f2d7",
+  },
+  "flight": {
+    "day, clear, 256 px, mouse": "aac388a4",
+    "day, clear, 356 px, touch": "aa8f9a63",
+    "day, clear, 480 px, tilt": "dce8e1e",
+    "day, clear, fog, 256 px, touch": "121eed15",
+    "day, clear, fog, 356 px, tilt": "ee8c9e44",
+    "day, clear, fog, 480 px, mouse": "d5989168",
+    "day, snow, 256 px, tilt": "2a318b78",
+    "day, snow, 356 px, mouse": "2020d814",
+    "day, snow, 480 px, touch": "ee60fab9",
+    "day, snow, fog, 256 px, mouse": "d0519754",
+    "day, snow, fog, 356 px, touch": "a8935967",
+    "day, snow, fog, 480 px, tilt": "1c67a71b",
+    "dusk, clear, 256 px, touch": "d28145ed",
+    "dusk, clear, 356 px, tilt": "5032b920",
+    "dusk, clear, 480 px, mouse": "82dece39",
+    "dusk, clear, fog, 256 px, tilt": "d91dfe8f",
+    "dusk, clear, fog, 356 px, mouse": "e9e64896",
+    "dusk, clear, fog, 480 px, touch": "f6d89361",
+    "dusk, snow, 256 px, mouse": "164a6308",
+    "dusk, snow, 356 px, touch": "fd50a933",
+    "dusk, snow, 480 px, tilt": "bc11e8bd",
+    "dusk, snow, fog, 256 px, touch": "37a7c271",
+    "dusk, snow, fog, 356 px, tilt": "24242c58",
+    "dusk, snow, fog, 480 px, mouse": "b04b5d3b",
+    "night, clear, 256 px, tilt": "37326459",
+    "night, clear, 356 px, mouse": "55916cf1",
+    "night, clear, 480 px, touch": "fefed920",
+    "night, clear, fog, 256 px, mouse": "84c960ab",
+    "night, clear, fog, 356 px, touch": "54ea552a",
+    "night, clear, fog, 480 px, tilt": "cfbf4434",
+    "night, snow, 256 px, touch": "891216f1",
+    "night, snow, 356 px, tilt": "e4d999d4",
+    "night, snow, 480 px, mouse": "d129058c",
+    "night, snow, fog, 256 px, tilt": "2306a78d",
+    "night, snow, fog, 356 px, mouse": "ffad5c96",
+    "night, snow, fog, 480 px, touch": "c5daa1a9",
+  },
+  "inrun": {
+    "day, clear, 256 px, mouse": "d92e1206",
+    "day, clear, 356 px, touch": "14ff7cb2",
+    "day, clear, 480 px, tilt": "3d625318",
+    "day, clear, fog, 256 px, touch": "ab8e4b03",
+    "day, clear, fog, 356 px, tilt": "87878d95",
+    "day, clear, fog, 480 px, mouse": "216d330c",
+    "day, snow, 256 px, tilt": "ee3b64a2",
+    "day, snow, 356 px, mouse": "b4236484",
+    "day, snow, 480 px, touch": "e6db3e7e",
+    "day, snow, fog, 256 px, mouse": "67f19dac",
+    "day, snow, fog, 356 px, touch": "ceec5bd2",
+    "day, snow, fog, 480 px, tilt": "7ac6b329",
+    "dusk, clear, 256 px, touch": "ade36911",
+    "dusk, clear, 356 px, tilt": "6857a1bc",
+    "dusk, clear, 480 px, mouse": "e7146d5e",
+    "dusk, clear, fog, 256 px, tilt": "3cc740e3",
+    "dusk, clear, fog, 356 px, mouse": "17cf8b01",
+    "dusk, clear, fog, 480 px, touch": "63cba1ed",
+    "dusk, snow, 256 px, mouse": "85358086",
+    "dusk, snow, 356 px, touch": "c945b793",
+    "dusk, snow, 480 px, tilt": "df5b99b3",
+    "dusk, snow, fog, 256 px, touch": "63c718d4",
+    "dusk, snow, fog, 356 px, tilt": "80f035c8",
+    "dusk, snow, fog, 480 px, mouse": "afd3e97a",
+    "night, clear, 256 px, tilt": "ddb63c1e",
+    "night, clear, 356 px, mouse": "43dbbca4",
+    "night, clear, 480 px, touch": "b357f80c",
+    "night, clear, fog, 256 px, mouse": "f845c588",
+    "night, clear, fog, 356 px, touch": "66ebce9d",
+    "night, clear, fog, 480 px, tilt": "9bc8bd7d",
+    "night, snow, 256 px, touch": "6e96444b",
+    "night, snow, 356 px, tilt": "8c1c8800",
+    "night, snow, 480 px, mouse": "62430d2",
+    "night, snow, fog, 256 px, tilt": "ab86d58e",
+    "night, snow, fog, 356 px, mouse": "4b1e58b7",
+    "night, snow, fog, 480 px, touch": "34552f5d",
+  },
+  "landing": {
+    "day, clear, 256 px, mouse": "167a0f51",
+    "day, clear, 356 px, touch": "45e5330e",
+    "day, clear, 480 px, tilt": "71d355df",
+    "day, clear, fog, 256 px, touch": "6a0d425f",
+    "day, clear, fog, 356 px, tilt": "b813de11",
+    "day, clear, fog, 480 px, mouse": "458637a6",
+    "day, snow, 256 px, tilt": "a6e075a8",
+    "day, snow, 356 px, mouse": "327ec681",
+    "day, snow, 480 px, touch": "e039eed3",
+    "day, snow, fog, 256 px, mouse": "ea6d97a3",
+    "day, snow, fog, 356 px, touch": "c0416236",
+    "day, snow, fog, 480 px, tilt": "b031fe50",
+    "dusk, clear, 256 px, touch": "37bec75",
+    "dusk, clear, 356 px, tilt": "3044a5cf",
+    "dusk, clear, 480 px, mouse": "86db4f1e",
+    "dusk, clear, fog, 256 px, tilt": "a8c88262",
+    "dusk, clear, fog, 356 px, mouse": "8340dd1c",
+    "dusk, clear, fog, 480 px, touch": "3793c163",
+    "dusk, snow, 256 px, mouse": "a1007733",
+    "dusk, snow, 356 px, touch": "592ba1f4",
+    "dusk, snow, 480 px, tilt": "f19f0179",
+    "dusk, snow, fog, 256 px, touch": "c582020d",
+    "dusk, snow, fog, 356 px, tilt": "8ea64c",
+    "dusk, snow, fog, 480 px, mouse": "5c484e5d",
+    "night, clear, 256 px, tilt": "d7853d51",
+    "night, clear, 356 px, mouse": "e3964a5c",
+    "night, clear, 480 px, touch": "62398dad",
+    "night, clear, fog, 256 px, mouse": "766532ae",
+    "night, clear, fog, 356 px, touch": "b73efca1",
+    "night, clear, fog, 480 px, tilt": "ebfc5617",
+    "night, snow, 256 px, touch": "39036b9",
+    "night, snow, 356 px, tilt": "9e34f9e1",
+    "night, snow, 480 px, mouse": "d9eb3dbd",
+    "night, snow, fog, 256 px, tilt": "38e5cb57",
+    "night, snow, fog, 356 px, mouse": "9afb4f0f",
+    "night, snow, fog, 480 px, touch": "92ea486",
+  },
+  "outrun": {
+    "day, clear, 256 px, mouse": "cce562cc",
+    "day, clear, 356 px, touch": "552aa163",
+    "day, clear, 480 px, tilt": "f19b3549",
+    "day, clear, fog, 256 px, touch": "c68ba89d",
+    "day, clear, fog, 356 px, tilt": "3d9d8a90",
+    "day, clear, fog, 480 px, mouse": "ad123cb5",
+    "day, snow, 256 px, tilt": "eaaffc77",
+    "day, snow, 356 px, mouse": "efd97462",
+    "day, snow, 480 px, touch": "10230260",
+    "day, snow, fog, 256 px, mouse": "40372337",
+    "day, snow, fog, 356 px, touch": "cb1857d8",
+    "day, snow, fog, 480 px, tilt": "2cc2db64",
+    "dusk, clear, 256 px, touch": "b6235df3",
+    "dusk, clear, 356 px, tilt": "ca4fd756",
+    "dusk, clear, 480 px, mouse": "db02bd15",
+    "dusk, clear, fog, 256 px, tilt": "46e63959",
+    "dusk, clear, fog, 356 px, mouse": "3758d52e",
+    "dusk, clear, fog, 480 px, touch": "e4fc99c2",
+    "dusk, snow, 256 px, mouse": "a99a873f",
+    "dusk, snow, 356 px, touch": "ccded4e3",
+    "dusk, snow, 480 px, tilt": "fed6be4a",
+    "dusk, snow, fog, 256 px, touch": "c0b4ef66",
+    "dusk, snow, fog, 356 px, tilt": "5defce71",
+    "dusk, snow, fog, 480 px, mouse": "1d9538e4",
+    "night, clear, 256 px, tilt": "1ba97c4b",
+    "night, clear, 356 px, mouse": "eaed65aa",
+    "night, clear, 480 px, touch": "420158e8",
+    "night, clear, fog, 256 px, mouse": "e27e1687",
+    "night, clear, fog, 356 px, touch": "7330dd74",
+    "night, clear, fog, 480 px, tilt": "4697f5d4",
+    "night, snow, 256 px, touch": "21f4b89b",
+    "night, snow, 356 px, tilt": "fcec6582",
+    "night, snow, 480 px, mouse": "434e2ae0",
+    "night, snow, fog, 256 px, tilt": "a5851cf4",
+    "night, snow, fog, 356 px, mouse": "286b18c3",
+    "night, snow, fog, 480 px, touch": "4c1db9c3",
+  },
+  "record lines blinked off": {
+    "day, clear, 256 px, mouse": "bec711ee",
+    "day, clear, 356 px, touch": "64db30cf",
+    "day, clear, 480 px, tilt": "46cb826e",
+    "day, clear, fog, 256 px, touch": "c3884506",
+    "day, clear, fog, 356 px, tilt": "939dd5fb",
+    "day, clear, fog, 480 px, mouse": "39b9e8cc",
+    "day, snow, 256 px, tilt": "f678b3a1",
+    "day, snow, 356 px, mouse": "723b7788",
+    "day, snow, 480 px, touch": "bfe30542",
+    "day, snow, fog, 256 px, mouse": "99643b51",
+    "day, snow, fog, 356 px, touch": "ad59d04c",
+    "day, snow, fog, 480 px, tilt": "59ae376d",
+    "dusk, clear, 256 px, touch": "5521b1de",
+    "dusk, clear, 356 px, tilt": "344751e8",
+    "dusk, clear, 480 px, mouse": "3e0f5210",
+    "dusk, clear, fog, 256 px, tilt": "701fee75",
+    "dusk, clear, fog, 356 px, mouse": "ea7093e0",
+    "dusk, clear, fog, 480 px, touch": "a40a1a7a",
+    "dusk, snow, 256 px, mouse": "93ce15ec",
+    "dusk, snow, 356 px, touch": "504bd555",
+    "dusk, snow, 480 px, tilt": "4463c490",
+    "dusk, snow, fog, 256 px, touch": "6d9f7c52",
+    "dusk, snow, fog, 356 px, tilt": "fb2487d0",
+    "dusk, snow, fog, 480 px, mouse": "1900950d",
+    "night, clear, 256 px, tilt": "7f52ba0",
+    "night, clear, 356 px, mouse": "3f01c288",
+    "night, clear, 480 px, touch": "4c3d7dda",
+    "night, clear, fog, 256 px, mouse": "21eecfee",
+    "night, clear, fog, 356 px, touch": "dac25d5d",
+    "night, clear, fog, 480 px, tilt": "e07cd5e9",
+    "night, snow, 256 px, touch": "a754fb0b",
+    "night, snow, 356 px, tilt": "379f10ef",
+    "night, snow, 480 px, mouse": "39c149ab",
+    "night, snow, fog, 256 px, tilt": "8e4957c2",
+    "night, snow, fog, 356 px, mouse": "8146f273",
+    "night, snow, fog, 480 px, touch": "9fca22d9",
+  },
+  "record lines shown": {
+    "day, clear, 256 px, mouse": "9ae9bf54",
+    "day, clear, 356 px, touch": "f53c0450",
+    "day, clear, 480 px, tilt": "75ec00b",
+    "day, clear, fog, 256 px, touch": "587b0276",
+    "day, clear, fog, 356 px, tilt": "7c10164",
+    "day, clear, fog, 480 px, mouse": "c2183e10",
+    "day, snow, 256 px, tilt": "53eb0b27",
+    "day, snow, 356 px, mouse": "cd1fd773",
+    "day, snow, 480 px, touch": "af1845ab",
+    "day, snow, fog, 256 px, mouse": "da32a638",
+    "day, snow, fog, 356 px, touch": "621a09b9",
+    "day, snow, fog, 480 px, tilt": "98a26ba",
+    "dusk, clear, 256 px, touch": "fd7d7e5e",
+    "dusk, clear, 356 px, tilt": "b4df33f3",
+    "dusk, clear, 480 px, mouse": "ad71ef26",
+    "dusk, clear, fog, 256 px, tilt": "5c37dc5b",
+    "dusk, clear, fog, 356 px, mouse": "333efbf0",
+    "dusk, clear, fog, 480 px, touch": "cea100d3",
+    "dusk, snow, 256 px, mouse": "f843fa67",
+    "dusk, snow, 356 px, touch": "c12e8d09",
+    "dusk, snow, 480 px, tilt": "12cc0964",
+    "dusk, snow, fog, 256 px, touch": "ef4851e0",
+    "dusk, snow, fog, 356 px, tilt": "af869e09",
+    "dusk, snow, fog, 480 px, mouse": "f3359ad",
+    "night, clear, 256 px, tilt": "e6df8448",
+    "night, clear, 356 px, mouse": "12fe9668",
+    "night, clear, 480 px, touch": "3a5c9b74",
+    "night, clear, fog, 256 px, mouse": "a1a1a93e",
+    "night, clear, fog, 356 px, touch": "d1a40e15",
+    "night, clear, fog, 480 px, tilt": "6ed43411",
+    "night, snow, 256 px, touch": "ea2e7c0e",
+    "night, snow, 356 px, tilt": "5b57d637",
+    "night, snow, 480 px, mouse": "1e0e4bb7",
+    "night, snow, fog, 256 px, tilt": "e0d0f774",
+    "night, snow, fog, 356 px, mouse": "14bdb7d1",
+    "night, snow, fog, 480 px, touch": "b934ed4d",
+  },
+  "start gate, half a second in": {
+    "day, clear, 256 px, mouse": "4d143c68",
+    "day, clear, 356 px, touch": "f3366afd",
+    "day, clear, 480 px, tilt": "a49438a1",
+    "day, clear, fog, 256 px, touch": "68954163",
+    "day, clear, fog, 356 px, tilt": "3707654e",
+    "day, clear, fog, 480 px, mouse": "3e08e8d3",
+    "day, snow, 256 px, tilt": "4dccc395",
+    "day, snow, 356 px, mouse": "8893c0a5",
+    "day, snow, 480 px, touch": "433857db",
+    "day, snow, fog, 256 px, mouse": "7300440e",
+    "day, snow, fog, 356 px, touch": "3634f08",
+    "day, snow, fog, 480 px, tilt": "a493db0d",
+    "dusk, clear, 256 px, touch": "f713f963",
+    "dusk, clear, 356 px, tilt": "9fe549ca",
+    "dusk, clear, 480 px, mouse": "e8984967",
+    "dusk, clear, fog, 256 px, tilt": "7bf5fb12",
+    "dusk, clear, fog, 356 px, mouse": "61ba41e7",
+    "dusk, clear, fog, 480 px, touch": "25f75249",
+    "dusk, snow, 256 px, mouse": "b7dbb4ed",
+    "dusk, snow, 356 px, touch": "a94a5296",
+    "dusk, snow, 480 px, tilt": "95b776ab",
+    "dusk, snow, fog, 256 px, touch": "5a9b2af6",
+    "dusk, snow, fog, 356 px, tilt": "f5163106",
+    "dusk, snow, fog, 480 px, mouse": "dffc01b2",
+    "night, clear, 256 px, tilt": "72983d42",
+    "night, clear, 356 px, mouse": "68432aa0",
+    "night, clear, 480 px, touch": "bbd16b62",
+    "night, clear, fog, 256 px, mouse": "95f55f5d",
+    "night, clear, fog, 356 px, touch": "e7e5588b",
+    "night, clear, fog, 480 px, tilt": "dfcb2fff",
+    "night, snow, 256 px, touch": "94683f19",
+    "night, snow, 356 px, tilt": "c696796f",
+    "night, snow, 480 px, mouse": "daac721c",
+    "night, snow, fog, 256 px, tilt": "56d53c1",
+    "night, snow, fog, 356 px, mouse": "a6f6ee64",
+    "night, snow, fog, 480 px, touch": "422baabc",
+  },
+  "takeoff": {
+    "day, clear, 256 px, mouse": "e94023f4",
+    "day, clear, 356 px, touch": "cd5cc333",
+    "day, clear, 480 px, tilt": "d9925959",
+    "day, clear, fog, 256 px, touch": "9e80efb8",
+    "day, clear, fog, 356 px, tilt": "152bf448",
+    "day, clear, fog, 480 px, mouse": "c31ac63d",
+    "day, snow, 256 px, tilt": "d260a40",
+    "day, snow, 356 px, mouse": "5356e851",
+    "day, snow, 480 px, touch": "9344ed08",
+    "day, snow, fog, 256 px, mouse": "d2672cb8",
+    "day, snow, fog, 356 px, touch": "66de7d9b",
+    "day, snow, fog, 480 px, tilt": "c5017a0d",
+    "dusk, clear, 256 px, touch": "79344e23",
+    "dusk, clear, 356 px, tilt": "86ab4b7b",
+    "dusk, clear, 480 px, mouse": "c473ea06",
+    "dusk, clear, fog, 256 px, tilt": "ec988778",
+    "dusk, clear, fog, 356 px, mouse": "44dc645c",
+    "dusk, clear, fog, 480 px, touch": "b1603113",
+    "dusk, snow, 256 px, mouse": "29090e9e",
+    "dusk, snow, 356 px, touch": "4177fe88",
+    "dusk, snow, 480 px, tilt": "e843d132",
+    "dusk, snow, fog, 256 px, touch": "3452968d",
+    "dusk, snow, fog, 356 px, tilt": "68b0c89e",
+    "dusk, snow, fog, 480 px, mouse": "b55dbfaa",
+    "night, clear, 256 px, tilt": "aa1e26c4",
+    "night, clear, 356 px, mouse": "5366c2bc",
+    "night, clear, 480 px, touch": "99d3fcca",
+    "night, clear, fog, 256 px, mouse": "443e6780",
+    "night, clear, fog, 356 px, touch": "b4ff1c2f",
+    "night, clear, fog, 480 px, tilt": "83e89291",
+    "night, snow, 256 px, touch": "6ede2aac",
+    "night, snow, 356 px, tilt": "5ebce1a",
+    "night, snow, 480 px, mouse": "ea1405a",
+    "night, snow, fog, 256 px, tilt": "dc384c86",
+    "night, snow, fog, 356 px, mouse": "c151db82",
+    "night, snow, fog, 480 px, touch": "35d1a3c5",
+  },
+  "waiting on the start gate": {
+    "day, clear, 256 px, mouse": "d16cd524",
+    "day, clear, 356 px, touch": "21f2893d",
+    "day, clear, 480 px, tilt": "f5246921",
+    "day, clear, fog, 256 px, touch": "5d486057",
+    "day, clear, fog, 356 px, tilt": "11db5d9a",
+    "day, clear, fog, 480 px, mouse": "fc44f137",
+    "day, snow, 256 px, tilt": "d2015fc2",
+    "day, snow, 356 px, mouse": "2e0659fc",
+    "day, snow, 480 px, touch": "7d852d26",
+    "day, snow, fog, 256 px, mouse": "285a10cd",
+    "day, snow, fog, 356 px, touch": "6853c9da",
+    "day, snow, fog, 480 px, tilt": "b551c03f",
+    "dusk, clear, 256 px, touch": "48127be7",
+    "dusk, clear, 356 px, tilt": "9781c58a",
+    "dusk, clear, 480 px, mouse": "7aa5797",
+    "dusk, clear, fog, 256 px, tilt": "dc33092e",
+    "dusk, clear, fog, 356 px, mouse": "1052e557",
+    "dusk, clear, fog, 480 px, touch": "bca60609",
+    "dusk, snow, 256 px, mouse": "f34b6ac",
+    "dusk, snow, 356 px, touch": "77b3e4a",
+    "dusk, snow, 480 px, tilt": "45dfabf8",
+    "dusk, snow, fog, 256 px, touch": "49064c4c",
+    "dusk, snow, fog, 356 px, tilt": "79366a53",
+    "dusk, snow, fog, 480 px, mouse": "d1a4b750",
+    "night, clear, 256 px, tilt": "2f2db3b6",
+    "night, clear, 356 px, mouse": "8c8394",
+    "night, clear, 480 px, touch": "55c2d2f2",
+    "night, clear, fog, 256 px, mouse": "f5f44201",
+    "night, clear, fog, 356 px, touch": "c254824f",
+    "night, clear, fog, 480 px, tilt": "f91e3be3",
+    "night, snow, 256 px, touch": "63b6191c",
+    "night, snow, 356 px, tilt": "64f0d4ae",
+    "night, snow, 480 px, mouse": "8d8d141b",
+    "night, snow, fog, 256 px, tilt": "b8c7e467",
+    "night, snow, fog, 356 px, mouse": "1a69cc85",
+    "night, snow, fog, 480 px, touch": "c53321b",
+  },
+}
+`;
+
+exports[`jump view pixels > jump without a landing 1`] = `
+{
+  "fall": {
+    "day, clear, 256 px, mouse": "74ca4c6e",
+    "day, clear, 356 px, touch": "b48fbec4",
+    "day, clear, 480 px, tilt": "9ced2858",
+    "day, clear, fog, 256 px, touch": "2dbcd23c",
+    "day, clear, fog, 356 px, tilt": "99637cd5",
+    "day, clear, fog, 480 px, mouse": "25807188",
+    "day, snow, 256 px, tilt": "19fb9ec4",
+    "day, snow, 356 px, mouse": "44ba3dce",
+    "day, snow, 480 px, touch": "a3f7c64b",
+    "day, snow, fog, 256 px, mouse": "e38c0174",
+    "day, snow, fog, 356 px, touch": "a45a4c30",
+    "day, snow, fog, 480 px, tilt": "cbd35c69",
+    "dusk, clear, 256 px, touch": "dab8fc34",
+    "dusk, clear, 356 px, tilt": "5974333f",
+    "dusk, clear, 480 px, mouse": "7415ada",
+    "dusk, clear, fog, 256 px, tilt": "ee7dd612",
+    "dusk, clear, fog, 356 px, mouse": "d19a7649",
+    "dusk, clear, fog, 480 px, touch": "61289a9e",
+    "dusk, snow, 256 px, mouse": "db43278d",
+    "dusk, snow, 356 px, touch": "93abec97",
+    "dusk, snow, 480 px, tilt": "8fee3c46",
+    "dusk, snow, fog, 256 px, touch": "afeb1660",
+    "dusk, snow, fog, 356 px, tilt": "fd0300d0",
+    "dusk, snow, fog, 480 px, mouse": "b9c3a529",
+    "night, clear, 256 px, tilt": "233fcdc7",
+    "night, clear, 356 px, mouse": "689d6611",
+    "night, clear, 480 px, touch": "9d4f5d30",
+    "night, clear, fog, 256 px, mouse": "b76cc66",
+    "night, clear, fog, 356 px, touch": "43dc7a24",
+    "night, clear, fog, 480 px, tilt": "20e0151c",
+    "night, snow, 256 px, touch": "f13c56e1",
+    "night, snow, 356 px, tilt": "1ad357b",
+    "night, snow, 480 px, mouse": "27709d3",
+    "night, snow, fog, 256 px, tilt": "d731134f",
+    "night, snow, fog, 356 px, mouse": "284fef11",
+    "night, snow, fog, 480 px, touch": "171d4c09",
+  },
+  "lying after the fall, notes shown": {
+    "day, clear, 256 px, mouse": "911eec7c",
+    "day, clear, 356 px, touch": "7c85d260",
+    "day, clear, 480 px, tilt": "c20d895b",
+    "day, clear, fog, 256 px, touch": "6f2ec8e8",
+    "day, clear, fog, 356 px, tilt": "d6505cf1",
+    "day, clear, fog, 480 px, mouse": "b9821e16",
+    "day, snow, 256 px, tilt": "49495454",
+    "day, snow, 356 px, mouse": "3764b1c1",
+    "day, snow, 480 px, touch": "11c5f906",
+    "day, snow, fog, 256 px, mouse": "eb9f744f",
+    "day, snow, fog, 356 px, touch": "8cc8690c",
+    "day, snow, fog, 480 px, tilt": "a45d1eb8",
+    "dusk, clear, 256 px, touch": "dd748755",
+    "dusk, clear, 356 px, tilt": "83b0ce0c",
+    "dusk, clear, 480 px, mouse": "ab0310a2",
+    "dusk, clear, fog, 256 px, tilt": "88780252",
+    "dusk, clear, fog, 356 px, mouse": "2b2f57c8",
+    "dusk, clear, fog, 480 px, touch": "b62566ff",
+    "dusk, snow, 256 px, mouse": "e6fe4a9d",
+    "dusk, snow, 356 px, touch": "cc32947b",
+    "dusk, snow, 480 px, tilt": "4ce2392f",
+    "dusk, snow, fog, 256 px, touch": "bb69eaae",
+    "dusk, snow, fog, 356 px, tilt": "c4b4c1ed",
+    "dusk, snow, fog, 480 px, mouse": "d9f2e416",
+    "night, clear, 256 px, tilt": "a8ffb289",
+    "night, clear, 356 px, mouse": "a8b3e888",
+    "night, clear, 480 px, touch": "3ca7dbfd",
+    "night, clear, fog, 256 px, mouse": "a600cd8e",
+    "night, clear, fog, 356 px, touch": "cb7eb093",
+    "night, clear, fog, 480 px, tilt": "7d7cfc4b",
+    "night, snow, 256 px, touch": "58c4880a",
+    "night, snow, 356 px, tilt": "b5161d95",
+    "night, snow, 480 px, mouse": "6a2b115b",
+    "night, snow, fog, 256 px, tilt": "b66b7b6c",
+    "night, snow, fog, 356 px, mouse": "845e1e71",
+    "night, snow, fog, 480 px, touch": "36e73623",
+  },
+  "sliding after the fall": {
+    "day, clear, 256 px, mouse": "7c13f892",
+    "day, clear, 356 px, touch": "7218a973",
+    "day, clear, 480 px, tilt": "e164cb22",
+    "day, clear, fog, 256 px, touch": "5465c112",
+    "day, clear, fog, 356 px, tilt": "d474e175",
+    "day, clear, fog, 480 px, mouse": "47cbe6ed",
+    "day, snow, 256 px, tilt": "eb8d5bc2",
+    "day, snow, 356 px, mouse": "c530debf",
+    "day, snow, 480 px, touch": "93d6f09a",
+    "day, snow, fog, 256 px, mouse": "202a506",
+    "day, snow, fog, 356 px, touch": "251ed28d",
+    "day, snow, fog, 480 px, tilt": "12364102",
+    "dusk, clear, 256 px, touch": "c6d706d1",
+    "dusk, clear, 356 px, tilt": "49e0e554",
+    "dusk, clear, 480 px, mouse": "ab937216",
+    "dusk, clear, fog, 256 px, tilt": "f020b1e8",
+    "dusk, clear, fog, 356 px, mouse": "948bd5d1",
+    "dusk, clear, fog, 480 px, touch": "4ecd0db7",
+    "dusk, snow, 256 px, mouse": "3daa1bf",
+    "dusk, snow, 356 px, touch": "118d0492",
+    "dusk, snow, 480 px, tilt": "d7a1819a",
+    "dusk, snow, fog, 256 px, touch": "a08544f3",
+    "dusk, snow, fog, 356 px, tilt": "647d0032",
+    "dusk, snow, fog, 480 px, mouse": "f2f3faff",
+    "night, clear, 256 px, tilt": "82fd254e",
+    "night, clear, 356 px, mouse": "3716ef0b",
+    "night, clear, 480 px, touch": "9b0e24ff",
+    "night, clear, fog, 256 px, mouse": "7cfbe934",
+    "night, clear, fog, 356 px, touch": "a658b84c",
+    "night, clear, fog, 480 px, tilt": "e089bfff",
+    "night, snow, 256 px, touch": "2642d50e",
+    "night, snow, 356 px, tilt": "2fb3bbdf",
+    "night, snow, 480 px, mouse": "55d7887",
+    "night, snow, fog, 256 px, tilt": "d5e3360c",
+    "night, snow, fog, 356 px, mouse": "bb0d5c0c",
+    "night, snow, fog, 480 px, touch": "ba783a59",
+  },
+}
+`;
+
+exports[`jump view pixels > outfit preview 1`] = `
+{
+  "default outfit, 120x90": "e8fbd238",
+  "default outfit, 356x200": "70cbf79b",
+  "other outfit, 120x90": "7e82730",
+  "other outfit, 356x200": "821adf8b",
+}
+`;
+
+exports[`jump view pixels > scenery is drawn without the optional parts of the model 1`] = `"64d8408f"`;
+
+exports[`jump view pixels > start never pressed 1`] = `
+{
+  "disqualification": {
+    "day, clear, 256 px, mouse": "d3d44428",
+    "day, clear, 356 px, touch": "9483e7c1",
+    "day, clear, 480 px, tilt": "eb855c45",
+    "day, clear, fog, 256 px, touch": "1b773003",
+    "day, clear, fog, 356 px, tilt": "83336b12",
+    "day, clear, fog, 480 px, mouse": "c2b70e5f",
+    "day, snow, 256 px, tilt": "47f7161",
+    "day, snow, 356 px, mouse": "ee371b3f",
+    "day, snow, 480 px, touch": "f2523690",
+    "day, snow, fog, 256 px, mouse": "1f16f5c9",
+    "day, snow, fog, 356 px, touch": "34f77f1d",
+    "day, snow, fog, 480 px, tilt": "625a58de",
+    "dusk, clear, 256 px, touch": "c2c0f53",
+    "dusk, clear, 356 px, tilt": "3c40c236",
+    "dusk, clear, 480 px, mouse": "a8c0adc7",
+    "dusk, clear, fog, 256 px, tilt": "5036ed32",
+    "dusk, clear, fog, 356 px, mouse": "a1ef352b",
+    "dusk, clear, fog, 480 px, touch": "f70cfc99",
+    "dusk, snow, 256 px, mouse": "e02054a5",
+    "dusk, snow, 356 px, touch": "21b9e097",
+    "dusk, snow, 480 px, tilt": "6834bb99",
+    "dusk, snow, fog, 256 px, touch": "1a861d0d",
+    "dusk, snow, fog, 356 px, tilt": "6e0a5a78",
+    "dusk, snow, fog, 480 px, mouse": "bbf715b1",
+    "night, clear, 256 px, tilt": "9229d75e",
+    "night, clear, 356 px, mouse": "8ac6270c",
+    "night, clear, 480 px, touch": "33ccacc6",
+    "night, clear, fog, 256 px, mouse": "1ff47289",
+    "night, clear, fog, 356 px, touch": "4c0cef2f",
+    "night, clear, fog, 480 px, tilt": "7751b1e3",
+    "night, snow, 256 px, touch": "d4fc8da9",
+    "night, snow, 356 px, tilt": "47aa2048",
+    "night, snow, 480 px, mouse": "b50f951e",
+    "night, snow, fog, 256 px, tilt": "750ab1cc",
+    "night, snow, fog, 356 px, mouse": "206d27a0",
+    "night, snow, fog, 480 px, touch": "9398cab4",
+  },
+}
+`;
+
+exports[`jump view pixels of every own hill > own-14: jump with a telemark landing 1`] = `
+{
+  "after the jump, notes shown": {
+    "day, clear, 356 px, mouse": "e888cd87",
+    "dusk, clear, 356 px, mouse": "d0f1d7d1",
+    "night, clear, 356 px, mouse": "38cd5ee8",
+  },
+  "distance shown, notes appearing": {
+    "day, clear, 356 px, mouse": "34bd221b",
+    "dusk, clear, 356 px, mouse": "bce2627e",
+    "night, clear, 356 px, mouse": "8555bebe",
+  },
+  "flight": {
+    "day, clear, 356 px, mouse": "bebbf205",
+    "dusk, clear, 356 px, mouse": "1c60a3b9",
+    "night, clear, 356 px, mouse": "751924c5",
+  },
+  "inrun": {
+    "day, clear, 356 px, mouse": "eda4a67c",
+    "dusk, clear, 356 px, mouse": "ae1f68f0",
+    "night, clear, 356 px, mouse": "27c5231e",
+  },
+  "landing": {
+    "day, clear, 356 px, mouse": "54f8a68b",
+    "dusk, clear, 356 px, mouse": "fe381b23",
+    "night, clear, 356 px, mouse": "3d91165f",
+  },
+  "outrun": {
+    "day, clear, 356 px, mouse": "68600f57",
+    "dusk, clear, 356 px, mouse": "ee31e9e9",
+    "night, clear, 356 px, mouse": "3f675b43",
+  },
+  "record lines blinked off": {
+    "day, clear, 356 px, mouse": "d2ea04b5",
+    "dusk, clear, 356 px, mouse": "2dc0ccfa",
+    "night, clear, 356 px, mouse": "bed936fa",
+  },
+  "record lines shown": {
+    "day, clear, 356 px, mouse": "5196505c",
+    "dusk, clear, 356 px, mouse": "7b738748",
+    "night, clear, 356 px, mouse": "f06f6941",
+  },
+  "start gate, half a second in": {
+    "day, clear, 356 px, mouse": "be20ebf4",
+    "dusk, clear, 356 px, mouse": "1b3bdd7d",
+    "night, clear, 356 px, mouse": "3772ed24",
+  },
+  "takeoff": {
+    "day, clear, 356 px, mouse": "2e65b6fe",
+    "dusk, clear, 356 px, mouse": "d7ab8d4f",
+    "night, clear, 356 px, mouse": "3167c514",
+  },
+  "waiting on the start gate": {
+    "day, clear, 356 px, mouse": "7dbc1f68",
+    "dusk, clear, 356 px, mouse": "439c05ed",
+    "night, clear, 356 px, mouse": "5ce16b18",
+  },
+}
+`;
+
+exports[`jump view pixels of every own hill > own-15: jump with a telemark landing 1`] = `
+{
+  "after the jump, notes shown": {
+    "day, clear, 356 px, mouse": "2c7c50",
+    "dusk, clear, 356 px, mouse": "8ac44485",
+    "night, clear, 356 px, mouse": "4e0e18a7",
+  },
+  "distance shown, notes appearing": {
+    "day, clear, 356 px, mouse": "e77992f7",
+    "dusk, clear, 356 px, mouse": "d658e0d3",
+    "night, clear, 356 px, mouse": "a40067ea",
+  },
+  "flight": {
+    "day, clear, 356 px, mouse": "6e8ab1d",
+    "dusk, clear, 356 px, mouse": "a43bb103",
+    "night, clear, 356 px, mouse": "35fa519d",
+  },
+  "inrun": {
+    "day, clear, 356 px, mouse": "e9e91c7",
+    "dusk, clear, 356 px, mouse": "2ea3a3f4",
+    "night, clear, 356 px, mouse": "93e9e1ed",
+  },
+  "landing": {
+    "day, clear, 356 px, mouse": "c5555d8c",
+    "dusk, clear, 356 px, mouse": "4ccc4f5b",
+    "night, clear, 356 px, mouse": "82f29233",
+  },
+  "outrun": {
+    "day, clear, 356 px, mouse": "fc44abcf",
+    "dusk, clear, 356 px, mouse": "cb5bfe9f",
+    "night, clear, 356 px, mouse": "bd2ec87b",
+  },
+  "record lines blinked off": {
+    "day, clear, 356 px, mouse": "411c6e82",
+    "dusk, clear, 356 px, mouse": "71ab708c",
+    "night, clear, 356 px, mouse": "1c232fb4",
+  },
+  "record lines shown": {
+    "day, clear, 356 px, mouse": "8757a68f",
+    "dusk, clear, 356 px, mouse": "9e02139b",
+    "night, clear, 356 px, mouse": "ddb385a8",
+  },
+  "start gate, half a second in": {
+    "day, clear, 356 px, mouse": "82aa2e56",
+    "dusk, clear, 356 px, mouse": "945d232f",
+    "night, clear, 356 px, mouse": "64052bee",
+  },
+  "takeoff": {
+    "day, clear, 356 px, mouse": "1c79f5ec",
+    "dusk, clear, 356 px, mouse": "461cd983",
+    "night, clear, 356 px, mouse": "cf9c3cef",
+  },
+  "waiting on the start gate": {
+    "day, clear, 356 px, mouse": "9543e7d6",
+    "dusk, clear, 356 px, mouse": "90098ca7",
+    "night, clear, 356 px, mouse": "2df2b0e",
+  },
+}
+`;
+
+exports[`jump view pixels of every own hill > own-16: jump with a telemark landing 1`] = `
+{
+  "after the jump, notes shown": {
+    "day, clear, 356 px, mouse": "f5c791b9",
+    "dusk, clear, 356 px, mouse": "3abeefac",
+    "night, clear, 356 px, mouse": "c4b5340d",
+  },
+  "distance shown, notes appearing": {
+    "day, clear, 356 px, mouse": "f83bd0a3",
+    "dusk, clear, 356 px, mouse": "b26a68bc",
+    "night, clear, 356 px, mouse": "648e76f4",
+  },
+  "flight": {
+    "day, clear, 356 px, mouse": "ffc07da6",
+    "dusk, clear, 356 px, mouse": "78da91c9",
+    "night, clear, 356 px, mouse": "acdfaacc",
+  },
+  "inrun": {
+    "day, clear, 356 px, mouse": "1dc77e43",
+    "dusk, clear, 356 px, mouse": "ae3b2565",
+    "night, clear, 356 px, mouse": "3b6e524a",
+  },
+  "landing": {
+    "day, clear, 356 px, mouse": "7f3f2810",
+    "dusk, clear, 356 px, mouse": "7d72e268",
+    "night, clear, 356 px, mouse": "4f4bd841",
+  },
+  "outrun": {
+    "day, clear, 356 px, mouse": "11e8b5ed",
+    "dusk, clear, 356 px, mouse": "6ad23a67",
+    "night, clear, 356 px, mouse": "2575d569",
+  },
+  "record lines blinked off": {
+    "day, clear, 356 px, mouse": "81006cb5",
+    "dusk, clear, 356 px, mouse": "b1695e18",
+    "night, clear, 356 px, mouse": "737f8884",
+  },
+  "record lines shown": {
+    "day, clear, 356 px, mouse": "51529a10",
+    "dusk, clear, 356 px, mouse": "68cd9d8e",
+    "night, clear, 356 px, mouse": "32797ef9",
+  },
+  "start gate, half a second in": {
+    "day, clear, 356 px, mouse": "421d0313",
+    "dusk, clear, 356 px, mouse": "73be867c",
+    "night, clear, 356 px, mouse": "f775b4d",
+  },
+  "takeoff": {
+    "day, clear, 356 px, mouse": "cf09194b",
+    "dusk, clear, 356 px, mouse": "6a6a7cbc",
+    "night, clear, 356 px, mouse": "d9dca961",
+  },
+  "waiting on the start gate": {
+    "day, clear, 356 px, mouse": "8afe9487",
+    "dusk, clear, 356 px, mouse": "f8b6fb70",
+    "night, clear, 356 px, mouse": "abfc880d",
+  },
+}
+`;
+
+exports[`jump view pixels of every own hill > own-17: jump with a telemark landing 1`] = `
+{
+  "after the jump, notes shown": {
+    "day, clear, 356 px, mouse": "3693f19e",
+    "dusk, clear, 356 px, mouse": "4aabb033",
+    "night, clear, 356 px, mouse": "a0017a35",
+  },
+  "distance shown, notes appearing": {
+    "day, clear, 356 px, mouse": "e19446e9",
+    "dusk, clear, 356 px, mouse": "b813ab50",
+    "night, clear, 356 px, mouse": "be4898e2",
+  },
+  "flight": {
+    "day, clear, 356 px, mouse": "315bfc37",
+    "dusk, clear, 356 px, mouse": "9bbb8810",
+    "night, clear, 356 px, mouse": "1664f0a6",
+  },
+  "inrun": {
+    "day, clear, 356 px, mouse": "f16d2417",
+    "dusk, clear, 356 px, mouse": "4c6211c0",
+    "night, clear, 356 px, mouse": "88555c83",
+  },
+  "landing": {
+    "day, clear, 356 px, mouse": "5fa70293",
+    "dusk, clear, 356 px, mouse": "2ca6d44d",
+    "night, clear, 356 px, mouse": "f8eb0f51",
+  },
+  "outrun": {
+    "day, clear, 356 px, mouse": "dc1d97e2",
+    "dusk, clear, 356 px, mouse": "af7351ee",
+    "night, clear, 356 px, mouse": "fecfd647",
+  },
+  "record lines blinked off": {
+    "day, clear, 356 px, mouse": "718cde39",
+    "dusk, clear, 356 px, mouse": "d3131d22",
+    "night, clear, 356 px, mouse": "1dbd1a4c",
+  },
+  "record lines shown": {
+    "day, clear, 356 px, mouse": "9ce0cea9",
+    "dusk, clear, 356 px, mouse": "6c4bc114",
+    "night, clear, 356 px, mouse": "902d6c0f",
+  },
+  "start gate, half a second in": {
+    "day, clear, 356 px, mouse": "6add9380",
+    "dusk, clear, 356 px, mouse": "69b392d4",
+    "night, clear, 356 px, mouse": "200be6e2",
+  },
+  "takeoff": {
+    "day, clear, 356 px, mouse": "cd7fb798",
+    "dusk, clear, 356 px, mouse": "f4cc8a03",
+    "night, clear, 356 px, mouse": "7478fd75",
+  },
+  "waiting on the start gate": {
+    "day, clear, 356 px, mouse": "81c06b20",
+    "dusk, clear, 356 px, mouse": "9c1fc670",
+    "night, clear, 356 px, mouse": "79e72d66",
+  },
+}
+`;
+
+exports[`jump view pixels of every own hill > own-18: jump with a telemark landing 1`] = `
+{
+  "after the jump, notes shown": {
+    "day, clear, 356 px, mouse": "e14f522f",
+    "dusk, clear, 356 px, mouse": "9c650cb8",
+    "night, clear, 356 px, mouse": "47a91590",
+  },
+  "distance shown, notes appearing": {
+    "day, clear, 356 px, mouse": "54ba357d",
+    "dusk, clear, 356 px, mouse": "df76d0d1",
+    "night, clear, 356 px, mouse": "355ee2ec",
+  },
+  "flight": {
+    "day, clear, 356 px, mouse": "56249991",
+    "dusk, clear, 356 px, mouse": "ba2106f2",
+    "night, clear, 356 px, mouse": "91b1ab19",
+  },
+  "inrun": {
+    "day, clear, 356 px, mouse": "292755a9",
+    "dusk, clear, 356 px, mouse": "7bfbed40",
+    "night, clear, 356 px, mouse": "7d78ea60",
+  },
+  "landing": {
+    "day, clear, 356 px, mouse": "a2714512",
+    "dusk, clear, 356 px, mouse": "eeafe8dd",
+    "night, clear, 356 px, mouse": "19e5d680",
+  },
+  "outrun": {
+    "day, clear, 356 px, mouse": "462da4af",
+    "dusk, clear, 356 px, mouse": "3e917af2",
+    "night, clear, 356 px, mouse": "98d6dc2a",
+  },
+  "record lines blinked off": {
+    "day, clear, 356 px, mouse": "d74ed1e7",
+    "dusk, clear, 356 px, mouse": "fa5ff133",
+    "night, clear, 356 px, mouse": "d8e7f7a3",
+  },
+  "record lines shown": {
+    "day, clear, 356 px, mouse": "859ab933",
+    "dusk, clear, 356 px, mouse": "f6be6c6b",
+    "night, clear, 356 px, mouse": "60e42495",
+  },
+  "start gate, half a second in": {
+    "day, clear, 356 px, mouse": "45de9ecc",
+    "dusk, clear, 356 px, mouse": "44e36463",
+    "night, clear, 356 px, mouse": "2addfd86",
+  },
+  "takeoff": {
+    "day, clear, 356 px, mouse": "3edc8059",
+    "dusk, clear, 356 px, mouse": "f0d7623",
+    "night, clear, 356 px, mouse": "8e02ad40",
+  },
+  "waiting on the start gate": {
+    "day, clear, 356 px, mouse": "51f798fc",
+    "dusk, clear, 356 px, mouse": "40ac1c1f",
+    "night, clear, 356 px, mouse": "22bd897e",
+  },
+}
+`;
+
+exports[`jump view pixels of every own hill > own-19: jump with a telemark landing 1`] = `
+{
+  "after the jump, notes shown": {
+    "day, clear, 356 px, mouse": "bfa601cf",
+    "dusk, clear, 356 px, mouse": "a3c1a6c4",
+    "night, clear, 356 px, mouse": "f2ad21e2",
+  },
+  "distance shown, notes appearing": {
+    "day, clear, 356 px, mouse": "3e26fe48",
+    "dusk, clear, 356 px, mouse": "eac2e337",
+    "night, clear, 356 px, mouse": "14f004b0",
+  },
+  "flight": {
+    "day, clear, 356 px, mouse": "9d41f1bf",
+    "dusk, clear, 356 px, mouse": "f1c1beb1",
+    "night, clear, 356 px, mouse": "ba0f08c",
+  },
+  "inrun": {
+    "day, clear, 356 px, mouse": "9c67ed24",
+    "dusk, clear, 356 px, mouse": "8a1d7b42",
+    "night, clear, 356 px, mouse": "c9c1a715",
+  },
+  "landing": {
+    "day, clear, 356 px, mouse": "9ee5b1f1",
+    "dusk, clear, 356 px, mouse": "dd9d34e",
+    "night, clear, 356 px, mouse": "d950cb0d",
+  },
+  "outrun": {
+    "day, clear, 356 px, mouse": "9f26a17a",
+    "dusk, clear, 356 px, mouse": "bb591f9c",
+    "night, clear, 356 px, mouse": "fb711b50",
+  },
+  "record lines blinked off": {
+    "day, clear, 356 px, mouse": "df76222",
+    "dusk, clear, 356 px, mouse": "dc9e7714",
+    "night, clear, 356 px, mouse": "7a126063",
+  },
+  "record lines shown": {
+    "day, clear, 356 px, mouse": "644758df",
+    "dusk, clear, 356 px, mouse": "8b617942",
+    "night, clear, 356 px, mouse": "51cec994",
+  },
+  "start gate, half a second in": {
+    "day, clear, 356 px, mouse": "e12dc3da",
+    "dusk, clear, 356 px, mouse": "c21f4e9a",
+    "night, clear, 356 px, mouse": "ab38c853",
+  },
+  "takeoff": {
+    "day, clear, 356 px, mouse": "1f631db3",
+    "dusk, clear, 356 px, mouse": "771f9800",
+    "night, clear, 356 px, mouse": "edc3f1b0",
+  },
+  "waiting on the start gate": {
+    "day, clear, 356 px, mouse": "526ba7a5",
+    "dusk, clear, 356 px, mouse": "87c8062a",
+    "night, clear, 356 px, mouse": "ef14cb8b",
+  },
+}
+`;
+
+exports[`jump view pixels of every own hill > own-20: jump with a telemark landing 1`] = `
+{
+  "after the jump, notes shown": {
+    "day, clear, 356 px, mouse": "6ba09844",
+    "dusk, clear, 356 px, mouse": "eac94925",
+    "night, clear, 356 px, mouse": "ea14e6c2",
+  },
+  "distance shown, notes appearing": {
+    "day, clear, 356 px, mouse": "759e4004",
+    "dusk, clear, 356 px, mouse": "6a52c3f3",
+    "night, clear, 356 px, mouse": "52fe7fbf",
+  },
+  "flight": {
+    "day, clear, 356 px, mouse": "a5c09010",
+    "dusk, clear, 356 px, mouse": "74d8b2a4",
+    "night, clear, 356 px, mouse": "2ca9fb4b",
+  },
+  "inrun": {
+    "day, clear, 356 px, mouse": "a432bf9f",
+    "dusk, clear, 356 px, mouse": "dd464f4",
+    "night, clear, 356 px, mouse": "85b66196",
+  },
+  "landing": {
+    "day, clear, 356 px, mouse": "347a5306",
+    "dusk, clear, 356 px, mouse": "f9eb210b",
+    "night, clear, 356 px, mouse": "30a1546c",
+  },
+  "outrun": {
+    "day, clear, 356 px, mouse": "1e433491",
+    "dusk, clear, 356 px, mouse": "b2fde616",
+    "night, clear, 356 px, mouse": "8aaa2051",
+  },
+  "record lines blinked off": {
+    "day, clear, 356 px, mouse": "8deafcde",
+    "dusk, clear, 356 px, mouse": "9d4fa307",
+    "night, clear, 356 px, mouse": "f98dbaf",
+  },
+  "record lines shown": {
+    "day, clear, 356 px, mouse": "1f76599",
+    "dusk, clear, 356 px, mouse": "92931eb3",
+    "night, clear, 356 px, mouse": "8109795d",
+  },
+  "start gate, half a second in": {
+    "day, clear, 356 px, mouse": "f2c7c4fc",
+    "dusk, clear, 356 px, mouse": "7691ba2c",
+    "night, clear, 356 px, mouse": "121567ca",
+  },
+  "takeoff": {
+    "day, clear, 356 px, mouse": "d91b2573",
+    "dusk, clear, 356 px, mouse": "28da9a49",
+    "night, clear, 356 px, mouse": "e44deef9",
+  },
+  "waiting on the start gate": {
+    "day, clear, 356 px, mouse": "35b8d0b0",
+    "dusk, clear, 356 px, mouse": "b4f03378",
+    "night, clear, 356 px, mouse": "e251184e",
+  },
+}
+`;
+
+exports[`jump view pixels of every own hill > own-21: jump with a telemark landing 1`] = `
+{
+  "after the jump, notes shown": {
+    "day, clear, 356 px, mouse": "93d35a82",
+    "dusk, clear, 356 px, mouse": "4382c006",
+    "night, clear, 356 px, mouse": "113a0e0",
+  },
+  "distance shown, notes appearing": {
+    "day, clear, 356 px, mouse": "d917029e",
+    "dusk, clear, 356 px, mouse": "553cb246",
+    "night, clear, 356 px, mouse": "5800cd4c",
+  },
+  "flight": {
+    "day, clear, 356 px, mouse": "5c9261a8",
+    "dusk, clear, 356 px, mouse": "ef954d16",
+    "night, clear, 356 px, mouse": "62131560",
+  },
+  "inrun": {
+    "day, clear, 356 px, mouse": "3a982685",
+    "dusk, clear, 356 px, mouse": "f12e7bf7",
+    "night, clear, 356 px, mouse": "df545b7f",
+  },
+  "landing": {
+    "day, clear, 356 px, mouse": "6c87121d",
+    "dusk, clear, 356 px, mouse": "5bf31101",
+    "night, clear, 356 px, mouse": "269c45c",
+  },
+  "outrun": {
+    "day, clear, 356 px, mouse": "c87faaa3",
+    "dusk, clear, 356 px, mouse": "5460fd3",
+    "night, clear, 356 px, mouse": "4eaf9d59",
+  },
+  "record lines blinked off": {
+    "day, clear, 356 px, mouse": "1fed003b",
+    "dusk, clear, 356 px, mouse": "3554d0cf",
+    "night, clear, 356 px, mouse": "1372dacf",
+  },
+  "record lines shown": {
+    "day, clear, 356 px, mouse": "90ae7382",
+    "dusk, clear, 356 px, mouse": "db016f0a",
+    "night, clear, 356 px, mouse": "7ae5a781",
+  },
+  "start gate, half a second in": {
+    "day, clear, 356 px, mouse": "bca4efe2",
+    "dusk, clear, 356 px, mouse": "31b87b30",
+    "night, clear, 356 px, mouse": "4e48072a",
+  },
+  "takeoff": {
+    "day, clear, 356 px, mouse": "513a5785",
+    "dusk, clear, 356 px, mouse": "4701169b",
+    "night, clear, 356 px, mouse": "70117664",
+  },
+  "waiting on the start gate": {
+    "day, clear, 356 px, mouse": "f07c38a0",
+    "dusk, clear, 356 px, mouse": "5641fe6f",
+    "night, clear, 356 px, mouse": "3f8602a6",
+  },
+}
+`;
+
+exports[`jump view pixels of every own hill > own-22: jump with a telemark landing 1`] = `
+{
+  "after the jump, notes shown": {
+    "day, clear, 356 px, mouse": "ee352d7c",
+    "dusk, clear, 356 px, mouse": "b5324d4d",
+    "night, clear, 356 px, mouse": "9912f490",
+  },
+  "distance shown, notes appearing": {
+    "day, clear, 356 px, mouse": "bc712fdb",
+    "dusk, clear, 356 px, mouse": "e1c90ff",
+    "night, clear, 356 px, mouse": "aebdebae",
+  },
+  "flight": {
+    "day, clear, 356 px, mouse": "9e66469a",
+    "dusk, clear, 356 px, mouse": "f32fd726",
+    "night, clear, 356 px, mouse": "c86e1d3f",
+  },
+  "inrun": {
+    "day, clear, 356 px, mouse": "89a0115b",
+    "dusk, clear, 356 px, mouse": "42df7092",
+    "night, clear, 356 px, mouse": "7a7fbb6b",
+  },
+  "landing": {
+    "day, clear, 356 px, mouse": "764f2384",
+    "dusk, clear, 356 px, mouse": "c4dd1ed3",
+    "night, clear, 356 px, mouse": "4333349b",
+  },
+  "outrun": {
+    "day, clear, 356 px, mouse": "c352c64e",
+    "dusk, clear, 356 px, mouse": "f5b0a341",
+    "night, clear, 356 px, mouse": "b8e7136a",
+  },
+  "record lines blinked off": {
+    "day, clear, 356 px, mouse": "3f1727e4",
+    "dusk, clear, 356 px, mouse": "c2f81809",
+    "night, clear, 356 px, mouse": "90f9d7fa",
+  },
+  "record lines shown": {
+    "day, clear, 356 px, mouse": "8cb20988",
+    "dusk, clear, 356 px, mouse": "8c77ef04",
+    "night, clear, 356 px, mouse": "e6f0cde4",
+  },
+  "start gate, half a second in": {
+    "day, clear, 356 px, mouse": "bb9e6c9d",
+    "dusk, clear, 356 px, mouse": "a25b3140",
+    "night, clear, 356 px, mouse": "39fa4f50",
+  },
+  "takeoff": {
+    "day, clear, 356 px, mouse": "acebaece",
+    "dusk, clear, 356 px, mouse": "ed32669a",
+    "night, clear, 356 px, mouse": "f8016cb",
+  },
+  "waiting on the start gate": {
+    "day, clear, 356 px, mouse": "342769bd",
+    "dusk, clear, 356 px, mouse": "e62ef60c",
+    "night, clear, 356 px, mouse": "7903c99c",
+  },
+}
+`;
+
+exports[`jump view pixels of every own hill > own-23: jump with a telemark landing 1`] = `
+{
+  "after the jump, notes shown": {
+    "day, clear, 356 px, mouse": "94a43372",
+    "dusk, clear, 356 px, mouse": "9b32331a",
+    "night, clear, 356 px, mouse": "5e30156d",
+  },
+  "distance shown, notes appearing": {
+    "day, clear, 356 px, mouse": "e4b08403",
+    "dusk, clear, 356 px, mouse": "dd3f36ba",
+    "night, clear, 356 px, mouse": "56470bf8",
+  },
+  "flight": {
+    "day, clear, 356 px, mouse": "f26e1edb",
+    "dusk, clear, 356 px, mouse": "5d609240",
+    "night, clear, 356 px, mouse": "3faf4ec6",
+  },
+  "inrun": {
+    "day, clear, 356 px, mouse": "e2819c9b",
+    "dusk, clear, 356 px, mouse": "12a9bc06",
+    "night, clear, 356 px, mouse": "d47e1df1",
+  },
+  "landing": {
+    "day, clear, 356 px, mouse": "31f549e2",
+    "dusk, clear, 356 px, mouse": "b5e54893",
+    "night, clear, 356 px, mouse": "4869da88",
+  },
+  "outrun": {
+    "day, clear, 356 px, mouse": "673a6a31",
+    "dusk, clear, 356 px, mouse": "9225f085",
+    "night, clear, 356 px, mouse": "b5edfd25",
+  },
+  "record lines blinked off": {
+    "day, clear, 356 px, mouse": "4ff6bd20",
+    "dusk, clear, 356 px, mouse": "f320ea30",
+    "night, clear, 356 px, mouse": "b6a24331",
+  },
+  "record lines shown": {
+    "day, clear, 356 px, mouse": "24f9096e",
+    "dusk, clear, 356 px, mouse": "ae40f46c",
+    "night, clear, 356 px, mouse": "167c2371",
+  },
+  "start gate, half a second in": {
+    "day, clear, 356 px, mouse": "413a46b",
+    "dusk, clear, 356 px, mouse": "a911ae8e",
+    "night, clear, 356 px, mouse": "919bdef7",
+  },
+  "takeoff": {
+    "day, clear, 356 px, mouse": "4bca20c6",
+    "dusk, clear, 356 px, mouse": "711b18a0",
+    "night, clear, 356 px, mouse": "f58dc06c",
+  },
+  "waiting on the start gate": {
+    "day, clear, 356 px, mouse": "c886fbe3",
+    "dusk, clear, 356 px, mouse": "215fa5ba",
+    "night, clear, 356 px, mouse": "9d236863",
+  },
+}
+`;
+
+exports[`jump view pixels of every own hill > own-24: jump with a telemark landing 1`] = `
+{
+  "after the jump, notes shown": {
+    "day, clear, 356 px, mouse": "324f4594",
+    "dusk, clear, 356 px, mouse": "695e00a4",
+    "night, clear, 356 px, mouse": "17bed10f",
+  },
+  "distance shown, notes appearing": {
+    "day, clear, 356 px, mouse": "e9107bb8",
+    "dusk, clear, 356 px, mouse": "217ec2e8",
+    "night, clear, 356 px, mouse": "29594e1",
+  },
+  "flight": {
+    "day, clear, 356 px, mouse": "a48218d5",
+    "dusk, clear, 356 px, mouse": "c70bfa58",
+    "night, clear, 356 px, mouse": "aeb20343",
+  },
+  "inrun": {
+    "day, clear, 356 px, mouse": "7497b507",
+    "dusk, clear, 356 px, mouse": "d6bab05c",
+    "night, clear, 356 px, mouse": "deb92892",
+  },
+  "landing": {
+    "day, clear, 356 px, mouse": "dd8d64b5",
+    "dusk, clear, 356 px, mouse": "6a6f37ef",
+    "night, clear, 356 px, mouse": "8f6ccb68",
+  },
+  "outrun": {
+    "day, clear, 356 px, mouse": "5488195d",
+    "dusk, clear, 356 px, mouse": "c95fbe82",
+    "night, clear, 356 px, mouse": "26fb55c4",
+  },
+  "record lines blinked off": {
+    "day, clear, 356 px, mouse": "ce50a7f3",
+    "dusk, clear, 356 px, mouse": "f11aa6d0",
+    "night, clear, 356 px, mouse": "6e1845f5",
+  },
+  "record lines shown": {
+    "day, clear, 356 px, mouse": "9dff0465",
+    "dusk, clear, 356 px, mouse": "3e27a5f7",
+    "night, clear, 356 px, mouse": "b1be361f",
+  },
+  "start gate, half a second in": {
+    "day, clear, 356 px, mouse": "6a55df8e",
+    "dusk, clear, 356 px, mouse": "d4cfb336",
+    "night, clear, 356 px, mouse": "a9be835d",
+  },
+  "takeoff": {
+    "day, clear, 356 px, mouse": "c1843a94",
+    "dusk, clear, 356 px, mouse": "72508ead",
+    "night, clear, 356 px, mouse": "c8cc9a71",
+  },
+  "waiting on the start gate": {
+    "day, clear, 356 px, mouse": "460acbd6",
+    "dusk, clear, 356 px, mouse": "48a633e2",
+    "night, clear, 356 px, mouse": "7566ccf5",
+  },
+}
+`;
+
+exports[`jump view pixels of every own hill > own-25: jump with a telemark landing 1`] = `
+{
+  "after the jump, notes shown": {
+    "day, clear, 356 px, mouse": "9a21480f",
+    "dusk, clear, 356 px, mouse": "d8dd23d6",
+    "night, clear, 356 px, mouse": "99925ad9",
+  },
+  "distance shown, notes appearing": {
+    "day, clear, 356 px, mouse": "7c986a86",
+    "dusk, clear, 356 px, mouse": "642fc670",
+    "night, clear, 356 px, mouse": "69275685",
+  },
+  "flight": {
+    "day, clear, 356 px, mouse": "188fe80f",
+    "dusk, clear, 356 px, mouse": "5d4a0549",
+    "night, clear, 356 px, mouse": "61e98f24",
+  },
+  "inrun": {
+    "day, clear, 356 px, mouse": "81c6a784",
+    "dusk, clear, 356 px, mouse": "120218cf",
+    "night, clear, 356 px, mouse": "ba7f7b44",
+  },
+  "landing": {
+    "day, clear, 356 px, mouse": "f5aee729",
+    "dusk, clear, 356 px, mouse": "4b021021",
+    "night, clear, 356 px, mouse": "98be79b9",
+  },
+  "outrun": {
+    "day, clear, 356 px, mouse": "6b0b0f74",
+    "dusk, clear, 356 px, mouse": "f5b2950b",
+    "night, clear, 356 px, mouse": "2cb86d7a",
+  },
+  "record lines blinked off": {
+    "day, clear, 356 px, mouse": "1c9aaf89",
+    "dusk, clear, 356 px, mouse": "12738830",
+    "night, clear, 356 px, mouse": "965888f0",
+  },
+  "record lines shown": {
+    "day, clear, 356 px, mouse": "989cbc0b",
+    "dusk, clear, 356 px, mouse": "51381b24",
+    "night, clear, 356 px, mouse": "5d56d674",
+  },
+  "start gate, half a second in": {
+    "day, clear, 356 px, mouse": "26e1b6a9",
+    "dusk, clear, 356 px, mouse": "22c8403c",
+    "night, clear, 356 px, mouse": "f538a74d",
+  },
+  "takeoff": {
+    "day, clear, 356 px, mouse": "4e011d66",
+    "dusk, clear, 356 px, mouse": "a39b70f2",
+    "night, clear, 356 px, mouse": "c8414258",
+  },
+  "waiting on the start gate": {
+    "day, clear, 356 px, mouse": "e0143756",
+    "dusk, clear, 356 px, mouse": "7394bddd",
+    "night, clear, 356 px, mouse": "bc31fd81",
+  },
+}
+`;
+
+exports[`jump view pixels of every own hill > own-26: jump with a telemark landing 1`] = `
+{
+  "after the jump, notes shown": {
+    "day, clear, 356 px, mouse": "92c8fa9c",
+    "dusk, clear, 356 px, mouse": "ab7b602",
+    "night, clear, 356 px, mouse": "6989cd2",
+  },
+  "distance shown, notes appearing": {
+    "day, clear, 356 px, mouse": "7e9dd0cf",
+    "dusk, clear, 356 px, mouse": "51c05e9c",
+    "night, clear, 356 px, mouse": "40ecf4f0",
+  },
+  "flight": {
+    "day, clear, 356 px, mouse": "90642156",
+    "dusk, clear, 356 px, mouse": "2e571b72",
+    "night, clear, 356 px, mouse": "6817cf12",
+  },
+  "inrun": {
+    "day, clear, 356 px, mouse": "a71f91b9",
+    "dusk, clear, 356 px, mouse": "897c6158",
+    "night, clear, 356 px, mouse": "dcb4cef2",
+  },
+  "landing": {
+    "day, clear, 356 px, mouse": "8b290c4b",
+    "dusk, clear, 356 px, mouse": "a7ed3a90",
+    "night, clear, 356 px, mouse": "fc45316f",
+  },
+  "outrun": {
+    "day, clear, 356 px, mouse": "5724c1e8",
+    "dusk, clear, 356 px, mouse": "1da7e0df",
+    "night, clear, 356 px, mouse": "f34c156e",
+  },
+  "record lines blinked off": {
+    "day, clear, 356 px, mouse": "a4eafc95",
+    "dusk, clear, 356 px, mouse": "897c52da",
+    "night, clear, 356 px, mouse": "be618382",
+  },
+  "record lines shown": {
+    "day, clear, 356 px, mouse": "bdac2c8e",
+    "dusk, clear, 356 px, mouse": "1d53b9f3",
+    "night, clear, 356 px, mouse": "7bc1631f",
+  },
+  "start gate, half a second in": {
+    "day, clear, 356 px, mouse": "11b53288",
+    "dusk, clear, 356 px, mouse": "fa073c20",
+    "night, clear, 356 px, mouse": "84dabb51",
+  },
+  "takeoff": {
+    "day, clear, 356 px, mouse": "f25318a0",
+    "dusk, clear, 356 px, mouse": "3bebe335",
+    "night, clear, 356 px, mouse": "a7647106",
+  },
+  "waiting on the start gate": {
+    "day, clear, 356 px, mouse": "c91e9d5c",
+    "dusk, clear, 356 px, mouse": "aadc870c",
+    "night, clear, 356 px, mouse": "3ee8603d",
+  },
+}
+`;
+
+exports[`jump view pixels of every own hill > own-27: jump with a telemark landing 1`] = `
+{
+  "after the jump, notes shown": {
+    "day, clear, 356 px, mouse": "27ca1970",
+    "dusk, clear, 356 px, mouse": "36a1d483",
+    "night, clear, 356 px, mouse": "6e9d7ae5",
+  },
+  "distance shown, notes appearing": {
+    "day, clear, 356 px, mouse": "31bdb8c",
+    "dusk, clear, 356 px, mouse": "39116bc6",
+    "night, clear, 356 px, mouse": "a466fe50",
+  },
+  "flight": {
+    "day, clear, 356 px, mouse": "5fe82d17",
+    "dusk, clear, 356 px, mouse": "4cfeadaf",
+    "night, clear, 356 px, mouse": "4e35d726",
+  },
+  "inrun": {
+    "day, clear, 356 px, mouse": "b62ba6a8",
+    "dusk, clear, 356 px, mouse": "806b5be5",
+    "night, clear, 356 px, mouse": "d1c609d0",
+  },
+  "landing": {
+    "day, clear, 356 px, mouse": "e21a4d72",
+    "dusk, clear, 356 px, mouse": "3f9bd871",
+    "night, clear, 356 px, mouse": "a4785b60",
+  },
+  "outrun": {
+    "day, clear, 356 px, mouse": "c0a9cec5",
+    "dusk, clear, 356 px, mouse": "80a0131e",
+    "night, clear, 356 px, mouse": "8aa2e4e8",
+  },
+  "record lines blinked off": {
+    "day, clear, 356 px, mouse": "293e0d9e",
+    "dusk, clear, 356 px, mouse": "dff824c4",
+    "night, clear, 356 px, mouse": "fbe5cf81",
+  },
+  "record lines shown": {
+    "day, clear, 356 px, mouse": "502e31c8",
+    "dusk, clear, 356 px, mouse": "b5b36138",
+    "night, clear, 356 px, mouse": "cd2ca1d2",
+  },
+  "start gate, half a second in": {
+    "day, clear, 356 px, mouse": "14807ef3",
+    "dusk, clear, 356 px, mouse": "8b06948e",
+    "night, clear, 356 px, mouse": "56733e5",
+  },
+  "takeoff": {
+    "day, clear, 356 px, mouse": "b0eb4f3d",
+    "dusk, clear, 356 px, mouse": "ec1a52f",
+    "night, clear, 356 px, mouse": "e9fda3e4",
+  },
+  "waiting on the start gate": {
+    "day, clear, 356 px, mouse": "abd7b0a3",
+    "dusk, clear, 356 px, mouse": "8010d0b6",
+    "night, clear, 356 px, mouse": "1e02afcd",
+  },
+}
+`;
+
+exports[`jump view pixels of every own hill > own-28: jump with a telemark landing 1`] = `
+{
+  "after the jump, notes shown": {
+    "day, clear, 356 px, mouse": "7651e540",
+    "dusk, clear, 356 px, mouse": "b613f2f7",
+    "night, clear, 356 px, mouse": "28617786",
+  },
+  "distance shown, notes appearing": {
+    "day, clear, 356 px, mouse": "6168a1ed",
+    "dusk, clear, 356 px, mouse": "bd398253",
+    "night, clear, 356 px, mouse": "38365ef8",
+  },
+  "flight": {
+    "day, clear, 356 px, mouse": "5017701",
+    "dusk, clear, 356 px, mouse": "9ea8b978",
+    "night, clear, 356 px, mouse": "b78866a5",
+  },
+  "inrun": {
+    "day, clear, 356 px, mouse": "bf944460",
+    "dusk, clear, 356 px, mouse": "4df8a58e",
+    "night, clear, 356 px, mouse": "9e633de5",
+  },
+  "landing": {
+    "day, clear, 356 px, mouse": "335914d",
+    "dusk, clear, 356 px, mouse": "613cfa46",
+    "night, clear, 356 px, mouse": "d6f71480",
+  },
+  "outrun": {
+    "day, clear, 356 px, mouse": "91db0dfe",
+    "dusk, clear, 356 px, mouse": "cdff75f8",
+    "night, clear, 356 px, mouse": "7006a06a",
+  },
+  "record lines blinked off": {
+    "day, clear, 356 px, mouse": "5cf22384",
+    "dusk, clear, 356 px, mouse": "ae922ff5",
+    "night, clear, 356 px, mouse": "7a2041ea",
+  },
+  "record lines shown": {
+    "day, clear, 356 px, mouse": "39201efe",
+    "dusk, clear, 356 px, mouse": "f6fc9789",
+    "night, clear, 356 px, mouse": "49ebaa7b",
+  },
+  "start gate, half a second in": {
+    "day, clear, 356 px, mouse": "83c3384",
+    "dusk, clear, 356 px, mouse": "816a0d0c",
+    "night, clear, 356 px, mouse": "20019f41",
+  },
+  "takeoff": {
+    "day, clear, 356 px, mouse": "485f3fbf",
+    "dusk, clear, 356 px, mouse": "9c3a6a4e",
+    "night, clear, 356 px, mouse": "e8acd297",
+  },
+  "waiting on the start gate": {
+    "day, clear, 356 px, mouse": "f5054260",
+    "dusk, clear, 356 px, mouse": "35cceb30",
+    "night, clear, 356 px, mouse": "7e768749",
+  },
+}
+`;
+
+exports[`jump view pixels of every own hill > own-29: jump with a telemark landing 1`] = `
+{
+  "after the jump, notes shown": {
+    "day, clear, 356 px, mouse": "caa6d64a",
+    "dusk, clear, 356 px, mouse": "83a19848",
+    "night, clear, 356 px, mouse": "773f05ac",
+  },
+  "distance shown, notes appearing": {
+    "day, clear, 356 px, mouse": "4938d430",
+    "dusk, clear, 356 px, mouse": "9e1f28d3",
+    "night, clear, 356 px, mouse": "a85ee1c5",
+  },
+  "flight": {
+    "day, clear, 356 px, mouse": "37a294fe",
+    "dusk, clear, 356 px, mouse": "1199710d",
+    "night, clear, 356 px, mouse": "77503234",
+  },
+  "inrun": {
+    "day, clear, 356 px, mouse": "6bc830db",
+    "dusk, clear, 356 px, mouse": "d7489de4",
+    "night, clear, 356 px, mouse": "d89f9009",
+  },
+  "landing": {
+    "day, clear, 356 px, mouse": "5d1c7b99",
+    "dusk, clear, 356 px, mouse": "362e86f2",
+    "night, clear, 356 px, mouse": "7925370",
+  },
+  "outrun": {
+    "day, clear, 356 px, mouse": "9b737338",
+    "dusk, clear, 356 px, mouse": "c460c95d",
+    "night, clear, 356 px, mouse": "146c40",
+  },
+  "record lines blinked off": {
+    "day, clear, 356 px, mouse": "7a50499d",
+    "dusk, clear, 356 px, mouse": "af6f6959",
+    "night, clear, 356 px, mouse": "df879032",
+  },
+  "record lines shown": {
+    "day, clear, 356 px, mouse": "f8dcff30",
+    "dusk, clear, 356 px, mouse": "57877ce3",
+    "night, clear, 356 px, mouse": "4559011f",
+  },
+  "start gate, half a second in": {
+    "day, clear, 356 px, mouse": "428461b4",
+    "dusk, clear, 356 px, mouse": "f960c52a",
+    "night, clear, 356 px, mouse": "86c5ab94",
+  },
+  "takeoff": {
+    "day, clear, 356 px, mouse": "913592f9",
+    "dusk, clear, 356 px, mouse": "d24a812f",
+    "night, clear, 356 px, mouse": "dc860bf4",
+  },
+  "waiting on the start gate": {
+    "day, clear, 356 px, mouse": "61540dd8",
+    "dusk, clear, 356 px, mouse": "1d22eece",
+    "night, clear, 356 px, mouse": "90172ebc",
+  },
+}
+`;
+
+exports[`jump view pixels of every own hill > own-30: jump with a telemark landing 1`] = `
+{
+  "after the jump, notes shown": {
+    "day, clear, 356 px, mouse": "51b4a4c1",
+    "dusk, clear, 356 px, mouse": "d3b8a786",
+    "night, clear, 356 px, mouse": "e0069820",
+  },
+  "distance shown, notes appearing": {
+    "day, clear, 356 px, mouse": "8b3629db",
+    "dusk, clear, 356 px, mouse": "90f990ff",
+    "night, clear, 356 px, mouse": "a738f1d4",
+  },
+  "flight": {
+    "day, clear, 356 px, mouse": "89c1bc4",
+    "dusk, clear, 356 px, mouse": "70c429fe",
+    "night, clear, 356 px, mouse": "d8be6f3f",
+  },
+  "inrun": {
+    "day, clear, 356 px, mouse": "76310ffa",
+    "dusk, clear, 356 px, mouse": "7f2538e7",
+    "night, clear, 356 px, mouse": "be4d492d",
+  },
+  "landing": {
+    "day, clear, 356 px, mouse": "55c4eeda",
+    "dusk, clear, 356 px, mouse": "2024eb8b",
+    "night, clear, 356 px, mouse": "173d5494",
+  },
+  "outrun": {
+    "day, clear, 356 px, mouse": "821378ea",
+    "dusk, clear, 356 px, mouse": "e8b47b9b",
+    "night, clear, 356 px, mouse": "9514f7d3",
+  },
+  "record lines blinked off": {
+    "day, clear, 356 px, mouse": "18725594",
+    "dusk, clear, 356 px, mouse": "d4a69a65",
+    "night, clear, 356 px, mouse": "23d62693",
+  },
+  "record lines shown": {
+    "day, clear, 356 px, mouse": "48dbf309",
+    "dusk, clear, 356 px, mouse": "d9529737",
+    "night, clear, 356 px, mouse": "27b71d31",
+  },
+  "start gate, half a second in": {
+    "day, clear, 356 px, mouse": "f9cdab97",
+    "dusk, clear, 356 px, mouse": "1913ab7b",
+    "night, clear, 356 px, mouse": "73afc353",
+  },
+  "takeoff": {
+    "day, clear, 356 px, mouse": "5718cd0",
+    "dusk, clear, 356 px, mouse": "450a83fc",
+    "night, clear, 356 px, mouse": "b06d5e5e",
+  },
+  "waiting on the start gate": {
+    "day, clear, 356 px, mouse": "d155ebe9",
+    "dusk, clear, 356 px, mouse": "c53f2eb5",
+    "night, clear, 356 px, mouse": "9ff419af",
+  },
+}
+`;
+
+exports[`jump view pixels of every own hill > own-31: jump with a telemark landing 1`] = `
+{
+  "after the jump, notes shown": {
+    "day, clear, 356 px, mouse": "9e7f1789",
+    "dusk, clear, 356 px, mouse": "c42e1c0f",
+    "night, clear, 356 px, mouse": "b7afead2",
+  },
+  "distance shown, notes appearing": {
+    "day, clear, 356 px, mouse": "bf3b3bab",
+    "dusk, clear, 356 px, mouse": "27cffd39",
+    "night, clear, 356 px, mouse": "8f4964d2",
+  },
+  "flight": {
+    "day, clear, 356 px, mouse": "2499dfb3",
+    "dusk, clear, 356 px, mouse": "c2c5fbf4",
+    "night, clear, 356 px, mouse": "118152af",
+  },
+  "inrun": {
+    "day, clear, 356 px, mouse": "9ab30c4a",
+    "dusk, clear, 356 px, mouse": "903e9e23",
+    "night, clear, 356 px, mouse": "6c9976f8",
+  },
+  "landing": {
+    "day, clear, 356 px, mouse": "6638b8d3",
+    "dusk, clear, 356 px, mouse": "e4c7f28e",
+    "night, clear, 356 px, mouse": "823a247c",
+  },
+  "outrun": {
+    "day, clear, 356 px, mouse": "ac6c60f5",
+    "dusk, clear, 356 px, mouse": "16c3609e",
+    "night, clear, 356 px, mouse": "626f58fe",
+  },
+  "record lines blinked off": {
+    "day, clear, 356 px, mouse": "2a9086f2",
+    "dusk, clear, 356 px, mouse": "fa73f2c6",
+    "night, clear, 356 px, mouse": "975a6b2b",
+  },
+  "record lines shown": {
+    "day, clear, 356 px, mouse": "19cba9f2",
+    "dusk, clear, 356 px, mouse": "7a9d80ac",
+    "night, clear, 356 px, mouse": "e0a2bd92",
+  },
+  "start gate, half a second in": {
+    "day, clear, 356 px, mouse": "6b929f1e",
+    "dusk, clear, 356 px, mouse": "cf5d56f",
+    "night, clear, 356 px, mouse": "eccbc1d1",
+  },
+  "takeoff": {
+    "day, clear, 356 px, mouse": "8141bf80",
+    "dusk, clear, 356 px, mouse": "26b2c9c5",
+    "night, clear, 356 px, mouse": "fb811132",
+  },
+  "waiting on the start gate": {
+    "day, clear, 356 px, mouse": "465d60b2",
+    "dusk, clear, 356 px, mouse": "fca5450b",
+    "night, clear, 356 px, mouse": "40a6b2d5",
+  },
+}
+`;
+
+exports[`jump view pixels of every own hill > own-32: jump with a telemark landing 1`] = `
+{
+  "after the jump, notes shown": {
+    "day, clear, 356 px, mouse": "6832bccd",
+    "dusk, clear, 356 px, mouse": "a40c40a3",
+    "night, clear, 356 px, mouse": "7b4648d8",
+  },
+  "distance shown, notes appearing": {
+    "day, clear, 356 px, mouse": "6795fee",
+    "dusk, clear, 356 px, mouse": "2efa940e",
+    "night, clear, 356 px, mouse": "9f85176f",
+  },
+  "flight": {
+    "day, clear, 356 px, mouse": "d6001a0",
+    "dusk, clear, 356 px, mouse": "e805d4df",
+    "night, clear, 356 px, mouse": "7b76da90",
+  },
+  "inrun": {
+    "day, clear, 356 px, mouse": "46f2c7c5",
+    "dusk, clear, 356 px, mouse": "c25a9bd4",
+    "night, clear, 356 px, mouse": "d398fee7",
+  },
+  "landing": {
+    "day, clear, 356 px, mouse": "39319b23",
+    "dusk, clear, 356 px, mouse": "cccda24e",
+    "night, clear, 356 px, mouse": "2c459d1d",
+  },
+  "outrun": {
+    "day, clear, 356 px, mouse": "2354c95e",
+    "dusk, clear, 356 px, mouse": "95bd0908",
+    "night, clear, 356 px, mouse": "d42f70ff",
+  },
+  "record lines blinked off": {
+    "day, clear, 356 px, mouse": "d3702670",
+    "dusk, clear, 356 px, mouse": "c268727f",
+    "night, clear, 356 px, mouse": "645f217c",
+  },
+  "record lines shown": {
+    "day, clear, 356 px, mouse": "13cedd73",
+    "dusk, clear, 356 px, mouse": "bacb7c61",
+    "night, clear, 356 px, mouse": "33d3855b",
+  },
+  "start gate, half a second in": {
+    "day, clear, 356 px, mouse": "bf85ea54",
+    "dusk, clear, 356 px, mouse": "696d432b",
+    "night, clear, 356 px, mouse": "b085a5d8",
+  },
+  "takeoff": {
+    "day, clear, 356 px, mouse": "8dae03c7",
+    "dusk, clear, 356 px, mouse": "da34155a",
+    "night, clear, 356 px, mouse": "3cfff089",
+  },
+  "waiting on the start gate": {
+    "day, clear, 356 px, mouse": "99644a20",
+    "dusk, clear, 356 px, mouse": "5731c9d7",
+    "night, clear, 356 px, mouse": "20745c9c",
+  },
+}
+`;
+
+exports[`jump view pixels of every own hill > own-33: jump with a telemark landing 1`] = `
+{
+  "after the jump, notes shown": {
+    "day, clear, 356 px, mouse": "f6293fd9",
+    "dusk, clear, 356 px, mouse": "20616080",
+    "night, clear, 356 px, mouse": "cf5009da",
+  },
+  "distance shown, notes appearing": {
+    "day, clear, 356 px, mouse": "a3fe0438",
+    "dusk, clear, 356 px, mouse": "ad1f5b6b",
+    "night, clear, 356 px, mouse": "6fecc58a",
+  },
+  "flight": {
+    "day, clear, 356 px, mouse": "21efd876",
+    "dusk, clear, 356 px, mouse": "ae85aae",
+    "night, clear, 356 px, mouse": "5f0bc01f",
+  },
+  "inrun": {
+    "day, clear, 356 px, mouse": "97ab112a",
+    "dusk, clear, 356 px, mouse": "7102bfe9",
+    "night, clear, 356 px, mouse": "98ad944",
+  },
+  "landing": {
+    "day, clear, 356 px, mouse": "ff63b587",
+    "dusk, clear, 356 px, mouse": "db824d18",
+    "night, clear, 356 px, mouse": "ab0326f4",
+  },
+  "outrun": {
+    "day, clear, 356 px, mouse": "8277dee2",
+    "dusk, clear, 356 px, mouse": "dab62ec9",
+    "night, clear, 356 px, mouse": "13473442",
+  },
+  "record lines blinked off": {
+    "day, clear, 356 px, mouse": "f2a6cccf",
+    "dusk, clear, 356 px, mouse": "999a0e5e",
+    "night, clear, 356 px, mouse": "15e8d3a",
+  },
+  "record lines shown": {
+    "day, clear, 356 px, mouse": "5e09a404",
+    "dusk, clear, 356 px, mouse": "94efa5a1",
+    "night, clear, 356 px, mouse": "48d4c84d",
+  },
+  "start gate, half a second in": {
+    "day, clear, 356 px, mouse": "e63f4582",
+    "dusk, clear, 356 px, mouse": "47d2374e",
+    "night, clear, 356 px, mouse": "bf42b0f9",
+  },
+  "takeoff": {
+    "day, clear, 356 px, mouse": "fba58fee",
+    "dusk, clear, 356 px, mouse": "ce4a0883",
+    "night, clear, 356 px, mouse": "c1729658",
+  },
+  "waiting on the start gate": {
+    "day, clear, 356 px, mouse": "e143254e",
+    "dusk, clear, 356 px, mouse": "1427984e",
+    "night, clear, 356 px, mouse": "7e943e59",
+  },
+}
+`;
+
+exports[`jump view pixels of every own hill > own-34: jump with a telemark landing 1`] = `
+{
+  "after the jump, notes shown": {
+    "day, clear, 356 px, mouse": "69cbe005",
+    "dusk, clear, 356 px, mouse": "d68e3e18",
+    "night, clear, 356 px, mouse": "e0d98db0",
+  },
+  "distance shown, notes appearing": {
+    "day, clear, 356 px, mouse": "e373a474",
+    "dusk, clear, 356 px, mouse": "ee81dae6",
+    "night, clear, 356 px, mouse": "7c49f7d4",
+  },
+  "flight": {
+    "day, clear, 356 px, mouse": "a35a5ab7",
+    "dusk, clear, 356 px, mouse": "793fa630",
+    "night, clear, 356 px, mouse": "e22a6d28",
+  },
+  "inrun": {
+    "day, clear, 356 px, mouse": "37d2d907",
+    "dusk, clear, 356 px, mouse": "91d3e576",
+    "night, clear, 356 px, mouse": "c1d6e1bc",
+  },
+  "landing": {
+    "day, clear, 356 px, mouse": "479fd5e3",
+    "dusk, clear, 356 px, mouse": "ffc00a1",
+    "night, clear, 356 px, mouse": "15465a52",
+  },
+  "outrun": {
+    "day, clear, 356 px, mouse": "c180271",
+    "dusk, clear, 356 px, mouse": "3a7cb9ba",
+    "night, clear, 356 px, mouse": "91a72e95",
+  },
+  "record lines blinked off": {
+    "day, clear, 356 px, mouse": "44bb8198",
+    "dusk, clear, 356 px, mouse": "137dc725",
+    "night, clear, 356 px, mouse": "6fc48d01",
+  },
+  "record lines shown": {
+    "day, clear, 356 px, mouse": "7ce83365",
+    "dusk, clear, 356 px, mouse": "1bd0ba7c",
+    "night, clear, 356 px, mouse": "f0e9c9e",
+  },
+  "start gate, half a second in": {
+    "day, clear, 356 px, mouse": "2287cf17",
+    "dusk, clear, 356 px, mouse": "5477553",
+    "night, clear, 356 px, mouse": "efee5bc4",
+  },
+  "takeoff": {
+    "day, clear, 356 px, mouse": "ed865f0c",
+    "dusk, clear, 356 px, mouse": "87cde105",
+    "night, clear, 356 px, mouse": "c550ad5e",
+  },
+  "waiting on the start gate": {
+    "day, clear, 356 px, mouse": "6ea9c375",
+    "dusk, clear, 356 px, mouse": "16b40038",
+    "night, clear, 356 px, mouse": "ffb3dfe4",
+  },
+}
+`;
+
+exports[`jump view pixels of every own hill > own-35: jump with a telemark landing 1`] = `
+{
+  "after the jump, notes shown": {
+    "day, clear, 356 px, mouse": "3385867a",
+    "dusk, clear, 356 px, mouse": "9a053041",
+    "night, clear, 356 px, mouse": "38d3ea2c",
+  },
+  "distance shown, notes appearing": {
+    "day, clear, 356 px, mouse": "c65dbc2d",
+    "dusk, clear, 356 px, mouse": "8cfc58ff",
+    "night, clear, 356 px, mouse": "5890a8cc",
+  },
+  "flight": {
+    "day, clear, 356 px, mouse": "df55a370",
+    "dusk, clear, 356 px, mouse": "fff54f11",
+    "night, clear, 356 px, mouse": "d8389813",
+  },
+  "inrun": {
+    "day, clear, 356 px, mouse": "d038e7da",
+    "dusk, clear, 356 px, mouse": "c6772368",
+    "night, clear, 356 px, mouse": "1490cb9e",
+  },
+  "landing": {
+    "day, clear, 356 px, mouse": "1a69f00c",
+    "dusk, clear, 356 px, mouse": "b86b5baf",
+    "night, clear, 356 px, mouse": "65823630",
+  },
+  "outrun": {
+    "day, clear, 356 px, mouse": "fd7296dc",
+    "dusk, clear, 356 px, mouse": "b7db082c",
+    "night, clear, 356 px, mouse": "25e4245",
+  },
+  "record lines blinked off": {
+    "day, clear, 356 px, mouse": "15d51b0f",
+    "dusk, clear, 356 px, mouse": "ec89d7f4",
+    "night, clear, 356 px, mouse": "9dd90b98",
+  },
+  "record lines shown": {
+    "day, clear, 356 px, mouse": "23b37eeb",
+    "dusk, clear, 356 px, mouse": "b7bf9930",
+    "night, clear, 356 px, mouse": "878f43a",
+  },
+  "start gate, half a second in": {
+    "day, clear, 356 px, mouse": "69cfb854",
+    "dusk, clear, 356 px, mouse": "3b61f65e",
+    "night, clear, 356 px, mouse": "8c1b69e9",
+  },
+  "takeoff": {
+    "day, clear, 356 px, mouse": "22b2df5b",
+    "dusk, clear, 356 px, mouse": "6f8e4af4",
+    "night, clear, 356 px, mouse": "44980eb6",
+  },
+  "waiting on the start gate": {
+    "day, clear, 356 px, mouse": "d4314750",
+    "dusk, clear, 356 px, mouse": "9d2ffba",
+    "night, clear, 356 px, mouse": "d47680b1",
+  },
+}
+`;
