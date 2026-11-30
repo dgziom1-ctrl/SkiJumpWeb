@@ -60,3 +60,28 @@ try {
   }finally{fs.rmSync(stage,{recursive:true,force:true});}
   console.log('Telemark build ready: '+sha);
 }finally{fs.rmSync(cwd,{recursive:true,force:true});}
+
+ 
+// Fixed, opt-in commentary audition; never exposes a public synthesis endpoint.
+// Reuse the previously deployed sample rather than paying again on subsequent builds.
+if(process.env.RENDER==='true' && process.env.ELEVENLABS_API_KEY && process.env.ELEVENLABS_VOICE_ID==='2F3ILySvmhk2PfmP2Vqu'){
+  const sample='commentary-test-20261130-7f4a91.mp3';
+  const file=path.join(out,sample);
+  try{
+    const previous=await fetch('https://puchar-skoczni-online.onrender.com/'+sample,{signal:AbortSignal.timeout(20000),redirect:'error'});
+    let bytes;
+    if(previous.ok){
+      bytes=Buffer.from(await previous.arrayBuffer());
+      console.log('DSJ_COMMENTARY_TEST_REUSED');
+    }else if(previous.status===404){
+      const response=await fetch('https://api.elevenlabs.io/v1/text-to-speech/'+encodeURIComponent(process.env.ELEVENLABS_VOICE_ID)+'?output_format=mp3_44100_128',{
+        method:'POST',headers:{'xi-api-key':process.env.ELEVENLABS_API_KEY,'Content-Type':'application/json','Accept':'audio/mpeg'},
+        body:JSON.stringify({text:'[excited] Ależ leci! Jeszcze, jeszcze, jeszcze! [shouting] NIEPRAWDOPODOBNE! MAMY NOWY REKORD SKOCZNI!',model_id:'eleven_v3',language_code:'pl',voice_settings:{stability:0.0}}),signal:AbortSignal.timeout(60000),redirect:'error'});
+      if(!response.ok){console.log('DSJ_COMMENTARY_TEST_API_STATUS '+response.status);throw Error('ElevenLabs rejected the request');}
+      bytes=Buffer.from(await response.arrayBuffer());
+    }else throw Error('Could not verify previous sample; no synthesis attempted');
+    if(bytes.length<1000||bytes.length>2000000||!(bytes.subarray(0,3).toString()==='ID3'||(bytes[0]===255&&(bytes[1]&224)===224)))throw Error('Invalid MP3 response');
+    fs.writeFileSync(file,bytes);
+    console.log('DSJ_COMMENTARY_TEST_READY '+bytes.length);
+  }catch(e){console.warn('DSJ_COMMENTARY_TEST_FAILED '+e.name);}
+}else{console.log('DSJ_COMMENTARY_TEST_SKIPPED (configuration absent)');}
