@@ -63,8 +63,8 @@ export function ResultsBroadcast({
                 <tr>
                   <th>{T.place}</th>
                   <th>{T.team}</th>
-                  <th>{T.thisHill}</th>
                   <th>{T.cupPoints}</th>
+                  <th>{T.thisHill}</th>
                 </tr>
               </thead>
               <tbody>
@@ -78,8 +78,8 @@ export function ResultsBroadcast({
                       <td>
                         <strong>{ONLINE_TEXT.teamName(team.team)}</strong>
                       </td>
-                      <td>{number(team.total)}</td>
                       <td className="tv10-points">{number(team.cup)}</td>
+                      <td>{number(team.total)}</td>
                     </tr>
                   ))}
               </tbody>
