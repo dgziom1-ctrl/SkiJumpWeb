@@ -74,26 +74,315 @@ try {
 }finally{fs.rmSync(cwd,{recursive:true,force:true});}
 
  
-// Fixed, opt-in commentary audition; never exposes a public synthesis endpoint.
-// Reuse the previously deployed sample rather than paying again on subsequent builds.
-if(process.env.RENDER==='true' && process.env.ELEVENLABS_API_KEY && process.env.ELEVENLABS_VOICE_ID){
-  const sample='commentary-host-test-20261130.mp3';
-  const file=path.join(out,sample);
-  try{
-    const previous=await fetch('https://puchar-skoczni-online.onrender.com/'+sample,{signal:AbortSignal.timeout(20000),redirect:'error'});
-    let bytes;
-    if(previous.ok){
-      bytes=Buffer.from(await previous.arrayBuffer());
-      console.log('DSJ_COMMENTARY_TEST_REUSED');
-    }else if(previous.status===404){
-      const response=await fetch('https://api.elevenlabs.io/v1/text-to-speech/'+encodeURIComponent('8nm4Y8vHF1zcqJAafKwe')+'?output_format=mp3_44100_128',{
-        method:'POST',headers:{'xi-api-key':process.env.ELEVENLABS_API_KEY,'Content-Type':'application/json','Accept':'audio/mpeg'},
-        body:JSON.stringify({text:'[excited][rapid-fire] Ależ go niesie! Jeszcze! JESZCZE! [shouting][ecstatic] JEST! REKORD SKOCZNI! Coś niebywałego!',model_id:'eleven_v3',language_code:'pl',voice_settings:{stability:0.0}}),signal:AbortSignal.timeout(60000),redirect:'error'});
-      if(!response.ok){let status='unknown';try{const error=await response.json();const code=error?.detail?.status;if(typeof code==='string'&&/^[a-zA-Z0-9_-]{1,80}$/.test(code))status=code;}catch{}console.log('DSJ_COMMENTARY_TEST_API_STATUS '+response.status+' '+status);throw Error('ElevenLabs rejected the request');}
-      bytes=Buffer.from(await response.arrayBuffer());
-    }else throw Error('Could not verify previous sample; no synthesis attempted');
-    if(bytes.length<1000||bytes.length>2000000||!(bytes.subarray(0,3).toString()==='ID3'||(bytes[0]===255&&(bytes[1]&224)===224)))throw Error('Invalid MP3 response');
-    fs.writeFileSync(file,bytes);
-    console.log('DSJ_COMMENTARY_TEST_READY '+bytes.length);
-  }catch(e){console.warn('DSJ_COMMENTARY_TEST_FAILED '+e.name);}
-}else{console.log('DSJ_COMMENTARY_TEST_SKIPPED (configuration absent)');}
+
+ // One-off offline asset generation. No runtime synthesis API, no API key in output.
+ const commentaryEntries=[
+  {
+    "id": "record_01",
+    "event": "record",
+    "group": "record",
+    "text": "REKORD SKOCZNI! NIEBYWAŁE!",
+    "tts": "[shouting] REKORD SKOCZNI! NIEBYWAŁE!",
+    "file": "record_01.mp3"
+  },
+  {
+    "id": "fall_01",
+    "event": "fall",
+    "group": "fall",
+    "text": "O JEZU!",
+    "tts": "[shocked] O JEZU!",
+    "file": "fall_01.mp3"
+  },
+  {
+    "id": "fall_02",
+    "event": "fall",
+    "group": "fall",
+    "text": "Niestety, upadek.",
+    "tts": "Niestety, upadek.",
+    "file": "fall_02.mp3"
+  },
+  {
+    "id": "leader_01",
+    "event": "new_leader",
+    "group": "leader",
+    "text": "Mamy nowego lidera!",
+    "tts": "[excited] Mamy nowego lidera!",
+    "file": "leader_01.mp3"
+  },
+  {
+    "id": "leader_02",
+    "event": "not_leader",
+    "group": "leader",
+    "text": "Nie wystarczy do prowadzenia.",
+    "tts": "Nie wystarczy do prowadzenia.",
+    "file": "leader_02.mp3"
+  },
+  {
+    "id": "leader_03",
+    "event": "podium_battle",
+    "group": "leader",
+    "text": "Co za walka o podium!",
+    "tts": "Co za walka o podium!",
+    "file": "leader_03.mp3"
+  },
+  {
+    "id": "leader_04",
+    "event": "winner",
+    "group": "leader",
+    "text": "I mamy zwycięzcę!",
+    "tts": "[excited] I mamy zwycięzcę!",
+    "file": "leader_04.mp3"
+  },
+  {
+    "id": "leader_05",
+    "event": "close_competition",
+    "group": "leader",
+    "text": "Do ostatniego skoku!",
+    "tts": "Do ostatniego skoku!",
+    "file": "leader_05.mp3"
+  },
+  {
+    "id": "result_good_01",
+    "event": "good_result",
+    "group": "result_good",
+    "text": "Kapitalna próba!",
+    "tts": "Kapitalna próba!",
+    "file": "result_good_01.mp3"
+  },
+  {
+    "id": "result_good_02",
+    "event": "great_result",
+    "group": "result_good",
+    "text": "Co za petarda!",
+    "tts": "[excited] Co za petarda!",
+    "file": "result_good_02.mp3"
+  },
+  {
+    "id": "result_good_03",
+    "event": "comeback",
+    "group": "result_good",
+    "text": "To się nazywa odpowiedź!",
+    "tts": "To się nazywa odpowiedź!",
+    "file": "result_good_03.mp3"
+  },
+  {
+    "id": "flight_01",
+    "event": "strong_flight",
+    "group": "flight",
+    "text": "Ależ go niesie!",
+    "tts": "Ależ go niesie!",
+    "file": "flight_01.mp3"
+  },
+  {
+    "id": "flight_02",
+    "event": "long_flight",
+    "group": "flight",
+    "text": "Jeszcze, jeszcze, JESZCZE!",
+    "tts": "[excited] Jeszcze, jeszcze, JESZCZE!",
+    "file": "flight_02.mp3"
+  },
+  {
+    "id": "flight_03",
+    "event": "unstable_flight",
+    "group": "flight",
+    "text": "Niech to utrzyma!",
+    "tts": "Niech to utrzyma!",
+    "file": "flight_03.mp3"
+  },
+  {
+    "id": "flight_04",
+    "event": "long_flight",
+    "group": "flight",
+    "text": "To może być naprawdę daleko!",
+    "tts": "To może być naprawdę daleko!",
+    "file": "flight_04.mp3"
+  },
+  {
+    "id": "flight_05",
+    "event": "unstable_flight",
+    "group": "flight",
+    "text": "Co on tam wyprawia?!",
+    "tts": "Co on tam wyprawia?!",
+    "file": "flight_05.mp3"
+  },
+  {
+    "id": "landing_01",
+    "event": "telemark",
+    "group": "landing",
+    "text": "I piękny telemark!",
+    "tts": "I piękny telemark!",
+    "file": "landing_01.mp3"
+  },
+  {
+    "id": "landing_02",
+    "event": "saved_landing",
+    "group": "landing",
+    "text": "Ustał! USTAŁ TO!",
+    "tts": "[shouting] Ustał! USTAŁ TO!",
+    "file": "landing_02.mp3"
+  },
+  {
+    "id": "landing_03",
+    "event": "parallel_landing",
+    "group": "landing",
+    "text": "Oj, na dwie nogi.",
+    "tts": "Oj, na dwie nogi.",
+    "file": "landing_03.mp3"
+  },
+  {
+    "id": "takeoff_01",
+    "event": "good_takeoff",
+    "group": "takeoff",
+    "text": "Ależ go wyniosło!",
+    "tts": "[excited] Ależ go wyniosło!",
+    "file": "takeoff_01.mp3"
+  },
+  {
+    "id": "takeoff_02",
+    "event": "good_takeoff",
+    "group": "takeoff",
+    "text": "Kapitalnie z progu!",
+    "tts": "Kapitalnie z progu!",
+    "file": "takeoff_02.mp3"
+  },
+  {
+    "id": "takeoff_03",
+    "event": "late_takeoff",
+    "group": "takeoff",
+    "text": "Oj, spóźnił odbicie!",
+    "tts": "Oj, spóźnił odbicie!",
+    "file": "takeoff_03.mp3"
+  },
+  {
+    "id": "takeoff_04",
+    "event": "bad_takeoff",
+    "group": "takeoff",
+    "text": "Z tego nie będzie daleko.",
+    "tts": "Z tego nie będzie daleko.",
+    "file": "takeoff_04.mp3"
+  },
+  {
+    "id": "result_bad_01",
+    "event": "bad_result",
+    "group": "result_bad",
+    "text": "Skok do zapomnienia.",
+    "tts": "Skok do zapomnienia.",
+    "file": "result_bad_01.mp3"
+  },
+  {
+    "id": "result_bad_02",
+    "event": "short_result",
+    "group": "result_bad",
+    "text": "No, zdecydowanie za krótko.",
+    "tts": "No, zdecydowanie za krótko.",
+    "file": "result_bad_02.mp3"
+  },
+  {
+    "id": "gate_01",
+    "event": "gate",
+    "group": "gate",
+    "text": "No, zobaczymy, na co go stać.",
+    "tts": "No, zobaczymy, na co go stać.",
+    "file": "gate_01.mp3"
+  },
+  {
+    "id": "gate_02",
+    "event": "high_target",
+    "group": "gate",
+    "text": "Poprzeczka zawieszona wysoko.",
+    "tts": "Poprzeczka zawieszona wysoko.",
+    "file": "gate_02.mp3"
+  },
+  {
+    "id": "gate_03",
+    "event": "gate",
+    "group": "gate",
+    "text": "Teraz wszystko w jego rękach.",
+    "tts": "Teraz wszystko w jego rękach.",
+    "file": "gate_03.mp3"
+  },
+  {
+    "id": "humor_01",
+    "event": "very_short_result",
+    "group": "humor",
+    "text": "To nie był skok, to był zjazd.",
+    "tts": "To nie był skok, to był zjazd.",
+    "file": "humor_01.mp3"
+  },
+  {
+    "id": "humor_02",
+    "event": "bad_result",
+    "group": "humor",
+    "text": "No, ambicje były większe.",
+    "tts": "No, ambicje były większe.",
+    "file": "humor_02.mp3"
+  },
+  {
+    "id": "humor_03",
+    "event": "very_bad_result",
+    "group": "humor",
+    "text": "Chyba pomylił dyscypliny.",
+    "tts": "Chyba pomylił dyscypliny.",
+    "file": "humor_03.mp3"
+  },
+  {
+    "id": "humor_04",
+    "event": "fall",
+    "group": "humor",
+    "text": "Proszę państwa, tego nie ćwiczymy.",
+    "tts": "Proszę państwa, tego nie ćwiczymy.",
+    "file": "humor_04.mp3"
+  }
+];
+ if(process.env.RENDER==='true'){
+   const base='https://puchar-skoczni-online.onrender.com/';
+   const dir=path.join(out,'commentary-v2');
+   const version='dsj-commentary-v2-host-20261130';
+   const voice='8nm4Y8vHF1zcqJAafKwe';
+   const model='eleven_v3';
+   const validMp3=b=>b.length>=1000&&b.length<2000000&&(b.subarray(0,3).toString()==='ID3'||(b[0]===255&&(b[1]&224)===224));
+   const remote=async p=>fetch(base+p,{signal:AbortSignal.timeout(20000),redirect:'error'});
+   const archive=()=>execFileSync('tar',['-czf',path.join(out,'DSJ_Commentary_v2.tar.gz'),'-C',out,'commentary-v2']);
+   try{
+     const old=await remote('commentary-v2/manifest.json');
+     if(old.ok){
+       const m=await old.json();
+       if(m.version!==version||!Array.isArray(m.clips)||m.clips.length>32)throw Error('invalid cached manifest');
+       fs.mkdirSync(dir,{recursive:true});
+       for(const clip of m.clips){
+         const entry=commentaryEntries.find(x=>x.id===clip.id&&x.file===clip.file);
+         if(!entry)throw Error('invalid cached clip');
+         const r=await remote('commentary-v2/'+entry.file);
+         if(!r.ok)throw Error('cached clip unavailable');
+         const b=Buffer.from(await r.arrayBuffer());
+         if(!validMp3(b))throw Error('invalid cached MP3');
+         fs.writeFileSync(path.join(dir,entry.file),b);
+       }
+       fs.writeFileSync(path.join(dir,'manifest.json'),JSON.stringify(m,null,2));
+       archive();console.log('DSJ_PACK_REUSED '+m.clips.length);
+     }else if(old.status===404&&execFileSync('git',['log','-1','--format=%s'],{cwd:root,encoding:'utf8'}).trim()==="Generate one-off DSJ commentary v2 pack with existing host voice"&&process.env.ELEVENLABS_API_KEY){
+       fs.mkdirSync(dir,{recursive:true});
+       const clips=[];let attemptedCharacters=0,stopReason=null;
+       for(const e of commentaryEntries){
+         if(attemptedCharacters+e.tts.length>800){stopReason='local_budget';break;}
+         attemptedCharacters+=e.tts.length;
+         try{
+           const r=await fetch('https://api.elevenlabs.io/v1/text-to-speech/'+voice+'?output_format=mp3_44100_128',{
+             method:'POST',headers:{'xi-api-key':process.env.ELEVENLABS_API_KEY,'Content-Type':'application/json','Accept':'audio/mpeg'},
+             body:JSON.stringify({text:e.tts,model_id:model,language_code:'pl',voice_settings:{stability:0.0}}),signal:AbortSignal.timeout(60000),redirect:'error'});
+           if(!r.ok){let code='unknown';try{const j=await r.json();if(typeof j?.detail?.status==='string'&&/^[a-zA-Z0-9_-]{1,80}$/.test(j.detail.status))code=j.detail.status;}catch{}stopReason='http_'+r.status+'_'+code;break;}
+           const b=Buffer.from(await r.arrayBuffer());
+           if(!validMp3(b)){stopReason='invalid_audio';break;}
+           fs.writeFileSync(path.join(dir,e.file),b);
+           const {tts,...item}=e;clips.push({...item,bytes:b.length});
+           console.log('DSJ_PACK_CLIP '+e.id+' '+b.length);
+         }catch(err){stopReason='request_failed';break;}
+       }
+       const m={version,voice,model,format:'mp3_44100_128',language:'pl',requested:commentaryEntries.length,generated:clips.length,attemptedCharacters,stopReason,clips,missing:commentaryEntries.filter(e=>!clips.some(c=>c.id===e.id)).map(({tts,...e})=>e)};
+       fs.writeFileSync(path.join(dir,'manifest.json'),JSON.stringify(m,null,2));
+       archive();console.log('DSJ_PACK_READY '+clips.length+'/'+commentaryEntries.length+' '+(stopReason||'complete'));
+     }else console.log('DSJ_PACK_GENERATION_SKIPPED');
+   }catch(err){fs.rmSync(dir,{recursive:true,force:true});console.warn('DSJ_PACK_FAILED '+err.name);}
+   // Keep the accepted audition if already published; do not generate it again.
+   try{const r=await remote('commentary-host-test-20261130.mp3');if(r.ok){const b=Buffer.from(await r.arrayBuffer());if(validMp3(b))fs.writeFileSync(path.join(out,'commentary-host-test-20261130.mp3'),b);}}catch{}
+ }
