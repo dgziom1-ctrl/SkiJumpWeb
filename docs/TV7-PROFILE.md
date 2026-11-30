@@ -1,0 +1,2 @@
+# TV7
+Compact spectator chat in the bottom rail, skip/wait controls in top centre. Profile uses localStorage for nickname and optional country, original Telemark settings persistence for outfit and controls. Country transmitted as validated sports code; no IP-based identification or account. Existing outfit editor gains five presets/actions; room lobby shows colour chips. No physics or replay changes. Profile not synced across devices.
