@@ -1,0 +1,2 @@
+# TV8
+Sponsor 20 chars; four optional TV overlay celebrations on non-fallen K-point jumps. No changes to player animation or physics. One reward per completed two-round hill, 100 XP, plus 50 XP for a win with at least two eligible competitors; ties count as shared wins. Server issues unique private reward IDs and client deduplicates locally. Profile/progression is local browser storage, not a secure global leaderboard; clearing storage resets progress and rewards are available only while the room exists. MVP audio pending assets. No changes to replay timing.
