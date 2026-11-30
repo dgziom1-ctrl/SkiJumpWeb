@@ -3,7 +3,7 @@ import { getHill, HILLS } from '@wieslawsoltes/ski-hills';
 import { validateRules } from '@wieslawsoltes/ski-physics';
 import { validateReplay } from '@wieslawsoltes/ski-replay';
 import { Competition, normalizePlayer } from '@wieslawsoltes/ski-competition';
-export const DEFAULT_SETTINGS = Object.freeze({ resolution: 'classic', renderer: 'auto', weather: 'clear', volume: .55, mute: false,
+export const DEFAULT_SETTINGS = Object.freeze({ resolution: 'native', renderer: 'auto', weather: 'clear', volume: .55, mute: false,
     sensitivity: 1, control: 'classic', rules: 'dsj210', presentation: 'classic', assist: false, guide: false, ghost: false, camera: 'classic', haptics: true,
     windStrength: 1, windBase: null, gate: 0, watchCPU: false, difficulty: .8, aiCount: 15, scanlines: false, showFPS: false, motion: false });
 export function validateSettings(raw = {}) {

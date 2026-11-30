@@ -234,7 +234,7 @@ export class SkiRenderer {
         const requested = this.options.renderer;
         if (requested === 'auto' && globalThis.isSecureContext && navigator.gpu) {
             try {
-                const adapter = await Promise.race([navigator.gpu.requestAdapter({ powerPreference: 'low-power' }), new Promise((_, reject) => setTimeout(() => reject(new Error('GPU adapter timeout')), 2200))]);
+                const adapter = await Promise.race([navigator.gpu.requestAdapter({ powerPreference: 'high-performance' }), new Promise((_, reject) => setTimeout(() => reject(new Error('GPU adapter timeout')), 2200))]);
                 if (adapter) {
                     const device = await adapter.requestDevice();
                     if (this.disposed) {
@@ -335,7 +335,7 @@ export class SkiRenderer {
         device.addEventListener('uncapturederror', e => { if (this.disposed || this.device !== device) return; this.lastError = e.error.message; console.error('WebGPU:', e.error.message); });
     }
     initGL() {
-        const gl = this.canvas.getContext('webgl2', { antialias: false, alpha: false, powerPreference: 'low-power', preserveDrawingBuffer: true });
+        const gl = this.canvas.getContext('webgl2', { antialias: false, alpha: false, powerPreference: 'high-performance', preserveDrawingBuffer: true });
         if (!gl)
             throw new Error('WebGL2 unavailable');
         this.gl = gl;
@@ -388,14 +388,16 @@ export class SkiRenderer {
     }
     resize() {
         const rect = this.host.getBoundingClientRect(), aspect = Math.max(.45, rect.width / Math.max(1, rect.height));
-        let h = this.options.resolution === 'classic' ? 200 : this.options.resolution === 'sharp' ? 400 : Math.min(900, Math.round(rect.height * (globalThis.devicePixelRatio || 1)));
+        let h = this.options.resolution === 'classic' ? 200 : this.options.resolution === 'sharp' ? 400 : Math.max(120, Math.round(rect.height * Math.min(2,globalThis.devicePixelRatio || 1)));
         let w = Math.round(h * aspect);
-        if (aspect < 1) {
-            w = this.options.resolution === 'classic' ? 320 : this.options.resolution === 'sharp' ? 480 : Math.min(720, Math.round(rect.width * (globalThis.devicePixelRatio || 1)));
+        if (aspect < 1 && this.options.resolution !== 'native') {
+            w = this.options.resolution === 'classic' ? 320 : 480;
             h = Math.round(w / aspect);
         }
-        w = clamp(w, 160, 1800);
-        h = clamp(h, 120, 1800);
+        // Keep aspect ratio at the GPU budget, with a much cheaper CPU fallback.
+        const capW=this.kind==='software'?960:2560, capH=this.kind==='software'?640:1440;
+        const ratio=Math.min(1,capW/Math.max(1,w),capH/Math.max(1,h));
+        w=Math.max(160,Math.round(w*ratio)); h=Math.max(120,Math.round(h*ratio));
         if (this.width === w && this.height === h && this.canvas.width === w && this.canvas.height === h && (!this.device || this.depth))
             return;
         this.width = w;

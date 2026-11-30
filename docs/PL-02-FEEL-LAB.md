@@ -1,0 +1,6 @@
+# PL 0.2 – DSJ 2.1 HD, iteration 1
+- Full viewport, default native graphics (up to 2560×1440, software fallback up to 960×640), classic projection/palette/menu retained. Existing settings migrate once.
+- First left click requests Pointer Lock; unsupported raw input falls back to normal lock or cursor. Button M requests lock manually. Escape releases it. Browser raw support is not guaranteed. FPS button enables diagnostic overlay, always active in lab.
+- Physics Lab: all 32 hills, fixed seed 424242, constant wind, A original, B faster, C direct. Adjust sensitivity, spring, damping, lift and drag independently. Profiles B/C are hypotheses, not recovered DSJ 2.1 coefficients. R retries. All competitive physics and server validation remain baseline. No lab record writes.
+- Tests: new opt-in test checks baseline equality, changed response and bounded parameters. Render's existing build command runs tests/online-pl.test.mjs.
+- No new third-party graphics dependencies. Remaining work: compare original DSJ2 replays, verify feel on real hardware, choose calibrated competitive profile, improve mesh detail without sacrificing retro identity.

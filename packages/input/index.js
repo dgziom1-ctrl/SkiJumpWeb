@@ -11,6 +11,7 @@ export class SkiInput {
         this.cleanup = [];
         this.lastMouse = null;
         this.lastButtons = 0;
+        this.lockPending = false; this.rawMouse = false; this.lastInputAt = 0; this.lastInputDelay = 0;
         this.gamepadButtons = [];
         this.motionCenter = null;
         this.lastMotion = 0;
@@ -18,6 +19,8 @@ export class SkiInput {
             e.preventDefault(); });
         this.listen(element, 'pointerdown', e => this.pointerDown(e));
         this.listen(element, 'pointermove', e => this.pointerMove(e));
+        this.listen(document, 'pointerlockchange', () => {this.lastMouse=null;this.lastButtons=0;if(document.pointerLockElement!==this.element)this.rawMouse=false;});
+        this.listen(document, 'pointerlockerror', () => {this.rawMouse=false;});
         this.listen(element, 'pointerup', e => this.pointerUp(e));
         this.listen(element, 'pointercancel', e => this.pointerUp(e));
         this.listen(element, 'lostpointercapture', e => { this.pointers.delete(e.pointerId); if (e.pointerType === 'mouse') { this.lastMouse = null; this.lastButtons = 0; } });
@@ -37,8 +40,19 @@ export class SkiInput {
     }
     listen(target, type, fn, options) { target.addEventListener(type, fn, options); this.cleanup.push(() => target.removeEventListener(type, fn, options)); }
     interactive(target) { return !!target.closest?.('button,input,select,textarea,a,[data-no-input]'); }
-    setEnabled(value) { this.enabled = !!value; if (!value)
-        this.reset(); }
+    setEnabled(value) { this.enabled = !!value; if (!value) {
+        this.reset(); if(document.pointerLockElement===this.element)document.exitPointerLock?.();
+    } }
+    async lockMouse() {
+        if(!this.enabled||this.lockPending||document.pointerLockElement===this.element||!this.element.requestPointerLock)return false;
+        this.lockPending=true;
+        try {
+            try { await this.element.requestPointerLock({unadjustedMovement:true});this.rawMouse=true; }
+            catch {await this.element.requestPointerLock();this.rawMouse=false;}
+            if(!this.enabled&&document.pointerLockElement===this.element)document.exitPointerLock?.();
+            return true;
+        }catch{return false;}finally{this.lockPending=false;}
+    }
     setOptions(options) { Object.assign(this.options, options); }
     phase() { return this.handlers.phase?.() || 'gate'; }
     action(name) { this.handlers.unlock?.(); this.handlers.action?.(name); }
@@ -82,6 +96,7 @@ export class SkiInput {
         this.handlers.unlock?.();
         this.lastMouse = { x: e.clientX, y: e.clientY };
         if (e.pointerType === 'mouse') {
+            if(this.phase()==='gate'&&this.options.lockMouse!==false&&e.button===0)this.lockMouse();
             // Canceling mouse pointerdown suppresses compatibility mousedown, including the chord.
             // Handle the first edge here; the mousedown listener handles additional buttons, deduplicated.
             this.handleMouseButtons(e.buttons);
@@ -104,8 +119,15 @@ export class SkiInput {
         if (e.pointerType === 'mouse') {
             if (this.interactive(e.target))
                 return;
-            if (this.lastMouse && this.phase() === 'flight')
-                this.handlers.lean?.(-clamp(e.clientY - this.lastMouse.y, -60, 60) * .0038 * this.options.sensitivity);
+            if (this.phase() === 'flight') {
+                const locked=document.pointerLockElement===this.element;
+                const dy=locked?e.movementY:(this.lastMouse?e.clientY-this.lastMouse.y:0);
+                if(Number.isFinite(dy)&&dy!==0){
+                    this.lastInputAt=performance.now();
+                    this.lastInputDelay=Math.max(0,this.lastInputAt-e.timeStamp);
+                    this.handlers.lean?.(-clamp(dy,-1000,1000)*.0038*this.options.sensitivity);
+                }
+            }
             this.lastMouse = { x: e.clientX, y: e.clientY };
             if (e.buttons !== this.lastButtons)
                 this.handleMouseButtons(e.buttons);

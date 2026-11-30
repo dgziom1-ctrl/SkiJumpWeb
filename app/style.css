@@ -61,3 +61,22 @@
 #arena[data-presentation=classic].menu-open{overflow:visible}
 
 #online-panel{position:fixed;inset:0;z-index:10000;background:rgba(30,33,34,.93);display:grid;place-items:center;color:#f5dc72;font:16px ui-monospace,Consolas,monospace;padding:12px;box-sizing:border-box;overflow:auto}#online-panel[hidden]{display:none}#online-panel .online-box{width:min(720px,100%);max-height:calc(100dvh - 24px);overflow:auto;border:3px ridge #a9a9a0;background:#404445;padding:20px;box-sizing:border-box}#online-panel h1{font-size:clamp(18px,4vw,27px);margin:0 0 12px}#online-panel h2{font-size:16px;margin:12px 0 6px}#online-panel label{display:block;margin:10px 0}#online-panel input,#online-panel select,#online-panel button{font:inherit;color:#f5dc72;background:#272b2c;border:2px solid #969a91;padding:8px;margin:4px;max-width:100%;box-sizing:border-box}#online-panel input{display:block;width:100%;color:white}#online-panel button{cursor:pointer}#online-panel button:disabled{opacity:.4;cursor:default}#online-panel button:hover:not(:disabled){background:#5b605e}#online-panel table{width:100%;border-collapse:collapse;font-size:14px}#online-panel th,#online-panel td{text-align:left;padding:5px;border-bottom:1px solid #727776}#online-panel .hill-order{max-height:160px;overflow:auto}#online-panel .room-code{font-size:22px;color:white}#online-panel .online-row{display:flex;flex-wrap:wrap}#online-panel #online-error{color:#ffb1a1}#online-panel.watching{inset:0 0 auto;background:transparent;pointer-events:none;padding:4px;display:block}#online-panel .watch-label{width:max-content;max-width:100%;background:#272b2c;padding:5px 10px;pointer-events:auto;font-size:13px}
+
+/* PL 0.2: native widescreen scene; classic UI keeps its original aspect. */
+#arena{width:100%;height:100%;max-width:none;max-height:none}
+#arena:not(.portrait) .ski-scene{image-rendering:auto}
+#arena:fullscreen{width:100vw;height:100dvh}
+#performance-hud{position:absolute;z-index:6;left:8px;top:45px;padding:5px 8px;color:#fff;background:#15191ddd;font:12px/1.3 monospace;pointer-events:none}
+#physics-lab{position:absolute;inset:0;display:grid;place-items:center;z-index:100;background:#1a1e20e8;padding:12px;color:#f5dc72;font:16px/1.35 ui-monospace,Consolas,monospace;overflow:auto}
+#physics-lab[hidden]{display:none}
+#physics-lab .lab-box{width:min(780px,100%);max-height:calc(100dvh - 24px);overflow:auto;background:#414546;border:3px ridge #a9a9a0;padding:20px;box-sizing:border-box}
+#physics-lab h1{font-size:clamp(18px,3vw,26px);margin:0 0 8px}
+#physics-lab h2{font-size:17px;margin:12px 0 4px}
+#physics-lab p{font-size:13px}
+#physics-lab label{display:block;min-width:0}
+#physics-lab select,#physics-lab button{font:inherit;background:#262b2c;color:#f5dc72;border:2px solid #969a91;padding:6px;max-width:100%}
+#physics-lab select,#physics-lab input{display:block;width:100%;margin-top:5px}
+#physics-lab input{accent-color:#e4cc62}
+#physics-lab .lab-selects,#physics-lab .lab-sliders{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:12px 0}
+#physics-lab .lab-actions{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+#physics-lab table{width:100%;border-collapse:collapse;font-size:13px}#physics-lab td,#physics-lab th{text-align:left;padding:5px;border-bottom:1px solid #777}

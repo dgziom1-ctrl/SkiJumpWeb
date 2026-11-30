@@ -3,6 +3,17 @@ import { HillProfile } from '@wieslawsoltes/ski-hills';
 export const PHYSICS_VERSION = 'sjw-1';
 export const FIXED_DT = 1 / 120;
 export const CLASSIC_PHYSICS_VERSION = 'sjw-dsj210-1';
+// Experimental practice-only coefficients. Competition defaults remain bit-for-bit unchanged.
+export const FEEL_PRESETS = Object.freeze({
+    alpha: Object.freeze({spring:11,damping:5.5,lift:1,drag:1}),
+    responsive: Object.freeze({spring:64,damping:14,lift:1,drag:1}),
+    direct: Object.freeze({spring:144,damping:23,lift:1,drag:1})
+});
+export function normalizeFeel(raw) {
+    const base=FEEL_PRESETS.alpha;
+    const value=(k,min,max)=>Number.isFinite(raw?.[k])?clamp(raw[k],min,max):base[k];
+    return {spring:value('spring',5,240),damping:value('damping',2,36),lift:value('lift',.65,1.5),drag:value('drag',.65,1.5)};
+}
 export const START_WINDOW_SECONDS = 15;
 export const START_BLINK_SECONDS = 10;
 // Input tolerance and stance response are authored, not recovered original constants.
@@ -59,6 +70,7 @@ export class JumpSimulation {
         this.hill = this.profile.hill;
         this.options = { rules: 'legacy', seed: 1, gate: 0, windStrength: 1, windBase: null, assist: false, ...options };
         this.options.rules = validateRules(this.options.rules);
+        this.feel = normalizeFeel(this.options.feel);
         this.physicsVersion = this.options.rules === 'dsj210' ? CLASSIC_PHYSICS_VERSION : PHYSICS_VERSION;
         this.options.gate = clamp(Number(this.options.gate) || 0, -5, 8);
         this.events = new Events();
@@ -206,14 +218,14 @@ export class JumpSimulation {
             let target = flow + .205 + s.lean * .6;
             if (s.landing !== 'none')
                 target = lerp(target, .33, smoothstep(0, .45, s.flightTime - s.landingTime));
-            s.angularVelocity += (wrapAngle(target - s.pitch) * 11 - s.angularVelocity * 5.5) * dt;
+            s.angularVelocity += (wrapAngle(target - s.pitch) * this.feel.spring - s.angularVelocity * this.feel.damping) * dt;
             s.pitch += s.angularVelocity * dt;
             const aoa = wrapAngle(s.pitch - flow), error = (aoa - .205) / .53;
             const efficiency = Math.exp(-error * error * 1.7);
             const deploy = s.landing === 'none' ? 1 : lerp(1, .28, smoothstep(.06, .6, s.flightTime - s.landingTime));
             // Lift / drag coefficients are an authored approximation, not recovered DSJ2 constants.
-            const lift = (.21 / this.hill.k) * air * air * (.16 + .84 * efficiency) * deploy;
-            const drag = (.12 / this.hill.k) * air * air * (1 + 2.8 * error * error + (1 - deploy) * 2.6);
+            const lift = (.21 / this.hill.k) * air * air * (.16 + .84 * efficiency) * deploy * this.feel.lift;
+            const drag = (.12 / this.hill.k) * air * air * (1 + 2.8 * error * error + (1 - deploy) * 2.6) * this.feel.drag;
             const ax = -drag * rx / air - lift * ry / air;
             const ay = -9.81 - drag * ry / air + lift * rx / air;
             s.vx = Math.max(2, s.vx + ax * dt);

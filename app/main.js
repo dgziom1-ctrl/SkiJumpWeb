@@ -1,6 +1,6 @@
 import { FixedClock, Random, clamp, round } from '@wieslawsoltes/ski-core';
 import { HILLS, getHill, HillProfile, TOUR_PRESETS } from '@wieslawsoltes/ski-hills';
-import { JumpSimulation, CPUController, FIXED_DT } from '@wieslawsoltes/ski-physics';
+import { JumpSimulation, CPUController, FIXED_DT, FEEL_PRESETS, normalizeFeel } from '@wieslawsoltes/ski-physics';
 import { Competition, TourSchedule, competitionCSV, createField, createTeams, normalizePlayer } from '@wieslawsoltes/ski-competition';
 import { ReplayRecorder, ReplayPlayer, parseReplay, serializeReplay } from '@wieslawsoltes/ski-replay';
 import { SkiRenderer } from '@wieslawsoltes/ski-renderer';
@@ -45,10 +45,35 @@ class OnlineCup {
  async submit(){try{const result=await this.api('finish',this.pending);this.pending=null;this.state=result.state;this.draw(true);}catch(e){this.panel.innerHTML='<div class="online-box"><h2>Nie udało się przesłać skoku</h2><button data-online="retry-submit">PONÓW</button><button data-online="leave">WYJDŹ</button><p id="online-error"></p></div>';throw e;}}
 }
 
+
+class PhysicsLab {
+    constructor(app){
+        this.app=app;this.profile='responsive';this.hill='pol';this.seed=424242;this.wind=0;this.config={...FEEL_PRESETS.responsive,sensitivity:1.6};this.history=[];
+        this.panel=document.createElement('section');this.panel.id='physics-lab';this.panel.hidden=true;app.arena.append(this.panel);
+        this.panel.addEventListener('change',e=>{const el=e.target;if(el.id==='lab-profile'){this.profile=el.value;this.config={...FEEL_PRESETS[this.profile],sensitivity:this.profile==='alpha'?1:1.6};this.draw();}else if(el.id==='lab-hill')this.hill=el.value;else if(el.id==='lab-wind')this.wind=Number(el.value);else if(el.id==='lab-seed')this.seed=Number(el.value)>>>0;});
+        this.panel.addEventListener('input',e=>{const key=e.target.dataset.feel;if(!key)return;this.config[key]=Number(e.target.value);this.panel.querySelector('[data-value="'+key+'"]').textContent=e.target.value;});
+        this.panel.addEventListener('click',e=>{const b=e.target.closest('button[data-lab]');if(!b)return;const action=b.dataset.lab;if(action==='start')this.start();if(action==='back'){this.panel.hidden=true;this.app.mode='practice';this.app.input.setOptions(this.app.settings);this.app.showMain();}if(action==='reset'){this.history=[];this.draw();}});
+    }
+    open(){this.app.input.setEnabled(false);this.panel.hidden=false;this.draw();}
+    draw(){
+        const fields=[['sensitivity','Czulosc myszy',.2,3,.1],['spring','Szybkosc reakcji',5,240,1],['damping','Tlumienie',2,36,.5],['lift','Sila nosna',.65,1.5,.05],['drag','Opor powietrza',.65,1.5,.05]];
+        const opts=(arr,v)=>arr.map(([k,n])=>'<option value="'+esc(k)+'" '+(String(k)===String(v)?'selected':'')+'>'+esc(n)+'</option>').join('');
+        const history=this.history.slice(0,8).map(r=>'<tr><td>'+esc(r.profile)+'</td><td>'+esc(r.hill)+'</td><td>'+r.distance.toFixed(1)+' m</td><td>'+Math.round(r.quality*100)+'%</td><td>'+r.status+'</td></tr>').join('');
+        this.panel.innerHTML='<div class="lab-box"><h1>TEST FIZYKI / 0.2</h1><p>Porownaj profile na tej samej skoczni, przy tym samym wietrze. Test nie zapisuje rekordow ani punktow pucharu.</p><div class="lab-selects"><label>Profil<select id="lab-profile">'+opts([['alpha','A / Oryginalna alfa'],['responsive','B / Responsywny'],['direct','C / Bezposredni']],this.profile)+'</select></label><label>Skocznia<select id="lab-hill">'+opts(HILLS.map(h=>[h.id,h.name+' K'+h.k]),this.hill)+'</select></label><label>Wiatr (m/s)<select id="lab-wind">'+opts([[-2,'-2'],[-1,'-1'],[0,'0'],[1,'+1'],[2,'+2']],this.wind)+'</select></label></div><div class="lab-sliders">'+fields.map(([k,n,min,max,step])=>'<label>'+n+' <strong data-value="'+k+'">'+this.config[k]+'</strong><input type="range" data-feel="'+k+'" min="'+min+'" max="'+max+'" step="'+step+'" value="'+this.config[k]+'"></label>').join('')+'</div><div class="lab-actions"><button data-lab="start">SKACZ / POWTORZ</button><button data-lab="back">MENU</button><button data-lab="reset">WYCZYSC TESTY</button></div><p>LPM start, oba przyciski wybicie, ruch myszy w locie, oba przyciski lub kolejno do ladowania. R powtarza probe. F pelny ekran.</p><h2>Ostatnie proby</h2><table><thead><tr><th>Profil</th><th>Skocznia</th><th>Odleglosc</th><th>Wybicie</th><th>Wynik</th></tr></thead><tbody>'+history+'</tbody></table></div>';
+    }
+    start(){const a=this.app;this.panel.hidden=true;a.mode='lab';a.launchJump(getHill(this.hill),a.players[0],{rules:'dsj210',seed:this.seed,windStrength:0,windBase:this.wind,gate:0,assist:false,feel:normalizeFeel(this.config)});}
+    finish(result){if(!result)return;this.history.unshift({profile:this.profile,hill:this.hill,distance:result.distance,quality:result.takeoffQuality,status:result.disqualified?'DSQ':result.crashed?'UPADEK':result.landing==='telemark'?'TELEMARK':'OBUNÓŻ'});this.history.length=Math.min(40,this.history.length);this.app.showMain();this.open();}
+}
+
 export class SkiJumpApp {
     constructor() {
         this.store = new GameStore();
         this.settings = this.store.settings();
+        if(!this.store.get('pl-hd-v02',false)){
+            this.settings.resolution='native';
+            this.store.saveSettings(this.settings);
+            this.store.set('pl-hd-v02',true);
+        }
         const saved = this.store.get('players', []);
         this.players = (Array.isArray(saved) && saved.length ? saved.slice(0, 16) : [{ name: 'PLAYER 1', country: 'POL', team: 'POLAND' }]).map(normalizePlayer);
         this.playerIndex = 0;
@@ -92,12 +117,14 @@ export class SkiJumpApp {
         this.setHill(this.lastHill);
         this.showMain();
         this.online = new OnlineCup(this);
+        this.lab = new PhysicsLab(this);
+        this.diagnosticsBox=document.createElement('div');this.diagnosticsBox.id='performance-hud';this.diagnosticsBox.hidden=true;this.arena.append(this.diagnosticsBox);
         this.resize();
         this.renderer.ready.then(() => { this.updateBackend(); this.resize(); }).catch(e => this.showError(e));
         this.frameId = requestAnimationFrame(t => this.frame(t));
         if (new URLSearchParams(location.search).has('debug'))
             globalThis.__SKI_DEBUG__ = this;
-        globalThis.SkiJumpWeb = { version: '0.5.0', hills: HILLS.map(h => ({ ...h })), practice: id => this.startPractice(id), diagnostics: () => this.renderer.diagnostics(), getState: () => this.sim?.snapshot() || null };
+        globalThis.SkiJumpWeb = { version: '0.2.0-pl', hills: HILLS.map(h => ({ ...h })), practice: id => this.startPractice(id), diagnostics: () => this.renderer.diagnostics(), getState: () => this.sim?.snapshot() || null };
         if (false && 'serviceWorker' in navigator)
             navigator.serviceWorker.register('./sw.js').catch(() => { });
     }
@@ -291,7 +318,7 @@ export class SkiJumpApp {
     showMain() {
         this.turnToken++; this.paused=false;
         const saved=this.store.get('cup');
-        this.openMenu('main','MENU GLOWNE', '<nav class="main-menu">'+pixelBtn('world','PUCHAR SKOCZNI')+pixelBtn('online','PUCHAR ONLINE')+(saved?pixelBtn('continue-cup','WZNOW PUCHAR'):'')+pixelBtn('options','USTAWIENIA')+pixelBtn('players','ZAWODNICY')+'</nav>');
+        this.openMenu('main','MENU GLOWNE', '<nav class="main-menu">'+pixelBtn('world','PUCHAR SKOCZNI')+pixelBtn('online','PUCHAR ONLINE')+(saved?pixelBtn('continue-cup','WZNOW PUCHAR'):'')+pixelBtn('physics-lab','TEST FIZYKI')+pixelBtn('options','USTAWIENIA')+pixelBtn('players','ZAWODNICY')+'</nav>');
     }
     showSound() {
         const s = this.settings;
@@ -315,6 +342,7 @@ export class SkiJumpApp {
             this.renderer.setHill(this.profile, this.store.records()[this.hillRecordKey]?.distance || 0);
         }
         this.input.reset(); this.virtualPointers.clear();
+        this.input.setOptions({...this.settings,sensitivity:this.mode==='lab'?this.lab.config.sensitivity:this.settings.sensitivity,lockMouse:true});
         this.player = player;
         this.sim = new JumpSimulation(this.profile, options);
         this.recorder = new ReplayRecorder(this.sim, player);
@@ -356,6 +384,8 @@ export class SkiJumpApp {
             }
             return;
         }
+        if(action==='mouse-lock'){this.input.lockMouse().then(ok=>{if(!ok)this.toast('Blokada myszy niedostepna.');});return;}
+        if(action==='diagnostics'){this.forceDiagnostics=!this.forceDiagnostics;return;}
         if (action === 'fullscreen') {
             this.fullscreen();
             return;
@@ -380,6 +410,7 @@ export class SkiJumpApp {
         if (this.view !== 'game' || this.paused || this.cpu)
             return;
         if (action === 'retry') {
+            if(this.mode==='lab'){this.lab.start();return;}
             if (this.mode === 'practice')
                 this.startPractice(this.lastHill, true);
             else
@@ -399,6 +430,7 @@ export class SkiJumpApp {
     finishJump() {
         this.needsFinish = false;
         if(this.mode==='online'&&this.online?.jumping){this.online.finish();return;}
+        if(this.mode==='lab'){this.lab.finish(this.sim.result);return;}
         this.lastReplay = this.recorder.finish();
         this.lastResult = this.sim.result;
         this.lastPlayer = this.player;
@@ -628,6 +660,7 @@ export class SkiJumpApp {
             this.flushPlayer();
         switch (action) {
             case 'online': this.online.open(); break;
+            case 'physics-lab': this.lab.open(); break;
             case 'ui-tab': this.selectOptionsTab(button.dataset.tab); break;
             case 'continue-start-list': await this.proceedTurn(false); break;
             case 'start-list': this.showStartList(); break;
@@ -916,8 +949,8 @@ export class SkiJumpApp {
     async fullscreen() { try {
         if (document.fullscreenElement)
             await document.exitFullscreen();
-        else if (this.arena.requestFullscreen)
-            await this.arena.requestFullscreen();
+        else if (document.documentElement.requestFullscreen)
+            await document.documentElement.requestFullscreen();
         else
             this.toast('Use Add to Home Screen for a full-screen mobile experience.');
     }
@@ -957,6 +990,7 @@ export class SkiJumpApp {
                 overview = false;
             }
             const renderNow = !this.menuSkin.active || this.menu.hidden;
+            if(this.diagnosticsBox){const visible=this.view==='game'&&(this.mode==='lab'||this.forceDiagnostics);this.diagnosticsBox.hidden=!visible;if(visible&&(!this.lastDiag||now-this.lastDiag>250)){this.lastDiag=now;const d=this.renderer.diagnostics();this.diagnosticsBox.textContent=d.backend.toUpperCase()+' | '+d.resolution.join('×')+' | '+d.fps+' FPS | '+d.frameMilliseconds.toFixed(1)+' ms render | '+(document.pointerLockElement===this.arena?(this.input.rawMouse?'RAW*':'MOUSE LOCK'):'MYSZ')+(this.mode==='lab'?' | '+this.lab.profile:'');}}
             const shouldRender = renderNow && (!overview || !this.lastMenuFrame || now - this.lastMenuFrame > 100);
             if (shouldRender) {
                 this.renderer.render(state, (this.view==='spectate'?this.spectatorPlayer:null)||this.player || this.players[0], dt, overview, ghost);
@@ -969,7 +1003,7 @@ export class SkiJumpApp {
                     hud.width = this.renderer.width;
                     hud.height = this.renderer.height;
                 }
-                const mode = this.mode === 'online' ? 'PUCHAR ONLINE' : this.mode === 'practice' ? 'PRACTICE' : `${this.mode === 'team' ? 'DRUZYNA' : 'WORLD'} CUP / SERIA ${this.cup?.round || 1}`;
+                const mode = this.mode === 'online' ? 'PUCHAR ONLINE' : this.mode==='lab' ? 'TEST FIZYKI' : this.mode === 'practice' ? 'PRACTICE' : `${this.mode === 'team' ? 'DRUZYNA' : 'WORLD'} CUP / SERIA ${this.cup?.round || 1}`;
                 this.hud.render(state, this.hill, this.player || this.players[0], this.settings, { result: this.view === 'replay' ? this.playback.replay.result : this.sim?.result, mode, replay: this.view === 'replay', touch: this.touch, backend: this.renderer.kind, fps: Math.round(this.renderer.fps) });
             }
         }
