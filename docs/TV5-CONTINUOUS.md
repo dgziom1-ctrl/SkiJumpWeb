@@ -1,2 +1,0 @@
-# TV5 continuous broadcast
-Current competitor automatically claims their turn and enters JumpScreen, keeping the original click-to-start and pointer lock user gesture. Hints disabled in online jumps. Spectators remain in same component from gate to jump. Hill standings automatically advance after six seconds. Replay moves continuously through the recorded sequence, with a smooth 1–1.52x scene-only zoom and camera interpolation; HUD is not zoomed. Existing TV assets and physics retained. Browser background tab throttling and reconnect limitations remain.

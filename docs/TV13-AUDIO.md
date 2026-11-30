@@ -1,2 +1,0 @@
-# TV13
-Compact collapsed volume panel for spectator, replay, standings, lobby and active jumper before mouse capture. Music, commentary and SFX are independent 0–100 sliders; settings migrate old SFX boolean and persist in localStorage. SFX master controls both fanfare and online native engine, with local gain only. Offline game sound stays unchanged. No simulation, input, server or replay timing changes. Actual interactive audio and layout require browser validation.

@@ -1,7 +1,39 @@
-node_modules/
-.DS_Store
-*.log
-.venv/
+# Original game files and anything derived from them stay out of the repository.
+vendor-binaries/
+re-out/
+*.exe
+*.EXE
+*.dat
+*.DAT
+*.rpl
+*.RPL
+
+# Tooling
+.scratch/
 __pycache__/
-_site/
-release/
+*.pyc
+.ruff_cache/
+node_modules/
+dist/
+dist.sha256
+dist-single/
+*.trace
+*.trace.gz
+*.hilltrace
+*.hilltrace.gz
+coverage/
+
+# Browser tests: the report, traces and the bundled simulation harness
+playwright-report/
+test-results/
+playwright-report-perf/
+test-results-perf/
+e2e/.sim-harness/
+e2e/.pwa-releases/
+
+# Mutation testing
+.stryker-tmp/
+reports/
+telemark-engine/
+data/
+.scratch/

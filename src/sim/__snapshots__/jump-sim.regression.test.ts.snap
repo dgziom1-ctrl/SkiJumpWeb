@@ -1,0 +1,52 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`jump simulation regression on a synthetic hill > clean telemark 1`] = `
+{
+  "distanceM": 67.37999725341797,
+  "fallType": 0,
+  "frames": 923,
+  "hash": "fa0b0f94",
+  "notes": [
+    16,
+    16.5,
+    16,
+    15.5,
+    16,
+  ],
+  "points": 62,
+}
+`;
+
+exports[`jump simulation regression on a synthetic hill > late takeoff, tail wind 1`] = `
+{
+  "distanceM": 28.100000381469727,
+  "fallType": 0,
+  "frames": 956,
+  "hash": "703b5646",
+  "notes": [
+    15.5,
+    13.5,
+    15.5,
+    16,
+    15.5,
+  ],
+  "points": -17.5,
+}
+`;
+
+exports[`jump simulation regression on a synthetic hill > no landing (crash) 1`] = `
+{
+  "distanceM": 67.30999755859375,
+  "fallType": 4,
+  "frames": 962,
+  "hash": "59b90ff8",
+  "notes": [
+    2,
+    2.5,
+    4,
+    3,
+    4.5,
+  ],
+  "points": 23.5,
+}
+`;

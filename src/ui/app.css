@@ -1,0 +1,2194 @@
+:root {
+  --bg: #000000;
+  --panel: #0c1430;
+  --line: #2a3a6c;
+  --text: #f4f4f4;
+  --muted: #a0a8c0;
+  --accent: #f8d038;
+  --danger: #d4241c;
+  --overlay-bg: rgb(0 0 0 / 55%);
+  --overlay-gap: 4px;
+  --overlay-font-size: 11px;
+
+  /* The tones of the screens' font (fonts.css): the body here, the shadow in the font palette of the same name. */
+  --tone-yellow: #e6e63e;
+  /* A choice that stands back: the yellow of every choice, dimmed. */
+  --tone-yellow-quiet: #a8a85a;
+  --tone-white: #e8e8f0;
+  --tone-violet: #c8a8ff;
+  /* A player's name in the competition's table, as the original colours its human jumpers. */
+  --tone-cyan: #40e8ec;
+  /* A disqualification in the competition's table; light enough to read on black and on the panel. */
+  --tone-red: #ff6a5a;
+  --tone-grey: #a0a8c0;
+  /*
+   * The world cup's trophy and podium. Gold, silver and bronze also write the place numbers and names on the panel
+   * and on black, so each keeps at least 4.5:1 against both.
+   */
+  --cup-gold: #f8d038;
+  --cup-gold-dark: #b08818;
+  --cup-gold-light: #fff0a0;
+  --cup-wood: #4a2c18;
+  --podium-gold: #f8d038;
+  --podium-silver: #c8ccdc;
+  --podium-bronze: #e09858;
+  /* Sizes of the screens' font, whole multiples of its 8 pixels to the em: choices, screen titles, the game's title. */
+  --screen-item-px: 16px;
+  --screen-heading-px: 24px;
+  --screen-title-px: 32px;
+  /* One character of that font at the size of the choices (6 of its 8 pixels), the unit of the screens' indent. */
+  --screen-char: calc(0.75 * var(--screen-item-px));
+  /* The arrow of a list to choose from, two of the font's pixels to a line at the size of the choices. */
+  --select-arrow-px: 10px;
+  /* The column the choices start in, two characters in; a framed button starts its frame so far before it. */
+  --item-column: calc(2 * var(--screen-char));
+  --item-pad: calc(var(--screen-char) / 2);
+  --item-indent: calc(var(--item-column) - 3px - var(--item-pad));
+
+  /*
+   * Parts of the screen the device covers: a camera cut-out, rounded corners, the bar of system gestures.
+   * Zero on a plain screen. The page reaches under them (viewport-fit=cover), so the layout keeps clear itself.
+   */
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/*
+ * The text keeps the size the page gives it: Safari on a phone in landscape would otherwise enlarge longer
+ * paragraphs on its own, so two notes side by side came out in two sizes. Zooming with fingers still works.
+ */
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  height: 100%;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Silkscreen", "Telemark Polish", ui-monospace, monospace;
+}
+
+/* Room around the content scales with the screen, so text never sits against an edge. */
+.screen {
+  min-height: 100%;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: calc(clamp(24px, 6vw, 48px) + var(--safe-top)) calc(clamp(20px, 6vw, 48px) + var(--safe-right))
+    calc(clamp(32px, 8vw, 64px) + var(--safe-bottom)) calc(clamp(20px, 6vw, 48px) + var(--safe-left));
+  display: flex;
+  flex-direction: column;
+  gap: clamp(18px, 4vw, 28px);
+}
+
+/*
+ * What the page holds before the game starts (index.html). It stays hidden for a moment, so a normal start
+ * never shows it; it remains when a script of the game could not be fetched.
+ */
+.boot-note {
+  margin: 0;
+  padding: calc(24px + var(--safe-top)) calc(20px + var(--safe-right)) calc(24px + var(--safe-bottom))
+    calc(20px + var(--safe-left));
+  font-size: 16px;
+  line-height: 1.75;
+  color: var(--muted);
+  animation: boot-note-appear 0s linear 1.5s both;
+}
+
+.boot-note a {
+  color: var(--accent);
+}
+
+@keyframes boot-note-appear {
+  from {
+    visibility: hidden;
+  }
+
+  to {
+    visibility: visible;
+  }
+}
+
+.title {
+  margin: 0;
+  font-size: clamp(36px, 10vw, 64px);
+  line-height: 1.1;
+  color: var(--accent);
+  text-shadow: 3px 3px 0 #6a3c00;
+  font-weight: 400;
+}
+
+.rule {
+  height: 3px;
+  background: var(--accent);
+  border: 0;
+  margin: 0;
+}
+
+h2 {
+  margin: 0 0 6px;
+  font-size: clamp(20px, 5.4vw, 28px);
+  font-weight: 400;
+  color: var(--accent);
+}
+
+.menu {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: 520px;
+}
+
+.pixel-button {
+  all: unset;
+  box-sizing: border-box;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 44px;
+  padding: 8px 14px;
+  font-family: inherit;
+  font-size: clamp(20px, 5.6vw, 28px);
+  line-height: 1.3;
+  color: var(--text);
+  border: 3px solid transparent;
+  cursor: pointer;
+}
+
+/* Hover only where there is a pointer that hovers; on touch screens it would stick after a tap. */
+@media (hover: hover) {
+  .pixel-button:hover {
+    color: var(--accent);
+  }
+
+  .hill-item:hover,
+  .hill-item:hover .hill-item-k {
+    color: var(--accent);
+  }
+}
+
+.pixel-button:focus-visible {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.pixel-button[aria-disabled="true"] {
+  color: var(--muted);
+  cursor: default;
+}
+
+/* An unavailable button keeps its muted colour with the focus, so the focus shows as the border, also in the
+   menu of the jump screen, whose buttons have a border of their own. */
+.pixel-button[aria-disabled="true"]:focus-visible {
+  border-color: var(--accent);
+}
+
+/* A heading or the picture holds the focus right after its screen opens. */
+.title:focus-visible,
+.screen-title:focus-visible,
+.game canvas:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 4px;
+}
+
+.screen-title {
+  margin: 0;
+  font-size: clamp(22px, 6vw, 36px);
+  font-weight: 400;
+  line-height: 1.2;
+  color: var(--accent);
+  text-shadow: 2px 2px 0 #6a3c00;
+}
+
+.hill-section {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.hill-section-title {
+  font-size: clamp(14px, 3.6vw, 18px);
+  color: var(--muted);
+}
+
+.hill-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+  align-items: start;
+  column-gap: 18px;
+}
+
+/* One hill per row: flag, name (shortened if it must be), K point; the record in small type under the name. */
+.hill-item {
+  all: unset;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 44px;
+  padding: 6px 8px;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-areas:
+    "flag name k"
+    ". record record";
+  align-items: center;
+  column-gap: 12px;
+  font-family: inherit;
+  font-size: clamp(16px, 4.4vw, 22px);
+  color: var(--text);
+  border: 3px solid transparent;
+  cursor: pointer;
+}
+
+/*
+ * A hill and, when its record can be watched again, the button for that under the record, in the column of the
+ * name (frame and padding of the row, the flag and its gap), so the name keeps its width.
+ */
+.hill-row {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.hill-row .hill-replay {
+  align-self: flex-start;
+  margin: -6px 0 6px 44px;
+  padding: 8px 6px;
+}
+
+/* A choice like the hills themselves: its frame shows only with the focus. */
+.hill-row .hill-replay:not(:focus-visible) {
+  border-color: transparent;
+}
+
+.hill-row .hill-item {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.hill-item .flag-icon {
+  grid-area: flag;
+}
+
+.hill-item-name {
+  grid-area: name;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.hill-item-k {
+  grid-area: k;
+  color: var(--muted);
+}
+
+.hill-item-record {
+  grid-area: record;
+  font-size: 0.7em;
+  color: var(--accent);
+}
+
+.hill-item:focus-visible {
+  border-color: var(--accent);
+}
+
+/* The replays: one per row, the hill first, its result and size under it, the actions after them. */
+.replay-list {
+  list-style: none;
+  margin: 0 0 12px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.replay-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 4px;
+  font-size: clamp(16px, 4.4vw, 20px);
+}
+
+.replay-row-detail {
+  font-size: 0.8em;
+  color: var(--muted);
+}
+
+.replay-row-actions,
+.replay-remove-oldest,
+.settings-rule {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+/* The text of the field keeps its distance from the field, also where the text wraps. */
+.replay-remove-oldest label {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+}
+
+/* A field for a number, framed like the buttons. */
+.replay-remove-oldest input,
+.settings-rule input[type="number"] {
+  width: 6em;
+  min-height: 44px;
+  padding: 0 10px;
+  font: inherit;
+  color: var(--text);
+  background: #000000;
+  border: 3px solid #787884;
+  border-radius: 0;
+}
+
+.replay-remove-oldest input:focus-visible,
+.settings-rule input[type="number"]:focus-visible {
+  outline: none;
+  border-color: var(--accent);
+}
+
+.settings-rule input[type="number"]:disabled {
+  color: var(--muted);
+  border-color: #3c3c46;
+}
+
+/* Under the text of its box, which starts after the box and the gap. */
+.settings-rule input[type="number"] {
+  margin-left: 36px;
+}
+
+/* The whole box with its text takes the click, as one target. */
+.settings-check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  cursor: pointer;
+}
+
+/* A box framed like the buttons; a square in the colour of the accent marks it. */
+.settings-check input[type="checkbox"] {
+  appearance: none;
+  flex: none;
+  display: grid;
+  place-content: center;
+  width: 28px;
+  height: 28px;
+  margin: 0;
+  background: #000000;
+  border: 3px solid #787884;
+  cursor: pointer;
+}
+
+.settings-check input[type="checkbox"]::before {
+  content: "";
+  width: 12px;
+  height: 12px;
+  background: var(--accent);
+  visibility: hidden;
+}
+
+.settings-check input[type="checkbox"]:checked::before {
+  visibility: visible;
+}
+
+.settings-check input[type="checkbox"]:focus-visible {
+  outline: none;
+  border-color: var(--accent);
+}
+
+/*
+ * Every choice answers the pointer the same way: pointed at, its text turns white and a frame lightens; pressed,
+ * a button or a box sinks by a pixel (a list opens instead, so it stays put). The keyboard's focus keeps the yellow
+ * frame.
+ */
+@media (hover: hover) {
+  .screen .settings-check:hover {
+    color: var(--tone-white);
+    font-palette: --tone-white;
+  }
+
+  .settings-check:hover input[type="checkbox"]:not(:focus-visible),
+  .pixel-select:hover:not(:focus-visible) {
+    border-color: var(--muted);
+  }
+}
+
+:is(.pixel-button, .hill-item, .settings-check):active {
+  translate: 0 1px;
+}
+
+.pixel-button[aria-disabled="true"]:active {
+  translate: none;
+}
+
+/* The replays among the settings: the buttons as wide as the others, the boxes and fields under them. */
+.settings-group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.settings-group .hill-section-title {
+  margin: 8px 0 0;
+}
+
+/* The slider of a replay, under the picture: it follows the replay, and moving it goes to a moment of it. */
+.replay-bar {
+  grid-area: bar;
+  flex: none;
+  align-self: center;
+  justify-self: center;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: min(100%, 720px);
+  padding: 0 8px;
+  font-size: clamp(14px, 3.8vw, 18px);
+  color: var(--text);
+}
+
+.replay-bar input {
+  appearance: none;
+  flex: 1;
+  min-width: 0;
+  height: 44px;
+  margin: 0;
+  background: transparent;
+  cursor: pointer;
+  touch-action: none;
+}
+
+.replay-bar input::-webkit-slider-runnable-track {
+  height: 6px;
+  background: #787884;
+}
+
+.replay-bar input::-moz-range-track {
+  height: 6px;
+  background: #787884;
+}
+
+.replay-bar input::-webkit-slider-thumb {
+  appearance: none;
+  width: 18px;
+  height: 30px;
+  margin-top: -12px;
+  background: var(--accent);
+  border: 3px solid #000000;
+  border-radius: 0;
+}
+
+.replay-bar input::-moz-range-thumb {
+  box-sizing: border-box;
+  width: 18px;
+  height: 30px;
+  background: var(--accent);
+  border: 3px solid #000000;
+  border-radius: 0;
+}
+
+.replay-bar input:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* As wide as its longest time, so the slider does not move while the time counts. */
+.replay-bar-time {
+  flex: none;
+  min-width: 11ch;
+  text-align: right;
+}
+
+/*
+ * The colours and the preview of the jumper side by side when the screen has room for both, which a phone held
+ * sideways has with the preview at a smaller scale; otherwise the preview goes above the colours, in sight while
+ * they change (the screen marks that with `stacked`: src/ui/outfit-screen.tsx).
+ */
+.outfit-editor {
+  /* Whole screen pixels per pixel of the preview (84 x 48), so its pixels stay even. */
+  --preview-scale: 4;
+  display: flex;
+  flex-wrap: wrap;
+  /* Beside the colours the preview starts level with the first of them, so a short screen shows it whole. */
+  align-items: flex-start;
+  gap: 24px;
+}
+
+/* A short screen (a phone held sideways): a smaller preview fits beside the colours and in the height. */
+@media (max-height: 520px) {
+  .outfit-editor {
+    --preview-scale: 3;
+  }
+}
+
+@media (max-height: 520px) and (max-width: 760px) {
+  .outfit-editor {
+    --preview-scale: 2;
+  }
+}
+
+.outfit-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.outfit-row {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.outfit-row legend {
+  margin-bottom: 6px;
+  padding: 0;
+  font-size: clamp(15px, 4vw, 18px);
+  color: var(--accent);
+}
+
+/*
+ * Sized by the shorter side of the screen, so a phone held sideways keeps the swatches it has upright. Each half
+ * stays in one row: all the colours in one row, or two even rows, never a lone swatch in a row of its own.
+ */
+.swatches,
+.swatch-half {
+  display: flex;
+  gap: clamp(3px, 0.8vmin, 5px);
+}
+
+.swatches {
+  flex-wrap: wrap;
+}
+
+.swatch {
+  box-sizing: border-box;
+  width: clamp(24px, 6.4vmin, 30px);
+  height: clamp(24px, 6.4vmin, 30px);
+  border: 3px solid #000000;
+  outline: 1px solid #484850;
+  cursor: pointer;
+}
+
+.swatch:has(input:checked) {
+  border-color: #eaeaae;
+}
+
+/* The radio button sits hidden inside the swatch. :focus-within, not :focus-visible on the input: one engine
+   does not report a radio button reached with the arrow keys as focus-visible, and the ring went missing. */
+.swatch:focus-within {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* On a screen narrower than its width the preview shrinks and keeps its shape. */
+.outfit-preview {
+  /* The frame is inside the width (border-box), so it is added to the picture. */
+  width: calc(84px * var(--preview-scale) + 6px);
+  max-width: 100%;
+  /* In the middle of the room it has, also when it goes under the colours on a narrow screen. */
+  margin-inline: auto;
+  height: auto;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  border: 3px solid var(--accent);
+  /*
+   * Beside the colours its top is level with the first row of them: below the line of the first part's name (the
+   * screens' item size at a line height of 1.5) and the gap under it.
+   */
+  margin-top: calc(var(--screen-item-px) * 1.5 + 6px);
+  /* Beside the colours it stays in sight while they scroll, clear of the status bar. */
+  position: sticky;
+  top: calc(var(--safe-top) + 12px);
+}
+
+/* On a line of its own the preview comes first, right under the rule, and scrolls with the colours. */
+.outfit-editor.stacked .outfit-preview {
+  order: -1;
+  margin-top: 0;
+  position: static;
+}
+
+.flag-icon {
+  display: inline-block;
+  flex: none;
+  outline: 2px solid #000000;
+}
+
+/* Longer text in the pixel font: smaller, with generous leading and a readable line length. */
+.note {
+  margin: 0;
+  max-width: 60ch;
+  font-size: clamp(13px, 3.6vw, 16px);
+  line-height: 1.75;
+  letter-spacing: 0.02em;
+  color: var(--muted);
+}
+
+.error {
+  color: var(--danger);
+}
+
+/* The foot of the main menu: the link to the source code, below everything else. */
+.menu-footer {
+  margin-top: auto;
+}
+
+.menu-footer a {
+  color: var(--accent);
+}
+
+.menu-footer a:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 4px;
+}
+
+.offline-notice {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/*
+ * What the game is, then its version with the sign of the check, which never breaks apart. Between them a dot that
+ * stands in the gap to the left of the version: when the version goes to a line of its own the dot falls outside
+ * the line's box, where it is clipped.
+ */
+.subtitle {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 2ch;
+  overflow-x: clip;
+  overflow-clip-margin: 4px;
+}
+
+.subtitle-version {
+  position: relative;
+  white-space: nowrap;
+}
+
+.subtitle-version::before {
+  content: "·" / "";
+  position: absolute;
+  right: 100%;
+  width: 2ch;
+  text-align: center;
+}
+
+/*
+ * A choice that stands back from the main ones: the size of a note, without a frame, in a dimmed yellow that
+ * brightens and is underlined when pointed at or focused. It keeps the height of a target that can be hit.
+ */
+.quiet-button {
+  all: unset;
+  box-sizing: border-box;
+  min-height: 24px;
+  padding: 2px 0;
+  font-size: clamp(12px, 3.2vw, 14px);
+  line-height: 1.5;
+  letter-spacing: 0.02em;
+  color: var(--tone-yellow-quiet);
+  cursor: pointer;
+}
+
+/* What the check found: small, so it does not say more than the sign beside it. */
+.update-check .note {
+  font-size: clamp(12px, 3.2vw, 14px);
+}
+
+/* A sign alone in a button: a small sign in a square target of 24 px, the least a finger or pointer must hit. */
+.icon-button {
+  display: inline-grid;
+  place-items: center;
+  min-width: 24px;
+  min-height: 24px;
+  margin-left: 4px;
+  padding: 0;
+  vertical-align: middle;
+}
+
+/* A contrast theme shows the sign's button with the frame it gives every button. */
+@media (forced-colors: active) {
+  .icon-button {
+    border: 1px solid ButtonText;
+  }
+}
+
+/* While the check runs the sign turns, in quarter turns so its pixels stay whole. */
+.icon-button[aria-disabled="true"] svg {
+  animation: quarter-turns 0.8s steps(4) infinite;
+}
+
+@keyframes quarter-turns {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .icon-button[aria-disabled="true"] svg {
+    animation: none;
+  }
+}
+
+.quiet-button:hover,
+.quiet-button:focus-visible {
+  color: var(--tone-yellow);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.quiet-button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.quiet-button[aria-disabled="true"] {
+  cursor: progress;
+}
+
+/* The note of a waiting release with the button that installs it at once. */
+.install-note {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.install-note .update-fact {
+  color: inherit;
+}
+
+.files-status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+}
+
+.small-button {
+  font-size: clamp(14px, 3.8vw, 18px);
+  border-color: #787884;
+}
+
+.file-label {
+  position: relative;
+}
+
+.file-label input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.file-label:focus-within {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.game {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: var(--safe-top) var(--safe-right) var(--safe-bottom) var(--safe-left);
+  background: var(--bg);
+  touch-action: none;
+  user-select: none;
+}
+
+.game canvas {
+  display: block;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  cursor: crosshair;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.game-stage {
+  flex: 1 1 auto;
+  align-self: stretch;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+/* What became of a jump kept with the S key, over the top of the picture area for a few seconds. */
+.keep-note {
+  position: absolute;
+  top: var(--overlay-gap);
+  left: 50%;
+  translate: -50% 0;
+  width: max-content;
+  max-width: calc(100% - 2 * var(--overlay-gap));
+  margin: 0;
+  padding: 6px 10px;
+  background: var(--overlay-bg);
+  color: var(--text);
+  font-size: 13px;
+  line-height: 1.6;
+  text-align: center;
+  pointer-events: none;
+}
+
+/* Measurements of the jump loop, shown on request over the corner of the picture area; never in the way. */
+.jump-diagnostics {
+  position: absolute;
+  left: var(--overlay-gap);
+  bottom: var(--overlay-gap);
+  max-width: calc(100% - 2 * var(--overlay-gap));
+  margin: 0;
+  padding: var(--overlay-gap);
+  background: var(--overlay-bg);
+  color: var(--text);
+  font-family: ui-monospace, monospace;
+  font-size: var(--overlay-font-size);
+  line-height: 1.3;
+  white-space: pre-wrap;
+  pointer-events: none;
+}
+
+.game-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 8px 8px;
+}
+
+.game-toolbar .pixel-button {
+  font-size: clamp(16px, 4.4vw, 20px);
+  background: #000000;
+  border-color: #787884;
+}
+
+.record {
+  color: var(--accent);
+}
+
+/* Touch layout: pads beside the field in landscape (C1), below it in portrait (C2). */
+.game.touch {
+  display: grid;
+  gap: 8px;
+  padding: max(8px, var(--safe-top)) max(8px, var(--safe-right)) max(8px, var(--safe-bottom)) max(8px, var(--safe-left));
+}
+
+.game.touch .game-stage {
+  grid-area: stage;
+}
+
+.touch-pad {
+  all: unset;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  height: 100%;
+  min-width: 44px;
+  min-height: 44px;
+  align-self: stretch;
+  justify-self: stretch;
+  border: 3px solid var(--accent);
+  background: #000000;
+  color: var(--accent);
+  font-family: inherit;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+/* The browser's own flash over a touched button would dim half of the screen with tilt steering. */
+.touch-pad {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.touch-pad:active {
+  background: #1c2c64;
+}
+
+.touch-pad-key {
+  font-size: 40px;
+}
+
+.touch-pad-hint {
+  padding: 0 10px;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--muted);
+  text-align: center;
+}
+
+.touch-pad-left {
+  grid-area: padL;
+}
+
+.touch-pad-right {
+  grid-area: padR;
+}
+
+.pause-button {
+  all: unset;
+  box-sizing: border-box;
+  grid-area: pause;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border: 3px solid #787884;
+  color: var(--text);
+  cursor: pointer;
+}
+
+/* On a desktop the button names the key that opens the menu. */
+.game:not(.touch) .pause-button {
+  width: auto;
+  padding: 0 10px;
+  font-size: 14px;
+}
+
+/*
+ * A short note over the jump screen (the motion sensor, turning the phone): beside the pause button, where the
+ * top of the screen is free in portrait, and never in the way of a finger.
+ */
+.screen-note {
+  position: fixed;
+  top: calc(max(8px, var(--safe-top)) + 6px);
+  right: max(8px, var(--safe-right));
+  left: calc(max(8px, var(--safe-left)) + 58px);
+  z-index: 1;
+  margin: 0;
+  padding: 4px 8px;
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--text);
+  background: rgb(0 0 0 / 75%);
+  pointer-events: none;
+}
+
+/* Kept on the page while silent, so a screen reader hears what comes into it. */
+.screen-note:empty {
+  display: none;
+}
+
+/* During a replay the zones keep their place but are not there for the fingers. */
+.touch-pad-idle {
+  visibility: hidden;
+}
+
+.pause-button:focus-visible {
+  border-color: var(--accent);
+}
+
+/* The buttons open from the pause button (and from Escape), so the picture keeps its space. */
+.game .pause-button {
+  display: flex;
+}
+
+.game .game-toolbar {
+  display: none;
+}
+
+/* The menu scrolls when it does not fit (short landscape screens); it is centred when it does. */
+.game.menu-open .game-toolbar {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 10px;
+  /*
+   * The status bar and the cut-outs stay outside the scrolling area: a transparent border as wide as each of
+   * them, so a button that is scrolled away is cut off at their edge and never shows under them. The bar of
+   * system gestures at the bottom does not: the list reaches the bottom edge and its last button comes to rest
+   * above the bar, passing under it while the list scrolls, as lists do on a phone.
+   */
+  padding: 16px 16px calc(16px + var(--safe-bottom));
+  border: solid transparent;
+  border-width: var(--safe-top) var(--safe-right) 0 var(--safe-left);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  touch-action: pan-y;
+  background: rgb(0 0 0 / 88%);
+}
+
+.game.menu-open .game-toolbar > :first-child {
+  margin-top: auto;
+}
+
+.game.menu-open .game-toolbar > :last-child {
+  margin-bottom: auto;
+}
+
+/* The instructions: a term and what it means, one under the other, as wide as the menu. */
+.how-to {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: min(100%, 560px);
+  margin: 0;
+  text-align: left;
+}
+
+.how-to-step dt {
+  color: var(--accent);
+  font-size: clamp(16px, 4.4vw, 20px);
+}
+
+.how-to-step dd {
+  margin: 4px 0 0;
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--text);
+}
+
+/* A part of the instructions under a heading of its own (the room the game takes, removing it). */
+.how-to-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.how-to-title {
+  margin: 0;
+  font-size: clamp(20px, 5.6vw, 28px);
+  font-weight: normal;
+  color: var(--text);
+}
+
+.how-to-title:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 4px;
+}
+
+/* The settings on a screen of their own: the same buttons as in the menu of the jump screen, one under another. */
+.settings-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: min(100%, 420px);
+}
+
+.settings-list .pixel-button {
+  justify-content: center;
+  /* A label that takes two lines keeps both in the middle. */
+  text-align: center;
+  font-size: clamp(16px, 4.4vw, 20px);
+  background: #000000;
+  border-color: #787884;
+}
+
+.settings-list .stepper .stepper-value {
+  flex: 1;
+}
+
+.settings-list .stepper .pixel-button {
+  min-width: 56px;
+}
+
+/*
+ * The framed notes: the note under the button that could not close the tab, the notes of a new release and the
+ * notes of the replays. Framed, so they are seen; all set one way.
+ */
+.quit-note,
+.framed-note {
+  padding: 10px 12px;
+  border: 3px solid var(--accent);
+  color: var(--text);
+}
+
+/*
+ * Where the frame has its full width the text fills it from edge to edge; the last line keeps to the left. The
+ * long words are divided at the end of a line, at the places the text itself marks (src/ui/typeset.ts), so the
+ * gaps between words stay close to a plain space in every browser.
+ */
+@media (min-width: 600px) {
+  .quit-note,
+  .framed-note {
+    text-align: justify;
+    text-align-last: left;
+  }
+}
+
+/* What did not work is framed in red. */
+.framed-note.error-frame {
+  border-color: var(--danger);
+}
+
+.quit-note:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* The list of hills inside the menu of the jump screen. */
+.menu-hills {
+  width: min(100%, 560px);
+}
+
+/* A value with a button on each side to lower and to raise it. The value keeps its width whatever it reads. */
+.stepper {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.stepper-value {
+  min-width: 12ch;
+  text-align: center;
+  font-size: clamp(16px, 4.4vw, 20px);
+  line-height: 1.3;
+  color: var(--text);
+}
+
+.game.menu-open .game-toolbar .stepper {
+  flex: none;
+  width: min(100%, 420px);
+}
+
+.game.menu-open .game-toolbar .stepper .stepper-value {
+  flex: 1;
+}
+
+/* All menu buttons share one width, so the column reads as a list. */
+.game.menu-open .game-toolbar .pixel-button {
+  flex: none;
+  width: min(100%, 420px);
+  justify-content: center;
+  text-align: center;
+}
+
+/* The two buttons of a stepper stay as wide as a finger needs. */
+.game.menu-open .game-toolbar .stepper .pixel-button {
+  width: auto;
+  min-width: 56px;
+}
+
+.game.menu-open .game-toolbar .note {
+  width: min(100%, 420px);
+  text-align: center;
+}
+
+/* The version and, above it, the note of a waiting release: one block of the menu's column, centred. */
+.game.menu-open .game-toolbar .version-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  width: min(100%, 420px);
+}
+
+/* The version of the game sits on a background of its own, like the buttons: the picture shows through the menu. */
+.game.menu-open .game-toolbar .version-note {
+  width: auto;
+  padding: 0 8px;
+  background: var(--bg);
+}
+
+@media (orientation: landscape) {
+  .game.touch {
+    grid-template-columns: minmax(96px, 1fr) minmax(0, 4fr) minmax(96px, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+    grid-template-areas:
+      "pause stage padR"
+      "padL stage padR";
+  }
+
+  .game.touch.with-bar {
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    grid-template-areas:
+      "pause stage padR"
+      "padL stage padR"
+      "padL bar padR";
+  }
+}
+
+/*
+ * Tilt steering: no zones. The two halves of the screen are the buttons, unseen, and the picture takes the
+ * room the zones had. The pause button stays above them.
+ */
+.game.touch.tilt .touch-pad {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  width: 50%;
+  height: auto;
+  border: 0;
+  background: transparent;
+}
+
+.game.touch.tilt .touch-pad:active {
+  background: transparent;
+}
+
+.game.touch.tilt .touch-pad-key {
+  display: none;
+}
+
+.game.touch.tilt .touch-pad-left {
+  left: 0;
+}
+
+.game.touch.tilt .touch-pad-right {
+  right: 0;
+}
+
+/*
+ * No touch zones (a mouse, or tilt steering): the picture has the whole screen, centred, and the pause button
+ * lies in its corner, above the halves of the screen and clear of the cut-outs.
+ */
+.game.touch.wide {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  grid-template-areas: "stage";
+}
+
+/* A replay with its slider: the slider takes a row under the picture. */
+.game.touch.wide.with-bar {
+  grid-template-rows: minmax(0, 1fr) auto;
+  grid-template-areas:
+    "stage"
+    "bar";
+}
+
+.game.wide .pause-button {
+  position: fixed;
+  /* A little room from the corner of the picture, which starts where the cut-outs of the screen end. */
+  top: calc(max(8px, var(--safe-top)) + 6px);
+  left: calc(max(8px, var(--safe-left)) + 6px);
+  z-index: 1;
+  background: rgb(0 0 0 / 55%);
+}
+
+@media (orientation: portrait) {
+  .game.touch {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto minmax(0, 45%) minmax(0, 1fr);
+    grid-template-areas:
+      "pause pause"
+      "stage stage"
+      "padL padR";
+  }
+
+  /* On the left, where it is with every other way of steering and in landscape. */
+  .game.touch .pause-button {
+    justify-self: start;
+  }
+
+  /*
+   * A replay takes no hands: in portrait the zones under the picture leave the layout and the picture is centred
+   * in the screen. The picture keeps its size, which the width of the screen sets in portrait.
+   */
+  .game.touch.replaying:not(.wide) {
+    grid-template-rows: auto minmax(0, 1fr) 0;
+  }
+
+  .game.touch.replaying .touch-pad {
+    display: none;
+  }
+
+  .game.touch.with-bar:not(.wide) {
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    grid-template-areas:
+      "pause pause"
+      "stage stage"
+      "bar bar";
+  }
+}
+
+/*
+ * The screens in the jump picture's letters (fonts.css, "Telemark Screen"). Headings, section labels and everything
+ * one can choose are set in it, each role in its tone: the game's title and the screen titles yellow and larger,
+ * labels one does not click white, choices yellow, values (the K point, records, a setting's value) violet. Longer
+ * text (notes, paragraphs, messages) stays in Silkscreen.
+ *
+ * One grid in characters of that font: headings and section labels in column 0, choices two characters in, a blank
+ * row before a section label.
+ */
+@media (min-width: 768px) {
+  :root {
+    --screen-item-px: 24px;
+    --screen-heading-px: 32px;
+    --screen-title-px: 48px;
+  }
+}
+
+.screen :is(.title, .screen-title, h2, legend, dt, .pixel-button, .hill-item, .settings-check, .stepper-value) {
+  font-family: "Telemark Screen", "Silkscreen", "Telemark Polish", ui-monospace, monospace;
+  font-size: var(--screen-item-px);
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: 0;
+  text-shadow: none;
+}
+
+.screen .title {
+  font-size: var(--screen-title-px);
+  line-height: 1.25;
+}
+
+.screen .screen-title {
+  font-size: var(--screen-heading-px);
+  line-height: 1.25;
+}
+
+/* The smallest step of the font: buttons beside a replay or a list, which stand back from the main choices. */
+.screen .small-button {
+  font-size: 16px;
+}
+
+.screen :is(.title, .screen-title, .pixel-button, .hill-item-name, .settings-check) {
+  color: var(--tone-yellow);
+  font-palette: --tone-yellow;
+}
+
+.screen :is(h2, legend, dt) {
+  color: var(--tone-white);
+  font-palette: --tone-white;
+}
+
+.screen :is(.hill-item-k, .hill-item-record, .stepper-value) {
+  color: var(--tone-violet);
+  font-palette: --tone-violet;
+}
+
+/* What is pointed at or has the focus turns white, as the yellow of every choice cannot get any brighter. */
+.screen .pixel-button:focus-visible,
+.screen .file-label:focus-within,
+.screen .hill-item:focus-visible .hill-item-name {
+  color: var(--tone-white);
+  font-palette: --tone-white;
+}
+
+@media (hover: hover) {
+  .screen .pixel-button:hover,
+  .screen .hill-item:hover .hill-item-name {
+    color: var(--tone-white);
+    font-palette: --tone-white;
+  }
+
+  .screen .hill-item:hover .hill-item-k {
+    color: var(--tone-violet);
+  }
+}
+
+.screen .pixel-button[aria-disabled="true"] {
+  color: var(--tone-grey);
+  font-palette: --tone-grey;
+}
+
+/* Section labels: column 0, a blank row before each. */
+.screen :is(h2, .hill-section-title) {
+  margin: 1em 0 0;
+}
+
+/* A choice's frame (shown with the focus) sits half a character around its text. */
+.screen :is(.pixel-button, .hill-item) {
+  padding-inline: var(--item-pad);
+}
+
+/* Choices, two characters in. */
+.screen :is(.menu, .settings-list, .settings-group) > .pixel-button,
+.screen > div > .pixel-button,
+.screen .settings-list > .stepper,
+.screen .hill-grid,
+.screen > .replay-row-actions,
+.screen .replay-remove-oldest {
+  margin-left: var(--item-indent);
+}
+
+.screen .settings-check,
+.screen .replay-list,
+.screen .swatches {
+  margin-left: var(--item-column);
+}
+
+/* A rule's field stays under the text of its box, which now starts two characters in. */
+.screen .settings-rule input[type="number"] {
+  margin-left: calc(var(--item-column) + 36px);
+}
+
+/* In a replay's row the buttons line up with its name, the box of the row standing in column 2. */
+.screen .replay-list .settings-check {
+  margin-left: 0;
+}
+
+.screen .replay-row-actions {
+  margin-left: calc(-3px - var(--item-pad));
+}
+
+/* The settings read as a list, as the main menu does: no frames until the focus comes, and room for a whole line. */
+.screen .settings-list {
+  width: min(100%, 640px);
+}
+
+.screen .settings-list .pixel-button {
+  justify-content: flex-start;
+  text-align: left;
+  background: none;
+}
+
+.screen .settings-list .pixel-button:not(:focus-visible) {
+  border-color: transparent;
+}
+
+/*
+ * The stepper stands two characters in, so on a narrow phone with covered edges its parts give up their spare
+ * width: the buttons keep a finger's 44 px and the value may wrap.
+ */
+.screen .settings-list .stepper .pixel-button {
+  min-width: 44px;
+}
+
+.screen .settings-list .stepper .stepper-value {
+  min-width: 0;
+}
+
+/* A hill's name takes up to 14 characters, so the K points of all rows stand in one column. */
+.screen .hill-item {
+  grid-template-columns: auto min(10.5em, 100% - 7em) auto;
+  justify-content: start;
+}
+
+.screen .hill-item-record {
+  font-family: "Telemark Screen", "Silkscreen", "Telemark Polish", ui-monospace, monospace;
+  font-size: 16px;
+}
+
+/*
+ * Forced colours (Windows contrast themes) repaint every background with one system colour. The swatches are the
+ * colours being chosen, so they keep their own.
+ */
+@media (forced-colors: active) {
+  /* A contrast theme recolours the letters but not the shadow layer of a colour font: the screens go back to the
+     plain pixel font, which it shows in its own colours. */
+  .screen
+    :is(
+      .title,
+      .screen-title,
+      h2,
+      legend,
+      dt,
+      .pixel-button,
+      .hill-item,
+      .hill-item-record,
+      .settings-check,
+      .stepper-value
+    ) {
+    font-family: "Silkscreen", "Telemark Polish", ui-monospace, monospace;
+  }
+
+  .swatch {
+    forced-color-adjust: none;
+  }
+
+  /* The box of the system, which a contrast theme knows how to show. */
+  .settings-check input[type="checkbox"] {
+    appearance: auto;
+  }
+
+  .settings-check input[type="checkbox"]::before {
+    display: none;
+  }
+
+  /* These controls show the focus by a change of colour, which a contrast theme replaces with its own. */
+  .pixel-button:focus-visible,
+  .file-label:focus-within,
+  .hill-item:focus-visible,
+  .pause-button:focus-visible {
+    outline: 3px solid Highlight;
+    outline-offset: 2px;
+  }
+}
+
+/*
+ * A list to choose from (the hill and the levels of a competition), framed like the fields of the settings. Its
+ * arrow is drawn in the pixels of the game, with room on both sides, instead of the system's at the very edge.
+ */
+.pixel-select {
+  appearance: none;
+  max-width: 100%;
+  min-height: 44px;
+  padding: 0 calc(10px + var(--select-arrow-px) + 12px) 0 10px;
+  cursor: pointer;
+  /* Five squares of two pixels, drawn with gradients: no image, which the content policy of one engine refuses. */
+  background-image:
+    linear-gradient(var(--muted), var(--muted)), linear-gradient(var(--muted), var(--muted)),
+    linear-gradient(var(--muted), var(--muted)), linear-gradient(var(--muted), var(--muted)),
+    linear-gradient(var(--muted), var(--muted));
+  background-repeat: no-repeat;
+  background-size: 2px 2px;
+  background-position:
+    right 20px top calc(50% - 3px),
+    right 18px top calc(50% - 1px),
+    right 16px top calc(50% + 1px),
+    right 14px top calc(50% - 1px),
+    right 12px top calc(50% - 3px);
+  font: inherit;
+  font-size: var(--screen-item-px);
+  color: var(--text);
+  background-color: var(--bg);
+  border: 3px solid var(--line);
+  border-radius: 0;
+}
+
+.pixel-select:focus-visible {
+  outline: none;
+  border-color: var(--accent);
+}
+
+/*
+ * Where the browser lets a page draw the open list (Chromium's customizable select), it takes the game's colours:
+ * the option pointed at on the panel's colour, the chosen one marked in yellow. Elsewhere the system's list stays.
+ */
+@supports (appearance: base-select) {
+  .pixel-select,
+  .pixel-select::picker(select) {
+    appearance: base-select;
+  }
+
+  /* The chosen option stands in the middle of the field's height, as in the system's list. */
+  .pixel-select {
+    display: flex;
+    align-items: center;
+  }
+
+  .pixel-select::picker-icon {
+    display: none;
+  }
+
+  .pixel-select::picker(select) {
+    padding: 0;
+    color: var(--text);
+    background: var(--bg);
+    border: 3px solid var(--line);
+  }
+
+  .pixel-select option {
+    min-height: 40px;
+    padding: 8px 12px;
+    cursor: pointer;
+  }
+
+  .pixel-select option:hover,
+  .pixel-select option:focus-visible {
+    outline: none;
+    color: var(--tone-white);
+    background: var(--panel);
+  }
+
+  .pixel-select option:checked {
+    color: var(--accent);
+  }
+
+  .pixel-select option::checkmark {
+    color: var(--accent);
+  }
+}
+
+/* A contrast theme replaces the border's colour with its own: the focus shows as an outline instead. This comes
+   after the rule above, which takes the outline away, so it wins in such a theme. */
+@media (forced-colors: active) {
+  .pixel-select:focus-visible {
+    outline: 3px solid Highlight;
+    outline-offset: 2px;
+  }
+}
+
+/*
+ * The places of the players side by side, as many columns as fit (two on a phone held upright): the grid stands at
+ * the choices' indent, and a column holds the box and a name of seven characters with a character to spare.
+ */
+.contest-slots {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(calc(36px + 8 * var(--screen-char)), 1fr));
+  margin-left: var(--item-column);
+}
+
+.screen .contest-slots .settings-check {
+  margin-left: 0;
+}
+
+/*
+ * The computer jumpers: each a box with the flag and the name, and its level. Where the screen is narrow the level
+ * stands under the name, lined up with its text and close to it, with more room before the next jumper.
+ */
+.contest-rivals {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.contest-rival {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.contest-rival .pixel-select {
+  margin-left: calc(var(--item-column) + 36px);
+  min-width: 10em;
+}
+
+/* The choice of watching them belongs to all of them: it stands apart from the last jumper's level. */
+.contest-rivals + .settings-check {
+  margin-top: 8px;
+}
+
+/* A jumper who does not take part keeps the level, quieter. */
+.contest-rival-off .pixel-select {
+  color: var(--muted);
+}
+
+/* With room for both, the levels line up in one column after the longest name. */
+@media (min-width: 600px) {
+  .contest-rivals {
+    display: grid;
+    grid-template-columns: max-content max-content;
+    gap: 6px 24px;
+  }
+
+  .contest-rival {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: subgrid;
+    align-items: center;
+  }
+
+  .contest-rival .pixel-select {
+    margin-left: 0;
+  }
+}
+
+.contest-rival .settings-check span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.contest-section {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/* The board's heading: the title and the hill under it as one block, with no gap of the screen between them. */
+.contest-header {
+  display: flex;
+  flex-direction: column;
+}
+
+/*
+ * The board: one table of every competitor, each cell at most two lines (a name over its mark, a distance over its
+ * points). Where the screen is narrow the flags go, units shrink to a letter and first names to their initial, so
+ * five columns fit a phone held upright without the table scrolling sideways.
+ *
+ * The columns of numbers have fixed least widths, the same in both rounds, so nothing moves once the second round
+ * begins: the widest usual text of each in the screens' font, where a digit takes 0.75 em and a space or a comma
+ * 0.5 em. A rarer, wider value (a third digit after a minus) widens its column rather than spilling out.
+ */
+.contest-table {
+  --cell-pad-start: 8px;
+  --cell-pad-end: 8px;
+  /* "M." and "9." take 1.25 em; the rest leaves room for a reader's wider letter spacing. */
+  --place-w: 1.5em;
+  /* The points under a distance, "-156,0 pkt" at 0.8 em; "999,5 m" and "2. seria" take 4.9 em. */
+  --jump-w: 5.3em;
+  /* "263,5 pkt" */
+  --total-w: 6.25em;
+  /* "Nr" and "8" */
+  --number-w: 1.5em;
+  width: 100%;
+  border-collapse: collapse;
+  font-size: clamp(11px, 3vw, 16px);
+  line-height: 1.45;
+}
+
+/* Ten competitors or more: places of two digits ("16." takes 2 em). */
+.contest-table.contest-many {
+  --place-w: 2.4em;
+  --number-w: 2em;
+}
+
+/* What the table is, as the screens' section labels look, so it does not run into the column headers under it. */
+.contest-table caption {
+  margin-bottom: 12px;
+  text-align: left;
+  font-family: "Telemark Screen", "Silkscreen", "Telemark Polish", ui-monospace, monospace;
+  font-size: var(--screen-item-px);
+  line-height: 1.5;
+  color: var(--tone-white);
+  font-palette: --tone-white;
+}
+
+/* Every cell keeps room, so no text touches an edge of its row or of the next jumper's panel. */
+.contest-table th,
+.contest-table td {
+  padding: 8px var(--cell-pad-end) 8px var(--cell-pad-start);
+  text-align: left;
+  vertical-align: top;
+  font-weight: 400;
+}
+
+/*
+ * Column headers standing on the rule under them, on one line: the columns are wide enough for them. The widths
+ * are fixed at every width of the screen, so a reader's wider text spacing breaks a header rather than pushing it
+ * out of its column.
+ */
+.contest-table thead th {
+  padding-block: 2px 6px;
+  vertical-align: bottom;
+  color: var(--muted);
+  border-bottom: 2px solid var(--line);
+}
+
+.contest-table .contest-jump,
+.contest-table .contest-total {
+  text-align: right;
+}
+
+.contest-table .contest-place {
+  width: calc(var(--place-w) + var(--cell-pad-start) + var(--cell-pad-end));
+  white-space: nowrap;
+}
+
+/* The start number, right after the place as in FIS lists, from 760 px; narrower, it stands in the place's cell. */
+.contest-table .contest-number {
+  width: calc(var(--number-w) + var(--cell-pad-start) + var(--cell-pad-end));
+  white-space: nowrap;
+}
+
+@media (min-width: 760px) {
+  .contest-early-number {
+    display: none;
+  }
+}
+
+.contest-table .contest-jump {
+  width: calc(var(--jump-w) + var(--cell-pad-start) + var(--cell-pad-end));
+}
+
+.contest-table .contest-total {
+  width: calc(var(--total-w) + var(--cell-pad-start) + var(--cell-pad-end));
+}
+
+.contest-row {
+  border-bottom: 1px solid var(--line);
+}
+
+/*
+ * Colour tells only who is who, in the name: players in cyan, as the original sets its human jumpers apart, the
+ * computer jumpers in the plain white of the numbers. Numbers look the same in every row, so a column reads as one;
+ * the place stands back in grey, and the points of a jump under its distance too.
+ */
+.contest-row {
+  color: var(--tone-white);
+}
+
+.contest-row .contest-place,
+.contest-row .contest-number {
+  color: var(--muted);
+}
+
+.contest-player .contest-who {
+  color: var(--tone-cyan);
+}
+
+/* A player's row stands on the panel's colour, however it ranks: the game is the player's; a computer's never. */
+.contest-player > * {
+  background: var(--panel);
+  /* Cells end at fractions of a pixel: each covers the seam to the next with a pixel of its own colour. */
+  box-shadow: 1px 0 0 var(--panel);
+}
+
+/*
+ * The name keeps one line on every screen, the mark the second, so every row is as high as the next: the full name
+ * where it fits, the short one where it does not, and an ellipsis only beyond that. The columns take their widths
+ * from the headers alone, whatever the results, and the name the rest; the rare wider total ("-156,0 p", 0.5 em
+ * more) stays within the last cell's room.
+ */
+.contest-table {
+  table-layout: fixed;
+}
+
+.contest-who {
+  display: block;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.contest-who .flag-icon {
+  margin-right: 8px;
+  vertical-align: -0.15em;
+}
+
+/* A text with a shorter form: the long one where there is room, the short one (shown, not read) where not. */
+.contest-short {
+  display: none;
+}
+
+.contest-mark {
+  display: block;
+  margin-top: 2px;
+  font-size: 0.8em;
+  color: var(--tone-violet);
+}
+
+.contest-mark-short {
+  display: none;
+}
+
+.contest-distance,
+.contest-points,
+.contest-total {
+  white-space: nowrap;
+}
+
+.contest-distance,
+.contest-points {
+  display: block;
+}
+
+.contest-points {
+  margin-top: 2px;
+  font-size: 0.8em;
+  color: var(--muted);
+}
+
+/* A fall: the distance in slanted letters (and said in words to a screen reader). */
+.contest-fell .contest-distance {
+  font-style: italic;
+}
+
+/* A disqualification, in place of a distance or a total: in red, as the jump view writes it. */
+.contest-dq-word {
+  color: var(--tone-red);
+}
+
+.contest-record {
+  margin-top: 4px;
+}
+
+/* A hill's record after its name in the setup, in small type and the colour of values, as in the hill list. */
+.screen .contest-hill-record {
+  display: inline-block;
+  white-space: nowrap;
+  font-size: 0.7em;
+  color: var(--tone-violet);
+  font-palette: --tone-violet;
+}
+
+/* The hills of the setup: two buttons for the whole list, then a box per hill, own and original apart. */
+.contest-hill-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-left: var(--item-indent);
+}
+
+.contest-hill-group-title {
+  margin: 8px 0 0 var(--item-column);
+  font-size: var(--screen-item-px);
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.contest-hill-note {
+  margin: 0 0 0 calc(var(--item-column) + 36px);
+}
+
+/* The points a competitor gained in the last competition of a cup, quieter than the total. */
+.contest-table .cup-gained {
+  color: var(--muted);
+}
+
+/* The trophy at the end of a cup: blocks of the gold tokens with stepped edges, as pixels drawn by hand. */
+.cup-trophy {
+  --px: 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 8px auto 16px;
+}
+
+.cup-trophy-top {
+  display: flex;
+  align-items: flex-start;
+}
+
+.cup-trophy-bowl {
+  width: calc(12 * var(--px));
+  height: calc(9 * var(--px));
+  background: var(--cup-gold);
+  box-shadow:
+    inset calc(2 * var(--px)) 0 0 var(--cup-gold-light),
+    inset calc(-2 * var(--px)) 0 0 var(--cup-gold-dark);
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    100% 50%,
+    calc(100% - var(--px)) 50%,
+    calc(100% - var(--px)) 75%,
+    calc(100% - 2 * var(--px)) 75%,
+    calc(100% - 2 * var(--px)) 100%,
+    calc(2 * var(--px)) 100%,
+    calc(2 * var(--px)) 75%,
+    var(--px) 75%,
+    var(--px) 50%,
+    0 50%
+  );
+}
+
+.cup-trophy-handle {
+  width: calc(2 * var(--px));
+  height: calc(4 * var(--px));
+  margin-top: var(--px);
+  border: var(--px) solid var(--cup-gold-dark);
+}
+
+.cup-trophy-handle:first-child {
+  border-right: 0;
+}
+
+.cup-trophy-handle:last-child {
+  border-left: 0;
+}
+
+.cup-trophy-stem {
+  width: calc(2 * var(--px));
+  height: calc(3 * var(--px));
+  background: var(--cup-gold-dark);
+}
+
+.cup-trophy-base {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: calc(10 * var(--px));
+  height: calc(4 * var(--px));
+  background: var(--cup-wood);
+}
+
+.cup-trophy-plate {
+  width: calc(6 * var(--px));
+  height: calc(2 * var(--px));
+  background: var(--cup-gold);
+}
+
+/*
+ * The podium: three equal columns, the winner in the middle, second on the left, third on the right; the list
+ * stays in place order for a screen reader, only the grid moves it. Names and points stand over each step.
+ */
+.cup-podium {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: end;
+  gap: 6px;
+  margin: 0 0 16px;
+  padding: 0;
+  list-style: none;
+}
+
+.cup-step {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-width: 0;
+}
+
+.cup-step-1 {
+  grid-column: 2;
+  grid-row: 1;
+  --step-colour: var(--podium-gold);
+  --step-h: calc(var(--screen-title-px) + 64px);
+}
+
+.cup-step-2 {
+  grid-column: 1;
+  grid-row: 1;
+  --step-colour: var(--podium-silver);
+  --step-h: calc(var(--screen-title-px) + 36px);
+}
+
+.cup-step-3 {
+  grid-column: 3;
+  grid-row: 1;
+  --step-colour: var(--podium-bronze);
+  --step-h: calc(var(--screen-title-px) + 14px);
+}
+
+.cup-step-names {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0 0 6px;
+  padding: 0;
+  list-style: none;
+  text-align: center;
+  font-size: clamp(11px, 3vw, 16px);
+  color: var(--tone-white);
+}
+
+.cup-step-who > span {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+}
+
+.cup-step-who .flag-icon {
+  margin-bottom: 4px;
+}
+
+.cup-step-name {
+  display: block;
+  max-width: 100%;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.cup-step-who.contest-player .cup-step-name {
+  color: var(--tone-cyan);
+}
+
+.cup-step-points {
+  font-size: 0.8em;
+  color: var(--muted);
+}
+
+.cup-step-block {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  height: var(--step-h);
+  padding-top: 6px;
+  border: 3px solid var(--step-colour);
+  border-bottom: 0;
+  background: var(--panel);
+  color: var(--step-colour);
+  font-size: var(--screen-title-px);
+  line-height: 1;
+}
+
+/*
+ * The compact table, below the width at which the full one fits whole with sixteen competitors (flags, full names,
+ * the start number's column and "pkt": 760 px, measured): room before each cell's text and after the last one's,
+ * none after the others (the next cell's room keeps them apart), and the short forms ("K. Morioka", "p"), shown
+ * and not read, the full name staying in the row's name for screen readers. So a name keeps one line at every
+ * width rather than breaking in a narrow band.
+ */
+@media (max-width: 759px) {
+  .contest-table {
+    --cell-pad-start: 6px;
+    --cell-pad-end: 0px;
+    /*
+     * "999,5 m" and "2. seria" take 4.9 em, the points under them ("-156,0 p" at 0.8 em) 4.2 em; the rest keeps
+     * the headers of the two rounds apart. Any wider and "A. Lehtovaara" no longer fits on one line at 360 px.
+     */
+    --jump-w: 5em;
+    /* "263,5 p" */
+    --total-w: 4.75em;
+  }
+
+  .contest-table tr > :last-child {
+    padding-right: 6px;
+  }
+
+  .contest-table tr > .contest-total {
+    width: calc(var(--total-w) + 12px);
+  }
+
+  .contest-table .flag-icon {
+    display: none;
+  }
+
+  /* The start number has no column of its own here; it stands in the place's cell until the first jump. */
+  .contest-table .contest-number {
+    display: none;
+  }
+
+  .contest-long {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .contest-short {
+    display: inline;
+  }
+}
+
+/* A phone held upright: no room for the cup tables' wins; gone from the table, they are not read out either. */
+@media (max-width: 599px) {
+  .contest-table .cup-wins {
+    display: none;
+  }
+}
+
+/* The least room (a phone of 320 px): the marks shrink to a word. */
+@media (max-width: 349px) {
+  .contest-mark-long {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .contest-mark-short {
+    display: inline;
+  }
+}
+
+/* Skips a watched computer jump: at the right edge of the picture, clear of its bars and of the jumper's way. */
+.skip-button.pixel-button {
+  position: absolute;
+  right: var(--overlay-gap);
+  top: 50%;
+  translate: 0 -50%;
+  font-size: 16px;
+  background: var(--overlay-bg);
+}

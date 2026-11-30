@@ -1,0 +1,29 @@
+# Supply-chain guards: refuse a version published with weaker provenance than an
+# earlier one of the same package (for example trusted publishing dropped to a
+# plain token), and any version younger than three days (in minutes), so a release
+# pulled after a compromise never reaches the lockfile. A critical security fix that
+# cannot wait goes into minimumReleaseAgeExclude as one exact version, with a comment
+# naming the advisory and the date the entry is removed (three days after publication).
+trustPolicy: no-downgrade
+minimumReleaseAge: 4320
+
+# No engineStrict: the install refuses a Node older than engines.node in package.json (26.12.1 fixed
+# CVE-2026-111497, Brotli decoder) through the preinstall script, scripts/check-node.mjs. engineStrict would
+# refuse the dependency bot as well, whose updater runs an older Node and skips install scripts; with it on,
+# every npm update job failed with ERR_PNPM_UNSUPPORTED_ENGINE.
+
+# pnpm 12 records its own resolved version in a leading YAML document of pnpm-lock.yaml when packageManager
+# pins it. GitHub's dependency graph reads only that first document, so it saw none of the project's packages
+# and raised no vulnerability alerts. "ignore" drops the document. The pinned version still applies: CI installs
+# it through pnpm/action-setup and local commands run through corepack.
+pmOnFail: ignore
+
+# typed-rest-client 2.3.1, which Stryker pulls in, pins qs to exactly 6.15.1, affected by
+# GHSA-q8mj-m7cp-5q26, GHSA-x5fp-wj9c-mxmx, GHSA-4mjr-xmp4-gh2g and GHSA-6pq8-jhm2-2vcw.
+# 6.16.1 is the first release without any of them. Remove once typed-rest-client allows it.
+# @stryker-mutator/core 10.1.1 asks for minimatch ~10.2.4, affected by GHSA-g3hv-75wg-m249; the fix is only in
+# 11.0.1 and later. Stryker calls minimatch(), new Minimatch(), hasMagic(), negate and match(), which 11.0 keeps.
+# Remove once Stryker allows minimatch 11.
+overrides:
+  typed-rest-client>qs: 6.16.1
+  "@stryker-mutator/core>minimatch": 11.0.8

@@ -1,0 +1,116 @@
+{
+  "clips": [
+    {
+      "id": "kit-01",
+      "name": "Alberto - Dwutakt",
+      "file": "kit-01.mp3",
+      "bytes": 194895,
+      "duration": 8.046
+    },
+    {
+      "id": "kit-02",
+      "name": "Belmondo - Dzień Dobry",
+      "file": "kit-02.mp3",
+      "bytes": 193950,
+      "duration": 8.046
+    },
+    {
+      "id": "kit-03",
+      "name": "Bonus BGC - Na Łazarskim",
+      "file": "kit-03.mp3",
+      "bytes": 194337,
+      "duration": 8.046
+    },
+    {
+      "id": "kit-04",
+      "name": "Bosski & Tadek - Reprezentuje JP",
+      "file": "kit-04.mp3",
+      "bytes": 194260,
+      "duration": 8.046
+    },
+    {
+      "id": "kit-05",
+      "name": "Fagata - Bandycka jazda",
+      "file": "kit-05.mp3",
+      "bytes": 194793,
+      "duration": 8.046
+    },
+    {
+      "id": "kit-06",
+      "name": "Gang Albanii - Klub Go Go",
+      "file": "kit-06.mp3",
+      "bytes": 200485,
+      "duration": 8.046
+    },
+    {
+      "id": "kit-07",
+      "name": "Ganja Mafia - Pole Marysi",
+      "file": "kit-07.mp3",
+      "bytes": 197873,
+      "duration": 8.046
+    },
+    {
+      "id": "kit-08",
+      "name": "Gimpson - Niepowstrzymany",
+      "file": "kit-08.mp3",
+      "bytes": 195935,
+      "duration": 8.046
+    },
+    {
+      "id": "kit-09",
+      "name": "Guzior - Płuca zlepione topami",
+      "file": "kit-09.mp3",
+      "bytes": 196471,
+      "duration": 8.046
+    },
+    {
+      "id": "kit-10",
+      "name": "Kaz Bałagane feat. Paluch - Byku",
+      "file": "kit-10.mp3",
+      "bytes": 194429,
+      "duration": 8.046
+    },
+    {
+      "id": "kit-11",
+      "name": "Kizo - Kierownik",
+      "file": "kit-11.mp3",
+      "bytes": 195258,
+      "duration": 8.046
+    },
+    {
+      "id": "kit-12",
+      "name": "OKI - Jeżyk!",
+      "file": "kit-12.mp3",
+      "bytes": 198467,
+      "duration": 8.046
+    },
+    {
+      "id": "kit-13",
+      "name": "Sentino - Midas ale to hymn dożynek",
+      "file": "kit-13.mp3",
+      "bytes": 194279,
+      "duration": 8.046
+    },
+    {
+      "id": "kit-14",
+      "name": "Tede - Wyje Wyje Bane",
+      "file": "kit-14.mp3",
+      "bytes": 197791,
+      "duration": 8.046
+    },
+    {
+      "id": "kit-15",
+      "name": "Wojan - Pij Wojanka",
+      "file": "kit-15.mp3",
+      "bytes": 193946,
+      "duration": 8.046
+    },
+    {
+      "id": "kit-16",
+      "name": "Young Multi - Plecak",
+      "file": "kit-16.mp3",
+      "bytes": 195638,
+      "duration": 8.046
+    }
+  ]
+}

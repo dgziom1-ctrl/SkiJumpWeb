@@ -1,2 +1,0 @@
-# TV10
-Use existing between/finished state and server elapsed clock. Animated results-only broadcast with original logo, two distances, points, tied ranks and current cup standings. At 3.3 seconds switch from hill to cup; original 6-second interval unchanged. Final board stays with hill/cup tabs, rematch and leave. Original synthesized fanfare on SFX channel once per fresh board transition, stops on transition/mute. No change to physics, scoring, replay length, or lobby rules.

@@ -1,0 +1,433 @@
+import { DEFAULT_HILL_LOOK } from "../render/hill-look";
+import type { HillSpec } from "./hill-spec";
+import { LARGE_OWN_HILL_SPECS } from "./own-hills-large";
+
+/** The game's own hills up to K120, in the order of the hill list. */
+const SMALLER_OWN_HILL_SPECS: readonly HillSpec[] = [
+  {
+    schemaVersion: 1,
+    // Earlier shapes: "own-1" was outside the original's ranges at its K point; on "own-2", with a shorter
+    // inrun (start 11.4, flat end 10), the best jump landed at K instead of a few metres past it, as on hills of a
+    // similar size.
+    id: "own-3",
+    name: "Ćwiczebna",
+    kPointM: 90,
+    profile: {
+      inrun: {
+        startXM: 10.6,
+        flatEndXM: 9.2,
+        lineEndXM: 25.3,
+        takeoffXM: 46,
+        lineSlope: -1,
+        lineInterceptM: 230,
+        curveA: 0.02,
+      },
+      landing: {
+        centerXM: 115,
+        centerYM: 150.9,
+        amplitudeM: 45,
+        widthM: 50,
+        outrunStartXM: 170,
+        outrunCurveA: 0.01,
+        knollBlend: 0.3,
+      },
+    },
+    // The training hill looks the way the game draws a hill that says nothing else (DEFAULT_HILL_LOOK).
+    look: DEFAULT_HILL_LOOK,
+  },
+  // From here on, hills made by the generator (hill-generator.ts), each of its own character, and kept as data: a
+  // later change of the generator leaves them as they are. Earlier ones with the same names, own-4 to own-13, had
+  // one gate placement, inrun look and best jump target for all.
+  {
+    schemaVersion: 1,
+    id: "own-14",
+    name: "Jakubia",
+    kPointM: 50,
+    profile: {
+      inrun: {
+        startXM: 8,
+        flatEndXM: 5.5,
+        lineEndXM: 16.91,
+        takeoffXM: 31.56,
+        lineSlope: -0.9657,
+        lineInterceptM: 224.83,
+        curveA: 0.026316,
+      },
+      landing: {
+        centerXM: 71.98,
+        centerYM: 178.65,
+        amplitudeM: 21.82,
+        widthM: 26.95,
+        outrunStartXM: 80.07,
+        outrunCurveA: 0.007811,
+        knollBlend: 0.3,
+      },
+    },
+    look: {
+      skyRgb6: [44, 52, 58],
+      terrain: { seed: 15838, amplitudeM: 76, baseOverOutrunM: 3 },
+      trees: { firstCount: 55, secondCount: 13, fromXM: 31.56, toXM: 157.5, seed: 12850, hidden: [] },
+      supports: [
+        { fromXM: 3.72, toXM: 5.8, colour: 12, frontColour: 25 },
+        { fromXM: 12.45, toXM: 13.45, colour: 12, frontColour: 17 },
+        { fromXM: 22.85, toXM: 31.46, colour: 12, frontColour: 25 },
+      ],
+      inrun: { platformStartXM: 3.72, nearWallUpPx: 11, nearWallDownPx: 11, wallColour: 68, gateColour: 115 },
+      marks: { firstMarkM: 35, markCount: 3, fenceColour: 96, fenceStartM: 2 },
+    },
+  },
+  {
+    schemaVersion: 1,
+    id: "own-15",
+    name: "Brzezina",
+    kPointM: 60,
+    profile: {
+      inrun: {
+        startXM: 18,
+        flatEndXM: 17.2,
+        lineEndXM: 23.47,
+        takeoffXM: 44.44,
+        lineSlope: -1.2799,
+        lineInterceptM: 245.31,
+        curveA: 0.026316,
+      },
+      landing: {
+        centerXM: 95.79,
+        centerYM: 173.45,
+        amplitudeM: 27.64,
+        widthM: 38.04,
+        outrunStartXM: 107.2,
+        outrunCurveA: 0.007811,
+        knollBlend: 0.3,
+      },
+    },
+    look: {
+      skyRgb6: [30, 50, 63],
+      terrain: { seed: 23757, amplitudeM: 71, baseOverOutrunM: 3 },
+      trees: { firstCount: 66, secondCount: 48, fromXM: 44.44, toXM: 179.76, seed: 52043, hidden: [] },
+      supports: [
+        { fromXM: 14.2, toXM: 17.5, colour: 12, frontColour: 25 },
+        { fromXM: 40.73, toXM: 43.64, colour: 12, frontColour: 25 },
+      ],
+      inrun: { platformStartXM: 13.72, nearWallUpPx: 13, nearWallDownPx: 5, wallColour: 84, gateColour: 99 },
+      marks: { firstMarkM: 45, markCount: 3, fenceColour: 112, fenceStartM: -3 },
+    },
+  },
+  {
+    schemaVersion: 1,
+    id: "own-16",
+    name: "Wierchowa",
+    kPointM: 70,
+    profile: {
+      inrun: {
+        startXM: 11,
+        flatEndXM: 6,
+        lineEndXM: 35.25,
+        takeoffXM: 47.09,
+        lineSlope: -0.7813,
+        lineInterceptM: 233.1,
+        curveA: 0.026316,
+      },
+      landing: {
+        centerXM: 104.58,
+        centerYM: 168.92,
+        amplitudeM: 33.27,
+        widthM: 42.58,
+        outrunStartXM: 117.35,
+        outrunCurveA: 0.007811,
+        knollBlend: 0.3,
+      },
+    },
+    look: {
+      skyRgb6: [44, 30, 36],
+      terrain: { seed: 31676, amplitudeM: 47, baseOverOutrunM: 3 },
+      trees: { firstCount: 47, secondCount: 50, fromXM: 47.09, toXM: 193.12, seed: 25700, hidden: [] },
+      supports: [
+        { fromXM: 5.5, toXM: 6.3, colour: 13, frontColour: 25 },
+        { fromXM: 20.72, toXM: 21.52, colour: 13, frontColour: 17 },
+        { fromXM: 39.85, toXM: 46.59, colour: 13, frontColour: 25 },
+      ],
+      inrun: { platformStartXM: 5.5, nearWallUpPx: 15, nearWallDownPx: 18, wallColour: 164, gateColour: 195 },
+      marks: { firstMarkM: 55, markCount: 3, fenceColour: 160, fenceStartM: -1 },
+    },
+  },
+  {
+    schemaVersion: 1,
+    id: "own-17",
+    name: "Zimna Woda",
+    kPointM: 75,
+    profile: {
+      inrun: {
+        startXM: 20,
+        flatEndXM: 18.5,
+        lineEndXM: 24.96,
+        takeoffXM: 49.08,
+        lineSlope: -1.4281,
+        lineInterceptM: 254.78,
+        curveA: 0.026316,
+      },
+      landing: {
+        centerXM: 111.92,
+        centerYM: 165.8,
+        amplitudeM: 39.46,
+        widthM: 52.37,
+        outrunStartXM: 127.63,
+        outrunCurveA: 0.007811,
+        knollBlend: 0.3,
+      },
+    },
+    look: {
+      skyRgb6: [44, 52, 58],
+      terrain: { seed: 39595, amplitudeM: 74, baseOverOutrunM: 3 },
+      trees: { firstCount: 52, secondCount: 10, fromXM: 49.08, toXM: 201.77, seed: 64893, hidden: [] },
+      supports: [
+        { fromXM: 17.5, toXM: 18.8, colour: 12, frontColour: 25 },
+        { fromXM: 39.52, toXM: 48.58, colour: 12, frontColour: 25 },
+      ],
+      inrun: { platformStartXM: 16.47, nearWallUpPx: 12, nearWallDownPx: 11, wallColour: 212, gateColour: 83 },
+      marks: { firstMarkM: 60, markCount: 3, fenceColour: 128, fenceStartM: -4 },
+    },
+  },
+  {
+    schemaVersion: 1,
+    id: "own-18",
+    name: "Radom",
+    kPointM: 85,
+    profile: {
+      inrun: {
+        startXM: 9,
+        flatEndXM: 3,
+        lineEndXM: 20.14,
+        takeoffXM: 39.94,
+        lineSlope: -1.0724,
+        lineInterceptM: 233.61,
+        curveA: 0.023529,
+      },
+      landing: {
+        centerXM: 100.86,
+        centerYM: 163.51,
+        amplitudeM: 39.23,
+        widthM: 45.12,
+        outrunStartXM: 114.4,
+        outrunCurveA: 0.007811,
+        knollBlend: 0.3,
+      },
+    },
+    look: {
+      skyRgb6: [30, 50, 63],
+      terrain: { seed: 47514, amplitudeM: 31, baseOverOutrunM: 3 },
+      trees: { firstCount: 85, secondCount: 31, fromXM: 39.94, toXM: 195.32, seed: 38550, hidden: [] },
+      supports: [
+        { fromXM: 1.82, toXM: 3.3, colour: 10, frontColour: 25 },
+        { fromXM: 36.51, toXM: 39.74, colour: 10, frontColour: 25 },
+      ],
+      inrun: { platformStartXM: 1.82, nearWallUpPx: 10, nearWallDownPx: 18, wallColour: 132, gateColour: 163 },
+      marks: { firstMarkM: 70, markCount: 3, fenceColour: 176, fenceStartM: 2 },
+    },
+  },
+  {
+    schemaVersion: 1,
+    id: "own-19",
+    name: "Srebrna",
+    kPointM: 95,
+    profile: {
+      inrun: {
+        startXM: 14,
+        flatEndXM: 12,
+        lineEndXM: 43.05,
+        takeoffXM: 59.82,
+        lineSlope: -0.9004,
+        lineInterceptM: 247.94,
+        curveA: 0.021053,
+      },
+      landing: {
+        centerXM: 136.28,
+        centerYM: 156.7,
+        amplitudeM: 49.78,
+        widthM: 63.71,
+        outrunStartXM: 155.39,
+        outrunCurveA: 0.007811,
+        knollBlend: 0.3,
+      },
+    },
+    look: {
+      skyRgb6: [44, 30, 36],
+      terrain: { seed: 55433, amplitudeM: 67, baseOverOutrunM: 3 },
+      trees: { firstCount: 40, secondCount: 31, fromXM: 59.82, toXM: 231.16, seed: 12207, hidden: [] },
+      supports: [
+        { fromXM: 10.68, toXM: 12.3, colour: 13, frontColour: 25 },
+        { fromXM: 17.01, toXM: 24.12, colour: 13, frontColour: 25 },
+        { fromXM: 29.43, toXM: 33.02, colour: 13, frontColour: 25 },
+        { fromXM: 42.71, toXM: 49.82, colour: 13, frontColour: 25 },
+        { fromXM: 52.53, toXM: 59.72, colour: 13, frontColour: 25 },
+      ],
+      inrun: { platformStartXM: 10.68, nearWallUpPx: 12, nearWallDownPx: 5, wallColour: 228, gateColour: 67 },
+      marks: { firstMarkM: 80, markCount: 3, fenceColour: 208, fenceStartM: 0 },
+    },
+  },
+  {
+    schemaVersion: 1,
+    id: "own-20",
+    name: "Lodowa",
+    kPointM: 100,
+    profile: {
+      inrun: {
+        startXM: 28,
+        flatEndXM: 24.5,
+        lineEndXM: 43.92,
+        takeoffXM: 69.31,
+        lineSlope: -1.1918,
+        lineInterceptM: 269.71,
+        curveA: 0.02,
+      },
+      landing: {
+        centerXM: 151.33,
+        centerYM: 154.5,
+        amplitudeM: 49.2,
+        widthM: 60.76,
+        outrunStartXM: 169.56,
+        outrunCurveA: 0.007811,
+        knollBlend: 0.3,
+      },
+    },
+    look: {
+      skyRgb6: [44, 52, 58],
+      terrain: { seed: 63352, amplitudeM: 62, baseOverOutrunM: 3 },
+      trees: { firstCount: 47, secondCount: 14, fromXM: 69.31, toXM: 246.99, seed: 51400, hidden: [] },
+      supports: [
+        { fromXM: 23.5, toXM: 24.8, colour: 11, frontColour: 25 },
+        { fromXM: 31.98, toXM: 33.18, colour: 11, frontColour: 17 },
+        { fromXM: 41.45, toXM: 42.85, colour: 11, frontColour: 17 },
+        { fromXM: 51.81, toXM: 52.61, colour: 11, frontColour: 17 },
+        { fromXM: 58.23, toXM: 68.71, colour: 11, frontColour: 25 },
+      ],
+      inrun: { platformStartXM: 21.53, nearWallUpPx: 12, nearWallDownPx: 18, wallColour: 100, gateColour: 115 },
+      marks: { firstMarkM: 85, markCount: 3, fenceColour: 192, fenceStartM: -2 },
+    },
+  },
+  {
+    schemaVersion: 1,
+    id: "own-21",
+    name: "Czarna Góra",
+    kPointM: 105,
+    profile: {
+      inrun: {
+        startXM: 7,
+        flatEndXM: 6,
+        lineEndXM: 25.64,
+        takeoffXM: 47.73,
+        lineSlope: -1,
+        lineInterceptM: 238.43,
+        curveA: 0.019048,
+      },
+      landing: {
+        centerXM: 123.49,
+        centerYM: 154.34,
+        amplitudeM: 50.53,
+        widthM: 56.12,
+        outrunStartXM: 140.32,
+        outrunCurveA: 0.007811,
+        knollBlend: 0.3,
+      },
+    },
+    look: {
+      skyRgb6: [30, 50, 63],
+      terrain: { seed: 5735, amplitudeM: 42, baseOverOutrunM: 3 },
+      trees: { firstCount: 88, secondCount: 33, fromXM: 47.73, toXM: 223.07, seed: 25057, hidden: [] },
+      supports: [
+        { fromXM: 5, toXM: 6.3, colour: 10, frontColour: 25 },
+        { fromXM: 14.31, toXM: 21.09, colour: 10, frontColour: 25 },
+        { fromXM: 31.42, toXM: 32.22, colour: 10, frontColour: 17 },
+        { fromXM: 43.84, toXM: 47.23, colour: 10, frontColour: 25 },
+      ],
+      inrun: { platformStartXM: 0, nearWallUpPx: 12, nearWallDownPx: 34, wallColour: 68, gateColour: 99 },
+      marks: { firstMarkM: 90, markCount: 3, fenceColour: 64, fenceStartM: -2 },
+    },
+  },
+  {
+    schemaVersion: 1,
+    id: "own-22",
+    name: "Sokolica",
+    kPointM: 115,
+    profile: {
+      inrun: {
+        startXM: 20,
+        flatEndXM: 15.5,
+        lineEndXM: 37.22,
+        takeoffXM: 70.3,
+        lineSlope: -1.327,
+        lineInterceptM: 274.26,
+        curveA: 0.017391,
+      },
+      landing: {
+        centerXM: 168.48,
+        centerYM: 146.5,
+        amplitudeM: 61.65,
+        widthM: 81.82,
+        outrunStartXM: 193.03,
+        outrunCurveA: 0.007811,
+        knollBlend: 0.3,
+      },
+    },
+    look: {
+      skyRgb6: [44, 30, 36],
+      terrain: { seed: 13654, amplitudeM: 71, baseOverOutrunM: 3 },
+      trees: { firstCount: 63, secondCount: 49, fromXM: 70.3, toXM: 267.17, seed: 64250, hidden: [] },
+      supports: [
+        { fromXM: 15, toXM: 15.8, colour: 11, frontColour: 25 },
+        { fromXM: 26.25, toXM: 27.25, colour: 11, frontColour: 17 },
+        { fromXM: 39.57, toXM: 40.77, colour: 11, frontColour: 17 },
+        { fromXM: 50.33, toXM: 57.98, colour: 11, frontColour: 25 },
+        { fromXM: 62.45, toXM: 70.1, colour: 11, frontColour: 25 },
+      ],
+      inrun: { platformStartXM: 15, nearWallUpPx: 10, nearWallDownPx: 5, wallColour: 84, gateColour: 195 },
+      marks: { firstMarkM: 100, markCount: 3, fenceColour: 96, fenceStartM: -4 },
+    },
+  },
+  {
+    schemaVersion: 1,
+    id: "own-23",
+    name: "Orla",
+    kPointM: 120,
+    profile: {
+      inrun: {
+        startXM: 12,
+        flatEndXM: 9.2,
+        lineEndXM: 34.12,
+        takeoffXM: 62.69,
+        lineSlope: -1.1106,
+        lineInterceptM: 256.02,
+        curveA: 0.016667,
+      },
+      landing: {
+        centerXM: 158.98,
+        centerYM: 143.83,
+        amplitudeM: 64.98,
+        widthM: 80.24,
+        outrunStartXM: 183.05,
+        outrunCurveA: 0.007811,
+        knollBlend: 0.3,
+      },
+    },
+    look: {
+      skyRgb6: [44, 52, 58],
+      terrain: { seed: 21573, amplitudeM: 72, baseOverOutrunM: 3 },
+      trees: { firstCount: 67, secondCount: 13, fromXM: 62.69, toXM: 260.49, seed: 37907, hidden: [] },
+      supports: [
+        { fromXM: 6.2, toXM: 9.5, colour: 11, frontColour: 25 },
+        { fromXM: 19.13, toXM: 26.7, colour: 11, frontColour: 25 },
+        { fromXM: 32.7, toXM: 43.78, colour: 11, frontColour: 25 },
+        { fromXM: 51.14, toXM: 62.49, colour: 11, frontColour: 25 },
+      ],
+      inrun: { platformStartXM: 1.6, nearWallUpPx: 13, nearWallDownPx: 26, wallColour: 164, gateColour: 83 },
+      marks: { firstMarkM: 105, markCount: 3, fenceColour: 112, fenceStartM: -3 },
+    },
+  },
+];
+
+/**
+ * Hills made for this project, as data. A change of a hill's geometry needs a new id, and the old id goes to the
+ * retired ones, so records and replays made on the old shape never meet the new one. The large and ski flying hills
+ * (K135 up) are kept in `own-hills-large.ts`, so neither file grows past what reads well.
+ */
+export const OWN_HILL_SPECS: readonly HillSpec[] = [...SMALLER_OWN_HILL_SPECS, ...LARGE_OWN_HILL_SPECS];

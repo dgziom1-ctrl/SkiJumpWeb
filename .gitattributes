@@ -1,0 +1,7 @@
+# Text files are stored and checked out with LF line endings on every platform.
+* text=auto eol=lf
+
+*.woff2 binary
+*.png binary
+*.mp3 binary
+*.mp4 binary

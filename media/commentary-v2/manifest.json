@@ -1,0 +1,270 @@
+{
+  "version": "dsj-commentary-v2-host-20261130",
+  "voice": "8nm4Y8vHF1zcqJAafKwe",
+  "model": "eleven_v3",
+  "format": "mp3_44100_128",
+  "language": "pl",
+  "requested": 32,
+  "generated": 32,
+  "attemptedCharacters": 778,
+  "stopReason": null,
+  "clips": [
+    {
+      "id": "record_01",
+      "event": "record",
+      "group": "record",
+      "text": "REKORD SKOCZNI! NIEBYWAŁE!",
+      "file": "record_01.mp3",
+      "bytes": 49780
+    },
+    {
+      "id": "fall_01",
+      "event": "fall",
+      "group": "fall",
+      "text": "O JEZU!",
+      "file": "fall_01.mp3",
+      "bytes": 23030
+    },
+    {
+      "id": "fall_02",
+      "event": "fall",
+      "group": "fall",
+      "text": "Niestety, upadek.",
+      "file": "fall_02.mp3",
+      "bytes": 30554
+    },
+    {
+      "id": "leader_01",
+      "event": "new_leader",
+      "group": "leader",
+      "text": "Mamy nowego lidera!",
+      "file": "leader_01.mp3",
+      "bytes": 31807
+    },
+    {
+      "id": "leader_02",
+      "event": "not_leader",
+      "group": "leader",
+      "text": "Nie wystarczy do prowadzenia.",
+      "file": "leader_02.mp3",
+      "bytes": 31807
+    },
+    {
+      "id": "leader_03",
+      "event": "podium_battle",
+      "group": "leader",
+      "text": "Co za walka o podium!",
+      "file": "leader_03.mp3",
+      "bytes": 31807
+    },
+    {
+      "id": "leader_04",
+      "event": "winner",
+      "group": "leader",
+      "text": "I mamy zwycięzcę!",
+      "file": "leader_04.mp3",
+      "bytes": 33061
+    },
+    {
+      "id": "leader_05",
+      "event": "close_competition",
+      "group": "leader",
+      "text": "Do ostatniego skoku!",
+      "file": "leader_05.mp3",
+      "bytes": 28046
+    },
+    {
+      "id": "result_good_01",
+      "event": "good_result",
+      "group": "result_good",
+      "text": "Kapitalna próba!",
+      "file": "result_good_01.mp3",
+      "bytes": 25538
+    },
+    {
+      "id": "result_good_02",
+      "event": "great_result",
+      "group": "result_good",
+      "text": "Co za petarda!",
+      "file": "result_good_02.mp3",
+      "bytes": 25538
+    },
+    {
+      "id": "result_good_03",
+      "event": "comeback",
+      "group": "result_good",
+      "text": "To się nazywa odpowiedź!",
+      "file": "result_good_03.mp3",
+      "bytes": 31807
+    },
+    {
+      "id": "flight_01",
+      "event": "strong_flight",
+      "group": "flight",
+      "text": "Ależ go niesie!",
+      "file": "flight_01.mp3",
+      "bytes": 28046
+    },
+    {
+      "id": "flight_02",
+      "event": "long_flight",
+      "group": "flight",
+      "text": "Jeszcze, jeszcze, JESZCZE!",
+      "file": "flight_02.mp3",
+      "bytes": 26792
+    },
+    {
+      "id": "flight_03",
+      "event": "unstable_flight",
+      "group": "flight",
+      "text": "Niech to utrzyma!",
+      "file": "flight_03.mp3",
+      "bytes": 23030
+    },
+    {
+      "id": "flight_04",
+      "event": "long_flight",
+      "group": "flight",
+      "text": "To może być naprawdę daleko!",
+      "file": "flight_04.mp3",
+      "bytes": 38077
+    },
+    {
+      "id": "flight_05",
+      "event": "unstable_flight",
+      "group": "flight",
+      "text": "Co on tam wyprawia?!",
+      "file": "flight_05.mp3",
+      "bytes": 24284
+    },
+    {
+      "id": "landing_01",
+      "event": "telemark",
+      "group": "landing",
+      "text": "I piękny telemark!",
+      "file": "landing_01.mp3",
+      "bytes": 34315
+    },
+    {
+      "id": "landing_02",
+      "event": "saved_landing",
+      "group": "landing",
+      "text": "Ustał! USTAŁ TO!",
+      "file": "landing_02.mp3",
+      "bytes": 40585
+    },
+    {
+      "id": "landing_03",
+      "event": "parallel_landing",
+      "group": "landing",
+      "text": "Oj, na dwie nogi.",
+      "file": "landing_03.mp3",
+      "bytes": 25538
+    },
+    {
+      "id": "takeoff_01",
+      "event": "good_takeoff",
+      "group": "takeoff",
+      "text": "Ależ go wyniosło!",
+      "file": "takeoff_01.mp3",
+      "bytes": 29300
+    },
+    {
+      "id": "takeoff_02",
+      "event": "good_takeoff",
+      "group": "takeoff",
+      "text": "Kapitalnie z progu!",
+      "file": "takeoff_02.mp3",
+      "bytes": 30554
+    },
+    {
+      "id": "takeoff_03",
+      "event": "late_takeoff",
+      "group": "takeoff",
+      "text": "Oj, spóźnił odbicie!",
+      "file": "takeoff_03.mp3",
+      "bytes": 34315
+    },
+    {
+      "id": "takeoff_04",
+      "event": "bad_takeoff",
+      "group": "takeoff",
+      "text": "Z tego nie będzie daleko.",
+      "file": "takeoff_04.mp3",
+      "bytes": 28046
+    },
+    {
+      "id": "result_bad_01",
+      "event": "bad_result",
+      "group": "result_bad",
+      "text": "Skok do zapomnienia.",
+      "file": "result_bad_01.mp3",
+      "bytes": 25538
+    },
+    {
+      "id": "result_bad_02",
+      "event": "short_result",
+      "group": "result_bad",
+      "text": "No, zdecydowanie za krótko.",
+      "file": "result_bad_02.mp3",
+      "bytes": 29300
+    },
+    {
+      "id": "gate_01",
+      "event": "gate",
+      "group": "gate",
+      "text": "No, zobaczymy, na co go stać.",
+      "file": "gate_01.mp3",
+      "bytes": 35569
+    },
+    {
+      "id": "gate_02",
+      "event": "high_target",
+      "group": "gate",
+      "text": "Poprzeczka zawieszona wysoko.",
+      "file": "gate_02.mp3",
+      "bytes": 36823
+    },
+    {
+      "id": "gate_03",
+      "event": "gate",
+      "group": "gate",
+      "text": "Teraz wszystko w jego rękach.",
+      "file": "gate_03.mp3",
+      "bytes": 35569
+    },
+    {
+      "id": "humor_01",
+      "event": "very_short_result",
+      "group": "humor",
+      "text": "To nie był skok, to był zjazd.",
+      "file": "humor_01.mp3",
+      "bytes": 39331
+    },
+    {
+      "id": "humor_02",
+      "event": "bad_result",
+      "group": "humor",
+      "text": "No, ambicje były większe.",
+      "file": "humor_02.mp3",
+      "bytes": 34315
+    },
+    {
+      "id": "humor_03",
+      "event": "very_bad_result",
+      "group": "humor",
+      "text": "Chyba pomylił dyscypliny.",
+      "file": "humor_03.mp3",
+      "bytes": 29300
+    },
+    {
+      "id": "humor_04",
+      "event": "fall",
+      "group": "humor",
+      "text": "Proszę państwa, tego nie ćwiczymy.",
+      "file": "humor_04.mp3",
+      "bytes": 41838
+    }
+  ],
+  "missing": []
+}
