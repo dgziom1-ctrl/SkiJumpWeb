@@ -77,7 +77,7 @@ try {
 // Fixed, opt-in commentary audition; never exposes a public synthesis endpoint.
 // Reuse the previously deployed sample rather than paying again on subsequent builds.
 if(process.env.RENDER==='true' && process.env.ELEVENLABS_API_KEY && process.env.ELEVENLABS_VOICE_ID){
-  const sample='commentary-daniel-test-20261130.mp3';
+  const sample='commentary-liam-test-20261130.mp3';
   const file=path.join(out,sample);
   try{
     const previous=await fetch('https://puchar-skoczni-online.onrender.com/'+sample,{signal:AbortSignal.timeout(20000),redirect:'error'});
@@ -86,9 +86,9 @@ if(process.env.RENDER==='true' && process.env.ELEVENLABS_API_KEY && process.env.
       bytes=Buffer.from(await previous.arrayBuffer());
       console.log('DSJ_COMMENTARY_TEST_REUSED');
     }else if(previous.status===404){
-      const response=await fetch('https://api.elevenlabs.io/v1/text-to-speech/'+encodeURIComponent('onwK4e9ZLuTAKqWW03F9')+'?output_format=mp3_44100_128',{
+      const response=await fetch('https://api.elevenlabs.io/v1/text-to-speech/'+encodeURIComponent('TX3LPaxmHKxFdv7VOQHJ')+'?output_format=mp3_44100_128',{
         method:'POST',headers:{'xi-api-key':process.env.ELEVENLABS_API_KEY,'Content-Type':'application/json','Accept':'audio/mpeg'},
-        body:JSON.stringify({text:'[excited] Ależ leci! Jeszcze, jeszcze, jeszcze! [shouting] NIEPRAWDOPODOBNE! MAMY NOWY REKORD SKOCZNI!',model_id:'eleven_v3',language_code:'pl',voice_settings:{stability:0.0}}),signal:AbortSignal.timeout(60000),redirect:'error'});
+        body:JSON.stringify({text:'[excited][rapid-fire] Ależ go niesie! Jeszcze! JESZCZE! [shouting][ecstatic] JEST! REKORD SKOCZNI! Coś niebywałego!',model_id:'eleven_v3',language_code:'pl',voice_settings:{stability:0.0}}),signal:AbortSignal.timeout(60000),redirect:'error'});
       if(!response.ok){let status='unknown';try{const error=await response.json();const code=error?.detail?.status;if(typeof code==='string'&&/^[a-zA-Z0-9_-]{1,80}$/.test(code))status=code;}catch{}console.log('DSJ_COMMENTARY_TEST_API_STATUS '+response.status+' '+status);throw Error('ElevenLabs rejected the request');}
       bytes=Buffer.from(await response.arrayBuffer());
     }else throw Error('Could not verify previous sample; no synthesis attempted');
