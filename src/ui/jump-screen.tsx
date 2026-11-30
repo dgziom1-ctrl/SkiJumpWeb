@@ -1,3 +1,4 @@
+import type { FrameInput } from "../sim/jump-logic";
 import { useEffect, useMemo, useRef, useState, type Dispatch, type SetStateAction } from "react";
 import type { ContestJumpHud } from "../game/competition-board";
 import type { HillChoice } from "../game/hill-choice";
@@ -28,7 +29,7 @@ import { useSteering } from "./use-steering";
 
 interface Props {
   onlineSeed?: number;
-  onOnlineFrames?: (frames: readonly import("../sim/jump-logic").FrameInput[]) => void;
+  onOnlineFrames?: (frames: readonly FrameInput[]) => void;
   hill: HillChoice;
   record: HillRecord | undefined;
   /** How storing the latest new record went, said under it in the picture. */

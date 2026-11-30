@@ -4,6 +4,7 @@ import "./ui/fonts.css";
 import { diagnosticsRequested } from "./game/diagnostics";
 import { App } from "./ui/app";
 import "./ui/app.css";
+import "./ui/online.css";
 import { webFontsReady } from "./ui/web-fonts";
 
 const root = document.getElementById("root");

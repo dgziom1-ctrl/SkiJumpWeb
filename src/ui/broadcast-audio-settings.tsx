@@ -1,19 +1,16 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { broadcastAudio, type Options } from "../audio/broadcast-audio";
-const channels = [
-  ["music", "Music Kity"],
-  ["sfx", "Efekty SFX"],
-  ["commentary", "Komentator"],
-] as const;
+import { ONLINE_TEXT } from "../text/online-text";
+const A = ONLINE_TEXT.audio;
 export function AudioSliders() {
   const v = useSyncExternalStore(broadcastAudio.subscribe, broadcastAudio.snapshot);
   return (
     <div className="tv13-sliders">
-      {channels.map(([k, label]) => (
+      {A.channels.map(([k, label]) => (
         <label key={k}>
           <span>
             {label}
-            <output>{Math.round(v[k] * 100)}%</output>
+            <output>{A.percent(v[k])}</output>
           </span>
           <input
             aria-label={label}
@@ -33,29 +30,23 @@ export function BroadcastAudioSettings() {
   const [status, setStatus] = useState("");
   return (
     <fieldset className="settings-group">
-      <legend>Dźwięk transmisji</legend>
+      <legend>{A.legend}</legend>
       <AudioSliders />
       <button
         type="button"
         className="pixel-button small-button"
         onClick={() => {
-          void broadcastAudio
-            .testVoice()
-            .then((ok) =>
-              setStatus(
-                ok ? "Odtwarzanie próbki" : "Brak dźwięku: sprawdź głośność komentatora lub ustawienia przeglądarki.",
-              ),
-            );
+          void broadcastAudio.testVoice().then((ok) => setStatus(ok ? A.playing : A.silent));
         }}
       >
-        Test komentatora
+        {A.test}
       </button>
       {status && (
         <p className="note" role="status">
           {status}
         </p>
       )}
-      <p className="note">0% wyłącza dany kanał. Ustawienia zapisują się lokalnie.</p>
+      <p className="note">{A.note}</p>
     </fieldset>
   );
 }
@@ -102,8 +93,8 @@ export function QuickAudio({
       <button
         type="button"
         className="tv13-toggle"
-        title="Głośność"
-        aria-label="Ustawienia głośności"
+        title={A.volume}
+        aria-label={A.settings}
         aria-expanded={open}
         onClick={() => setOpen((x) => !x)}
       >
@@ -126,18 +117,18 @@ export function QuickAudio({
             </>
           )}
         </svg>
-        <span aria-hidden="true">⌄</span>
+        <span aria-hidden="true">{ONLINE_TEXT.chevron}</span>
       </button>
       {open && (
         <div className="tv13-popover">
           <div className="tv13-title">
-            DŹWIĘK TRANSMISJI
-            <button type="button" aria-label="Zamknij ustawienia głośności" onClick={() => setOpen(false)}>
-              ×
+            {A.heading}
+            <button type="button" aria-label={A.close} onClick={() => setOpen(false)}>
+              {ONLINE_TEXT.cross}
             </button>
           </div>
           <AudioSliders />
-          <small>0% = wyciszenie</small>
+          <small>{A.muteNote}</small>
         </div>
       )}
     </div>

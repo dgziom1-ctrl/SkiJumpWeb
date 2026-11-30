@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
+import { ENGINE_TEXT } from "./text/online-text";
 import { OWN_HILLS } from "./game/hill-choice";
 import { startTrainingJump, stepTrainingJump } from "./game/training-session";
 import { PHASE, type FrameInput } from "./sim/jump-logic";
@@ -6,7 +7,7 @@ import { landingArcLengthM } from "./sim/hill-profile";
 export const hills = OWN_HILLS.map((h) => ({ id: h.id, name: h.name, k: h.kPointM }));
 export function scoreInput(id: string, seed: number, inputs: readonly FrameInput[]) {
   const hill = OWN_HILLS.find((h) => h.id === id);
-  if (!hill) throw Error("Nieznana skocznia.");
+  if (!hill) throw Error(ENGINE_TEXT.unknownHill);
   let jump = startTrainingJump(hill, seed);
   let landing: "telemark" | "parallel" | undefined;
   for (const frame of inputs) {
@@ -19,8 +20,8 @@ export function scoreInput(id: string, seed: number, inputs: readonly FrameInput
       landing = "parallel";
   }
   const l = jump.state.logic;
-  if (!l.finished) throw Error("Skok nie został ukończony.");
-  if (!Number.isFinite(l.points) || !Number.isFinite(l.distanceM)) throw Error("Błędny wynik.");
+  if (!l.finished) throw Error(ENGINE_TEXT.unfinished);
+  if (!Number.isFinite(l.points) || !Number.isFinite(l.distanceM)) throw Error(ENGINE_TEXT.badResult);
   return {
     distanceM: l.distanceM,
     points: l.points,

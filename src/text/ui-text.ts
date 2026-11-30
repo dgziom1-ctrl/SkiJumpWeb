@@ -67,7 +67,7 @@ export const UI_TEXT = {
     notPersistent: "Przeglądarka nie pozwala zapisywać danych: rekordy znikną po zamknięciu strony.",
     replaysNotStored: "Nie udało się zapisać powtórek: nowe mogą zniknąć po zamknięciu strony.",
     /** At the foot of the menu: the link to the source code, which opens in a new tab. */
-    sourceCode: "Kod źródłowy na GitHubie",
+    sourceCode: "Kod źródłowy",
   },
 
   /** Competitions: the setup, the board between jumps, the results, and a world cup of several. */

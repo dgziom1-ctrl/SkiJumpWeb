@@ -1,3 +1,4 @@
+import { PROFILE_TEXT as P } from "../text/online-text";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type RefObject } from "react";
 import { OWN_HILLS } from "../game/hill-choice";
 import { OUTFIT_PARTS, DEFAULT_OUTFIT, type Outfit } from "../game/outfit";
@@ -61,7 +62,7 @@ function usePreviewStacked(
 export function OutfitScreen({ outfit, onChange, onBack, focusOnEntry }: Props) {
   const [profile, setProfile] = useState(readProfile);
   const [progress] = useState(readProgress);
-  const { rank, next } = rankFor(progress.xp);
+  const { rank, next: nextRank } = rankFor(progress.xp);
   const [saved, setSaved] = useState(true);
   const changeProfile = (change: Partial<typeof profile>) => {
     const next = { ...profile, ...change };
@@ -88,21 +89,21 @@ export function OutfitScreen({ outfit, onChange, onBack, focusOnEntry }: Props) 
   return (
     <main className="screen">
       <h1 className="screen-title" tabIndex={-1} ref={headingRef}>
-        Profil zawodnika
+        {P.title}
       </h1>
       <hr className="rule" />
       <div className="pl-profile-fields">
         <label>
-          Nick
+          {P.nick}
           <input
-            className="pixel-select"
+            className="pl-input"
             maxLength={24}
             value={profile.name}
             onChange={(e) => changeProfile({ name: e.currentTarget.value })}
           />
         </label>
         <label>
-          Kraj
+          {P.country}
           <select
             className="pixel-select"
             value={profile.country}
@@ -116,17 +117,17 @@ export function OutfitScreen({ outfit, onChange, onBack, focusOnEntry }: Props) 
           </select>
         </label>
         <label>
-          Sponsor
+          {P.sponsor}
           <input
-            className="pixel-select"
+            className="pl-input"
             maxLength={20}
-            placeholder="np. WŁASNY SPONSOR"
+            placeholder={P.sponsorExample}
             value={profile.sponsor}
             onChange={(e) => changeProfile({ sponsor: e.currentTarget.value })}
           />
         </label>
         <label>
-          Celebracja
+          {P.celebration}
           <select
             className="pixel-select"
             value={profile.celebration}
@@ -145,50 +146,48 @@ export function OutfitScreen({ outfit, onChange, onBack, focusOnEntry }: Props) 
       <section className="pl-progress">
         <div>
           <strong>{rank.name}</strong>
-          <span>{progress.xp} XP</span>
+          <span>{P.xp(progress.xp)}</span>
         </div>
-        <progress max={next ? next.xp - rank.xp : 1} value={next ? progress.xp - rank.xp : 1} />
-        <p className="note">
-          {next ? "Następna ranga: " + next.name + " · " + (next.xp - progress.xp) + " XP" : "Najwyższa ranga"}
-        </p>
+        <progress max={nextRank ? nextRank.xp - rank.xp : 1} value={nextRank ? progress.xp - rank.xp : 1} />
+        <p className="note">{nextRank ? P.nextRank(nextRank.name, nextRank.xp - progress.xp) : P.topRank}</p>
         <div>
-          <span>Wygrane multiplayer</span>
+          <span>{P.wins}</span>
           <strong>{progress.wins}</strong>
         </div>
         <div>
-          <span>Ukończone konkursy</span>
+          <span>{P.contests}</span>
           <strong>{progress.contests}</strong>
         </div>
-        <p className="note">Music Kit: wybierz w lobby multiplayer</p>
+        <p className="note">{P.musicKit}</p>
       </section>
-      <p className="note">
-        {saved
-          ? "Profil i strój zapisują się lokalnie w tej przeglądarce."
-          : "Nie można zapisać profilu w tej przeglądarce."}
-      </p>
+      <p className="note">{saved ? P.saved : P.notSaved}</p>
       <div className="pl-profile-presets">
-        <button className="pixel-button small-button" onClick={() => onChange(DEFAULT_OUTFIT)}>
-          Klasyk
+        <button type="button" className="pixel-button small-button" onClick={() => onChange(DEFAULT_OUTFIT)}>
+          {P.presets.classic}
         </button>
         <button
+          type="button"
           className="pixel-button small-button"
           onClick={() => onChange({ pants: 0, sleeves: 5, gloves: 0, helmet: 5, skis: 1 })}
         >
-          Czerwono-czarny
+          {P.presets.redBlack}
         </button>
         <button
+          type="button"
           className="pixel-button small-button"
           onClick={() => onChange({ pants: 9, sleeves: 10, gloves: 0, helmet: 9, skis: 10 })}
         >
-          Lodowy
+          {P.presets.ice}
         </button>
         <button
+          type="button"
           className="pixel-button small-button"
           onClick={() => onChange({ pants: 0, sleeves: 2, gloves: 2, helmet: 2, skis: 0 })}
         >
-          Neon
+          {P.presets.neon}
         </button>
         <button
+          type="button"
           className="pixel-button small-button"
           onClick={() =>
             onChange({
@@ -200,7 +199,7 @@ export function OutfitScreen({ outfit, onChange, onBack, focusOnEntry }: Props) 
             })
           }
         >
-          Losuj
+          {P.presets.random}
         </button>
       </div>
       <div className={stacked ? "outfit-editor stacked" : "outfit-editor"} ref={editorRef}>

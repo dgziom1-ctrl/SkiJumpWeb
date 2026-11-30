@@ -12,7 +12,7 @@
   "scripts": {
     "preinstall": "node scripts/check-node.mjs",
     "dev": "vite",
-    "build": "tsc --noEmit && vite build && node scripts/write-release.mjs",
+    "build": "node scripts/build-game.mjs",
     "build:single": "tsc --noEmit && vite build && node scripts/write-release.mjs && node scripts/build-single-file.mjs",
     "typecheck": "tsc --noEmit",
     "lint": "oxlint",
@@ -30,7 +30,9 @@
     "test:browser:perf:edge": "cross-env BROWSER_TESTS_PERF=1 BROWSER_TESTS_EDGE=1 playwright test",
     "check:dist": "node scripts/check-dist.mjs",
     "version:bump": "node scripts/bump-version.mjs",
-    "mutation": "stryker run"
+    "mutation": "stryker run",
+    "start": "node server/index.mjs",
+    "test:server": "node --test server/online.test.mjs server/rooms.test.mjs"
   },
   "dependencies": {
     "@fontsource/silkscreen": "5.3.0",

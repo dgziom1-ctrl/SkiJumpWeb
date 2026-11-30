@@ -1,3 +1,4 @@
+import { MENU_TEXT } from "../text/online-text";
 import { useEffect, useId, useRef, useState, type ChangeEvent, type ReactNode } from "react";
 import {
   CPU_LEVEL_SETTINGS,
@@ -386,7 +387,7 @@ export function CompetitionSetupScreen({
           </div>
         </details>
         <details className="pl-fold">
-          <summary>Zasady zawodów</summary>
+          <summary>{MENU_TEXT.rules}</summary>
           <div className="pl-fold-body">
             <RuleChoice
               id="contest-dq"

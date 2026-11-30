@@ -58,23 +58,22 @@ export function commentaryUrl(e: Pick<AudioEvent, "folder" | "file">) {
     ? "/" + folder + "/" + e.file
     : null;
 }
-class BroadcastAudio {
-  options = readAudioOptions();
-  context: AudioContext | null = null;
-  gains: Partial<Record<Channel, GainNode>> = {};
-  source: AudioBufferSourceNode | null = null;
-  sourceChannel: Channel | null = null;
-  seen = new Set<string>();
-  timer: ReturnType<typeof setTimeout> | null = null;
-  scope = "";
-  room = "";
-  generation = 0;
-  loaded = false;
-  cache = new Map<string, Promise<AudioBuffer | null>>();
-  raw = new Map<string, Promise<ArrayBuffer | null>>();
-  kits: Kit[] = [];
-  files = new Set<string>();
-  prepared: Promise<void> | null = null;
+export const broadcastAudio = {
+  options: readAudioOptions(),
+  context: null as AudioContext | null,
+  gains: {} as Partial<Record<Channel, GainNode>>,
+  source: null as AudioBufferSourceNode | null,
+  seen: new Set<string>(),
+  scope: "",
+  room: "",
+  generation: 0,
+  /** Set once a room is entered: only then are the clips downloaded. */
+  wanted: false,
+  cache: new Map<string, Promise<AudioBuffer | null>>(),
+  raw: new Map<string, Promise<ArrayBuffer | null>>(),
+  kits: [] as Kit[],
+  files: new Set<string>(),
+  prepared: null as Promise<void> | null,
   prepare() {
     if (this.prepared) return this.prepared;
     this.prepared = (async () => {
@@ -99,10 +98,9 @@ class BroadcastAudio {
         (k: Kit) =>
           k && typeof k.id === "string" && typeof k.name === "string" && typeof k.file === "string" && filename(k.file),
       );
-      for (const url of this.files) void this.fetchRaw(url);
     })();
     return this.prepared;
-  }
+  },
   fetchRaw(url: string) {
     let p = this.raw.get(url);
     if (!p) {
@@ -112,7 +110,7 @@ class BroadcastAudio {
       this.raw.set(url, p);
     }
     return p;
-  }
+  },
   unlock() {
     try {
       if (!this.context) {
@@ -127,21 +125,23 @@ class BroadcastAudio {
       void this.context
         .resume()
         .then(() => {
-          for (const url of this.files) void this.decoded(url);
+          if (this.wanted) for (const url of this.files) void this.decoded(url);
         })
         .catch(() => undefined);
     } catch {
       /* browser does not support audio */
     }
-  }
-  listeners = new Set<() => void>();
-  subscribe = (fn: () => void) => {
-    this.listeners.add(fn);
+  },
+  listeners: new Set<() => void>(),
+  subscribe(fn: () => void): () => void {
+    broadcastAudio.listeners.add(fn);
     return () => {
-      this.listeners.delete(fn);
+      broadcastAudio.listeners.delete(fn);
     };
-  };
-  snapshot = () => this.options;
+  },
+  snapshot(): Options {
+    return broadcastAudio.options;
+  },
   configure(change: Partial<Options>) {
     this.options = { ...this.options, ...change };
     try {
@@ -154,8 +154,8 @@ class BroadcastAudio {
       if (g) g.gain.value = this.options[k];
     }
     for (const listener of this.listeners) listener();
-  }
-  fanfare: OscillatorNode[] = [];
+  },
+  fanfare: [] as OscillatorNode[],
   stop() {
     for (const o of this.fanfare) {
       try {
@@ -164,14 +164,9 @@ class BroadcastAudio {
       } catch {}
     }
     this.fanfare = [];
-    if (this.timer !== null) {
-      clearTimeout(this.timer);
-      this.timer = null;
-    }
     this.generation++;
     const s = this.source;
     this.source = null;
-    this.sourceChannel = null;
     if (s)
       try {
         s.stop();
@@ -179,14 +174,14 @@ class BroadcastAudio {
       } catch {
         /* already ended */
       }
-  }
+  },
   reset() {
     this.stop();
     this.room = "";
     this.scope = "";
     this.seen.clear();
-    this.loaded = false;
-  }
+    this.wanted = false;
+  },
   decoded(url: string) {
     const ctx = this.context;
     if (!ctx) return Promise.resolve(null);
@@ -198,7 +193,7 @@ class BroadcastAudio {
       this.cache.set(url, p);
     }
     return p;
-  }
+  },
   async play(
     channel: "commentary" | "music",
     url: string,
@@ -231,12 +226,8 @@ class BroadcastAudio {
       node.buffer = buffer;
       node.connect(g);
       this.source = node;
-      this.sourceChannel = channel;
       node.onended = () => {
-        if (this.source === node) {
-          this.source = null;
-          this.sourceChannel = null;
-        }
+        if (this.source === node) this.source = null;
         try {
           node.disconnect();
         } catch {
@@ -249,7 +240,7 @@ class BroadcastAudio {
     } catch {
       return 0;
     }
-  }
+  },
   async replaySound(replay: NonNullable<RoomAudio["replay"]>, event?: AudioEvent, paid = false) {
     const epoch = this.generation,
       start = performance.now();
@@ -266,7 +257,7 @@ class BroadcastAudio {
       if (played || epoch !== this.generation) return;
     }
     if (paid && remaining() > 0.5) this.predictionChime();
-  }
+  },
   predictionChime() {
     const ctx = this.context,
       g = this.gains.sfx;
@@ -301,7 +292,7 @@ class BroadcastAudio {
       o.start(t);
       o.stop(t + 0.16);
     }
-  }
+  },
   playFanfare() {
     const ctx = this.context,
       g = this.gains.sfx;
@@ -338,7 +329,7 @@ class BroadcastAudio {
       o.start(t);
       o.stop(t + length + 0.02);
     }
-  }
+  },
   async testVoice() {
     this.stop();
     this.unlock();
@@ -348,7 +339,7 @@ class BroadcastAudio {
     const ctx = this.context;
     if (ctx) await ctx.resume().catch(() => undefined);
     return (await this.play("commentary", file, 0, 5, true)) > 0;
-  }
+  },
   update(s: RoomAudio) {
     if (s.kits?.length) this.kits = s.kits;
     if (s.status === "lobby")
@@ -361,7 +352,10 @@ class BroadcastAudio {
     if (initial) {
       this.reset();
       this.room = s.code;
-      this.loaded = true;
+      this.wanted = true;
+      void this.prepare().then(() => {
+        for (const url of this.files) void this.fetchRaw(url);
+      });
     }
     const changed = this.scope !== scope;
     if (changed) {
@@ -407,11 +401,9 @@ class BroadcastAudio {
       const keep = [...this.seen].slice(-50);
       this.seen = new Set(keep);
     }
-  }
-}
-export const broadcastAudio = new BroadcastAudio();
+  },
+};
 if (typeof window !== "undefined") {
-  void broadcastAudio.prepare();
   const unlock = () => broadcastAudio.unlock();
   for (const event of ["pointerdown", "pointerup", "keydown", "touchend"] as const)
     window.addEventListener(event, unlock, { capture: true, passive: true });

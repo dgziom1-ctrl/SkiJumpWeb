@@ -233,9 +233,123 @@
       "rules": {
         "import/no-default-export": "off"
       }
+    },
+    // Debt of the broadcast code carried over from the former patch scripts: shrink this, never grow it.
+    {
+      "files": ["src/ui/online/tournament-intro.tsx"],
+      "rules": {
+        "jsx-a11y/media-has-caption": "off",
+        "react/exhaustive-deps": "off",
+        "react/exhaustive-effect-dependencies": "off",
+        "react/purity": "off",
+        "react/refs": "off",
+        "typescript/consistent-return": "off"
+      }
+    },
+    {
+      "files": ["src/ui/broadcast-audio-settings.tsx"],
+      "rules": {
+        "jsx-a11y/no-static-element-interactions": "off",
+        "typescript/no-unnecessary-type-assertion": "off",
+        "typescript/no-unsafe-type-assertion": "off",
+        "typescript/strict-boolean-expressions": "off",
+        "typescript/unbound-method": "off"
+      }
+    },
+    {
+      "files": ["src/audio/broadcast-audio.ts"],
+      "rules": {
+        "complexity": "off",
+        "typescript/no-unnecessary-condition": "off",
+        "typescript/no-unsafe-argument": "off",
+        "typescript/no-unsafe-assignment": "off",
+        "typescript/no-unsafe-call": "off",
+        "typescript/no-unsafe-member-access": "off",
+        "typescript/no-unsafe-return": "off",
+        "typescript/strict-boolean-expressions": "off",
+        "unicorn/consistent-function-scoping": "off",
+        "unicorn/prefer-add-event-listener": "off"
+      }
+    },
+    {
+      "files": ["src/ui/competition-setup-screen.tsx"],
+      "rules": { "max-lines-per-function": "off", "react/jsx-no-literals": "off" }
+    },
+    {
+      "files": ["src/ui/online/results-board.tsx"],
+      "rules": {
+        "complexity": "off",
+        "max-lines-per-function": "off",
+        "typescript/no-unnecessary-condition": "off",
+        "typescript/strict-boolean-expressions": "off",
+        "unicorn/consistent-function-scoping": "off"
+      }
+    },
+    {
+      "files": ["src/ui/online/lobby-screen.tsx"],
+      "rules": {
+        "max-lines-per-function": "off",
+        "react/jsx-no-literals": "off",
+        "unicorn/consistent-function-scoping": "off"
+      }
+    },
+    { "files": ["src/ui/outfit-screen.tsx"], "rules": { "max-lines-per-function": "off" } },
+    {
+      "files": ["src/ui/hill-screen.tsx"],
+      "rules": {
+        "react/jsx-no-literals": "off",
+        "typescript/no-non-null-assertion": "off",
+        "typescript/strict-boolean-expressions": "off"
+      }
+    },
+    { "files": ["src/ui/jump-screen.tsx"], "rules": { "max-lines-per-function": "off" } },
+    { "files": ["src/ui/online-screen.tsx"], "rules": { "max-lines-per-function": "off" } },
+    {
+      "files": ["src/ui/online/use-room.ts"],
+      "rules": {
+        "max-lines-per-function": "off",
+        "react/refs": "off",
+        "typescript/consistent-return": "off",
+        "typescript/no-unnecessary-condition": "off",
+        "unicorn/throw-new-error": "off"
+      }
+    },
+    {
+      "files": ["src/ui/online/spectator.tsx"],
+      "rules": {
+        "complexity": "off",
+        "eqeqeq": "off",
+        "max-lines-per-function": "off",
+        "no-shadow": "off",
+        "react/exhaustive-deps": "off",
+        "react/exhaustive-effect-dependencies": "off",
+        "react/jsx-no-literals": "off",
+        "react/no-object-type-as-default-prop": "off",
+        "react/purity": "off",
+        "react/refs": "off",
+        "typescript/consistent-return": "off",
+        "typescript/no-misused-promises": "off",
+        "typescript/no-non-null-assertion": "off",
+        "typescript/no-unnecessary-condition": "off",
+        "typescript/strict-boolean-expressions": "off"
+      }
+    },
+    { "files": ["src/online-engine.ts"], "rules": { "complexity": "off", "unicorn/throw-new-error": "off" } },
+    { "files": ["src/ui/app.tsx"], "rules": { "max-lines-per-function": "off" } },
+    { "files": ["src/game/player-profile.ts"], "rules": { "typescript/no-unsafe-assignment": "off" } },
+    { "files": ["src/ui/online/api.ts"], "rules": { "typescript/no-unsafe-type-assertion": "off" } },
+    {
+      "files": ["src/ui/online/prediction-panel.tsx"],
+      "rules": {
+        "typescript/no-misused-promises": "off",
+        "typescript/no-unnecessary-condition": "off",
+        "typescript/strict-boolean-expressions": "off"
+      }
     }
   ],
   "ignorePatterns": [
+    "server",
+    "telemark-engine",
     "dist",
     "node_modules",
     "tools",

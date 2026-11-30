@@ -1,3 +1,4 @@
+import { MENU_TEXT as M } from "../text/online-text";
 import { useRef, useState, type ChangeEvent, type RefObject } from "react";
 import { originalHillChoices, type HillChoice } from "../game/hill-choice";
 import { SOURCE_CODE_URL, versionLabel } from "../game/version";
@@ -156,31 +157,31 @@ export function MenuScreen({
       {section === "main" ? (
         <nav className="menu pl-main-choices" aria-label={UI_TEXT.menu.navigation}>
           <button type="button" className="pixel-button" onClick={() => setSection("competitions")}>
-            Zawody
+            {M.competitions}
           </button>
           <button type="button" className="pixel-button" onClick={onMultiplayer}>
-            Multiplayer
+            {M.multiplayer}
           </button>
           <button type="button" className="pixel-button" onClick={() => onOpen("outfit")}>
-            Profil zawodnika
+            {M.profile}
           </button>
           <button type="button" className="pixel-button" onClick={() => onOpen("settings")}>
-            Ustawienia
+            {M.settings}
           </button>
         </nav>
       ) : (
-        <nav className="menu pl-competition-choices" aria-label="Zawody">
+        <nav className="menu pl-competition-choices" aria-label={M.competitions}>
           {kept !== null && (
             <ResumeChoice kept={kept} onResume={onResume} onRefused={(text) => setMessage({ text, error: true })} />
           )}
           <button type="button" className="pixel-button" onClick={() => onOpen("contest-setup")}>
-            Nowe zawody
+            {M.newCompetition}
           </button>
           <button type="button" className="pixel-button" onClick={() => onOpen("hills")}>
-            Trening
+            {M.training}
           </button>
           <details className="pl-fold">
-            <summary>Oryginalne skocznie</summary>
+            <summary>{M.originalHills}</summary>
             <div className="pl-fold-body">
               <label className="pixel-button file-label">
                 {UI_TEXT.menu.loadFiles}

@@ -1,43 +1,10 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 export const PROFILE_KEY = "telemark-pl-player-v1";
-export const COUNTRIES = [
-  ["", "Bez kraju"],
-  ["POL", "Polska"],
-  ["AUT", "Austria"],
-  ["GER", "Niemcy"],
-  ["NOR", "Norwegia"],
-  ["SLO", "Słowenia"],
-  ["FIN", "Finlandia"],
-  ["JPN", "Japonia"],
-  ["CZE", "Czechy"],
-  ["SUI", "Szwajcaria"],
-  ["USA", "USA"],
-  ["SVK", "Słowacja"],
-  ["CAN", "Kanada"],
-  ["FRA", "Francja"],
-  ["ITA", "Włochy"],
-  ["UKR", "Ukraina"],
-  ["GBR", "Wielka Brytania"],
-] as const;
-export const CELEBRATIONS = [
-  ["none", "Bez celebracji"],
-  ["confetti", "Konfetti"],
-  ["fire", "Ogień"],
-  ["ice", "Lodowy błysk"],
-  ["champion", "Mistrzowski błysk"],
-] as const;
+import { CELEBRATIONS, COUNTRIES, RANKS } from "../text/online-text";
+
+export { CELEBRATIONS, COUNTRIES, RANKS };
 export type Celebration = (typeof CELEBRATIONS)[number][0];
 export type PlayerProfile = { name: string; country: string; sponsor: string; celebration: Celebration };
-export const RANKS = [
-  { name: "Debiutant", xp: 0 },
-  { name: "Junior", xp: 300 },
-  { name: "Skoczek", xp: 800 },
-  { name: "Pucharowicz", xp: 1600 },
-  { name: "Orzeł", xp: 3000 },
-  { name: "Mistrz", xp: 5000 },
-  { name: "Legenda", xp: 8500 },
-  { name: "Małyszomania", xp: 13000 },
-] as const;
 export type Reward = { id: string; xp: number; win: boolean };
 export type Progress = { xp: number; wins: number; contests: number; seen: string[] };
 const PROGRESS_KEY = "telemark-pl-progress-v1";
@@ -96,8 +63,8 @@ export function recordRewards(rewards: readonly Reward[]): void {
 }
 export function rankFor(xp: number) {
   let index = 0;
-  for (let i = 0; i < RANKS.length; i++) if (xp >= RANKS[i]!.xp) index = i;
-  return { rank: RANKS[index]!, next: RANKS[index + 1] };
+  for (let i = 0; i < RANKS.length; i++) if (xp >= (RANKS[i]?.xp ?? Infinity)) index = i;
+  return { rank: RANKS[index] ?? RANKS[0], next: RANKS[index + 1] };
 }
 export function normalizeProfile(value: unknown): PlayerProfile {
   const raw = typeof value === "object" && value !== null ? value : {};
@@ -106,9 +73,9 @@ export function normalizeProfile(value: unknown): PlayerProfile {
     sponsor = Reflect.get(raw, "sponsor"),
     celebration = Reflect.get(raw, "celebration");
   return {
-    name: typeof name === "string" ? name.replace(/[\x00-\x1f\x7f]/g, "").slice(0, 24) : "",
+    name: typeof name === "string" ? name.replace(/\p{Cc}/gu, "").slice(0, 24) : "",
     country: typeof country === "string" && COUNTRIES.some(([id]) => id === country) ? country : "",
-    sponsor: typeof sponsor === "string" ? sponsor.replace(/[\x00-\x1f\x7f]/g, "").slice(0, 20) : "",
+    sponsor: typeof sponsor === "string" ? sponsor.replace(/\p{Cc}/gu, "").slice(0, 20) : "",
     celebration: CELEBRATIONS.find(([id]) => id === celebration)?.[0] ?? "none",
   };
 }

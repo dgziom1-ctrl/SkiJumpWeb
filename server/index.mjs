@@ -274,7 +274,7 @@ export function createServer({
   return { server, save };
 }
 
-if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+export async function main() {
   const engineFile = path.join(ROOT, "telemark-engine", "online-engine.js");
   if (!fs.existsSync(engineFile) || !fs.existsSync(path.join(ROOT, "dist", "index.html"))) {
     console.error("Brak zbudowanej gry. Uruchom najpierw: npm run build");
@@ -294,3 +294,5 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
       process.exit(0);
     });
 }
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) await main();

@@ -369,7 +369,7 @@ interface AppProps {
 
 export function App({ diagnostics }: AppProps) {
   const { screen, navigated, show } = useScreens();
-  const [online, setOnline] = useState(false);
+  const [online, setOnline] = useState(() => new URLSearchParams(location.search).has("room"));
   useFirstScreenMark();
   const offline = useOfflineState();
   const { originalHills, setOriginalHills, gameFiles, filesStoreName, onGameFiles, onForgetFiles } = useGameFiles();
