@@ -17,7 +17,7 @@ const run = (command, args) =>
 const node = (file, ...args) =>
   execFileSync(process.execPath, [join(ROOT, file), ...args], { cwd: ROOT, stdio: "inherit" });
 
-if (!existsSync(join(ROOT, "node_modules", "vite")))
+if (existsSync(join(ROOT, "node_modules", "vite")) !== true)
   run("npx", ["--yes", PNPM, "install", "--frozen-lockfile", "--prod=false"]);
 
 const commit =
