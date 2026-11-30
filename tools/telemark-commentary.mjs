@@ -5,7 +5,7 @@ import {fileURLToPath} from 'node:url';
 const root=fileURLToPath(new URL('../dist/',import.meta.url));
 export function readAudioCatalog(base=root){
  const load=(folder)=>{try{const dir=path.join(base,folder),m=JSON.parse(fs.readFileSync(path.join(dir,'manifest.json'),'utf8'));return (Array.isArray(m.clips)?m.clips:[]).filter(c=>c&&typeof c.id==='string'&&typeof c.file==='string'&&/^[a-zA-Z0-9_-]+\.mp3$/.test(c.file)&&fs.existsSync(path.join(dir,c.file))&&fs.statSync(path.join(dir,c.file)).size===c.bytes).map(c=>({...c,folder}));}catch{return [];}};
- return {commentary:[...load('commentary-v2'),...load('commentary-v3')],kits:load('music-kits')};
+ let introMs=0;try{const m=JSON.parse(fs.readFileSync(path.join(base,'intro','manifest.json'),'utf8'));if(m.duration===26100&&fs.statSync(path.join(base,'intro','intro.mp4')).size===m.bytes)introMs=m.duration;}catch{}return {introMs,commentary:[...load('commentary-v2'),...load('commentary-v3')],kits:load('music-kits')};
 }
 export function hash(s){let n=2166136261;for(let i=0;i<s.length;i++)n=Math.imul(n^s.charCodeAt(i),16777619);n^=n>>>16;n=Math.imul(n,0x85ebca6b);n^=n>>>13;n=Math.imul(n,0xc2b2ae35);return (n^(n>>>16))>>>0;}
 export function chance(key,p){return hash(key)/4294967296<p;}
